@@ -75,7 +75,7 @@ export const MESSAGES = {
       projectsIntro: "{n} demostraciones con datos y escenarios simulados. Cada una incluye código fuente, datos de ejemplo e instrucciones.",
       applicationsKicker: "Software para explorar",
       applicationsTitle: "Aplicaciones",
-      applicationsIntro: "La consola de operaciones satelitales, la consola de integración RH–ERP, la consola de operaciones de la mina de cobre, el monitor de vigilancia de tuberculosis bovina y Daily Data Lab funcionan en este sitio. Power BI y las aplicaciones con servidor incluyen código fuente e instrucciones de configuración.",
+      applicationsIntro: "La consola de operaciones satelitales, la consola de integración RH–ERP, la consola de operaciones de la mina de cobre, el monitor de vigilancia de tuberculosis bovina, la página de temblores y clima en Mexicali y Daily Data Lab funcionan en este sitio. Power BI y las aplicaciones con servidor incluyen código fuente e instrucciones de configuración.",
       learningKicker: "Aprendizaje continuo",
       learningTitle: "Registro de aprendizaje",
       learningIntro: "Cursos completados en LinkedIn Learning desde 2019, organizados por área y relacionados con los proyectos donde apliqué lo aprendido.",
@@ -347,7 +347,8 @@ export const MESSAGES = {
       "15-excel-data-cleaning-lesson": { title: "Lección de limpieza de datos en Excel", text: "Lección guiada, libro de práctica y rúbrica para limpiar y resumir datos de inspección." },
       "16-inspection-model-mlops": { title: "Pipeline de modelo de duración de inspección", text: "Entrena, evalúa y versiona un modelo de regresión pequeño frente a una línea base y una partición de prueba fija." },
       "17-copper-mine-operations": { title: "Consola de operaciones de una mina de cobre", text: "Sigue una mina de cobre a cielo abierto ficticia del barreno al cobre: modelo de recursos por kriging, optimización del pit, flota de acarreo, modelo de recuperación de planta, reconciliación y QA/QC de ensayes." },
-      "18-bovine-tb-drift-monitor": { title: "Monitor de vigilancia de tuberculosis bovina", text: "Reproduce estadísticas públicas reales de tuberculosis bovina de Gran Bretaña e Irlanda, escaladas con las importaciones de ganado de México a EE. UU., para mostrar cuándo el umbral de un modelo de detección se vuelve obsoleto y cuánto cuesta cada corrección." }
+      "18-bovine-tb-drift-monitor": { title: "Monitor de vigilancia de tuberculosis bovina", text: "Reproduce estadísticas públicas reales de tuberculosis bovina de Gran Bretaña e Irlanda, escaladas con las importaciones de ganado de México a EE. UU., para mostrar cuándo el umbral de un modelo de detección se vuelve obsoleto y cuánto cuesta cada corrección." },
+      "19-mexicali-quake-weather": { title: "Temblores y clima en Mexicali", text: "Muestra los temblores más recientes de USGS cerca de Mexicali, o de cualquier ciudad, junto al clima en vivo de Open-Meteo, y revisa con 30 días de datos si los temblores se agrupan con algún tipo de clima." }
     },
     timeline: [
       { title: "Software público, ERP y operaciones de TI", text: "Creé aplicaciones internas web y de escritorio en Mexicali, administré infraestructura y presupuestos de TI, y desarrollé sistemas ERP y administrativos." },
@@ -500,7 +501,7 @@ export const MESSAGES = {
       projectsIntro: "シミュレーションデータとシナリオを用いた{n}のデモです。それぞれにソースコード、サンプルデータ、実行手順があります。",
       applicationsKicker: "操作できるソフトウェア",
       applicationsTitle: "アプリケーション",
-      applicationsIntro: "衛星運用コンソール、人事–ERP連携コンソール、銅鉱山オペレーションコンソール、牛結核病サーベイランス・モニター、Daily Data Labはこのサイトで利用できます。Power BIやサーバーが必要なアプリには、ソースコードとセットアップ手順を掲載しています。",
+      applicationsIntro: "衛星運用コンソール、人事–ERP連携コンソール、銅鉱山オペレーションコンソール、牛結核病サーベイランス・モニター、メキシカリの地震と天気、Daily Data Labはこのサイトで利用できます。Power BIやサーバーが必要なアプリには、ソースコードとセットアップ手順を掲載しています。",
       learningKicker: "継続的な学習",
       learningTitle: "学習記録",
       learningIntro: "2019年以降にLinkedIn Learningで修了したコースを分野別に整理し、学びを活用したプロジェクトと関連付けています。",
@@ -772,7 +773,8 @@ export const MESSAGES = {
       "15-excel-data-cleaning-lesson": { title: "Excelデータクリーニング講座", text: "検査データの整理と集計を学ぶレッスン、練習用ブック、評価基準です。" },
       "16-inspection-model-mlops": { title: "検査時間モデルのパイプライン", text: "固定ホールドアウトでベースラインと比較し、小規模な回帰モデルを学習・評価・バージョン管理します。" },
       "17-copper-mine-operations": { title: "銅鉱山オペレーションコンソール", text: "架空の露天掘り銅鉱山をボーリングから銅まで追跡：クリギングによる資源モデル、ピット最適化、運搬フリート、選鉱回収率モデル、リコンシリエーション、分析のQA/QC。" },
-      "18-bovine-tb-drift-monitor": { title: "牛結核病サーベイランス・モニター", text: "英国とアイルランドの牛結核に関する実際の公開統計を、メキシコから米国への牛の輸入頭数で調整して再生し、スクリーニングモデルのしきい値がいつ古くなるか、各対策にどれだけのコストがかかるかを示します。" }
+      "18-bovine-tb-drift-monitor": { title: "牛結核病サーベイランス・モニター", text: "英国とアイルランドの牛結核に関する実際の公開統計を、メキシコから米国への牛の輸入頭数で調整して再生し、スクリーニングモデルのしきい値がいつ古くなるか、各対策にどれだけのコストがかかるかを示します。" },
+      "19-mexicali-quake-weather": { title: "メキシカリの地震と天気", text: "メキシカリ（または任意の都市）周辺のUSGSによる最新の地震を、Open-Meteoのリアルタイムの天気と並べて表示し、30日分のデータで地震が特定の天気に集中するかを確かめます。" }
     },
     timeline: [
       { title: "公共向けソフトウェア、ERP、IT運用", text: "メヒカリで社内Web・デスクトップアプリを開発し、ITインフラと予算を管理し、ERPや管理システムを構築しました。" },
@@ -925,7 +927,7 @@ export const MESSAGES = {
       projectsIntro: "{n} dimostrazioni con dati e scenari simulati. Ognuna include codice sorgente, dati di esempio e istruzioni.",
       applicationsKicker: "Software da esplorare",
       applicationsTitle: "Applicazioni",
-      applicationsIntro: "La console operativa satellitare, la console di integrazione HR–ERP, la console operativa della miniera di rame, il monitor di sorveglianza della tubercolosi bovina e Daily Data Lab sono disponibili su questo sito. Power BI e le applicazioni server includono codice sorgente e istruzioni di configurazione.",
+      applicationsIntro: "La console operativa satellitare, la console di integrazione HR–ERP, la console operativa della miniera di rame, il monitor di sorveglianza della tubercolosi bovina, la pagina su terremoti e meteo a Mexicali e Daily Data Lab sono disponibili su questo sito. Power BI e le applicazioni server includono codice sorgente e istruzioni di configurazione.",
       learningKicker: "Apprendimento continuo",
       learningTitle: "Registro formativo",
       learningIntro: "Corsi completati su LinkedIn Learning dal 2019, organizzati per competenza e collegati ai progetti in cui ho applicato quanto appreso.",
@@ -1197,7 +1199,8 @@ export const MESSAGES = {
       "15-excel-data-cleaning-lesson": { title: "Lezione di pulizia dati in Excel", text: "Lezione guidata, workbook di esercitazione e rubrica per pulire e riepilogare dati di ispezione." },
       "16-inspection-model-mlops": { title: "Pipeline del modello di durata ispezioni", text: "Addestra, valuta e versiona un piccolo modello di regressione rispetto a una baseline con holdout fisso." },
       "17-copper-mine-operations": { title: "Console operativa di una miniera di rame", text: "Segue una miniera di rame a cielo aperto immaginaria dal sondaggio al rame: modello delle risorse con kriging, ottimizzazione della cava, flotta di trasporto, modello di recupero dell'impianto, riconciliazione e QA/QC delle analisi." },
-      "18-bovine-tb-drift-monitor": { title: "Monitor di sorveglianza della tubercolosi bovina", text: "Riproduce statistiche pubbliche reali sulla tubercolosi bovina di Gran Bretagna e Irlanda, scalate sulle importazioni di bovini dal Messico agli Stati Uniti, per mostrare quando la soglia di un modello di screening diventa obsoleta e quanto costa ogni correzione." }
+      "18-bovine-tb-drift-monitor": { title: "Monitor di sorveglianza della tubercolosi bovina", text: "Riproduce statistiche pubbliche reali sulla tubercolosi bovina di Gran Bretagna e Irlanda, scalate sulle importazioni di bovini dal Messico agli Stati Uniti, per mostrare quando la soglia di un modello di screening diventa obsoleta e quanto costa ogni correzione." },
+      "19-mexicali-quake-weather": { title: "Terremoti e meteo a Mexicali", text: "Mostra i terremoti più recenti registrati dall’USGS vicino a Mexicali, o a qualsiasi città, accanto al meteo in tempo reale di Open-Meteo, e verifica su 30 giorni di dati se i terremoti si concentrano con un certo tipo di tempo." }
     },
     timeline: [
       { title: "Software pubblico, ERP e operazioni IT", text: "Ho sviluppato applicazioni web e desktop interne a Mexicali, gestito infrastrutture e budget IT e realizzato sistemi ERP e amministrativi." },
@@ -1350,7 +1353,7 @@ export const MESSAGES = {
       projectsIntro: "{n} démonstrations fondées sur des données et scénarios simulés. Chacune inclut le code source, des données d'exemple et des instructions.",
       applicationsKicker: "Logiciels à découvrir",
       applicationsTitle: "Applications",
-      applicationsIntro: "La console d'opérations satellites, la console d'intégration RH–ERP, la console d'exploitation de la mine de cuivre, le moniteur de surveillance de la tuberculose bovine et Daily Data Lab fonctionnent sur ce site. Power BI et les applications avec serveur incluent le code source et les instructions de configuration.",
+      applicationsIntro: "La console d'opérations satellites, la console d'intégration RH–ERP, la console d'exploitation de la mine de cuivre, le moniteur de surveillance de la tuberculose bovine, la page séismes et météo à Mexicali et Daily Data Lab fonctionnent sur ce site. Power BI et les applications avec serveur incluent le code source et les instructions de configuration.",
       learningKicker: "Apprentissage continu",
       learningTitle: "Parcours de formation",
       learningIntro: "Cours suivis sur LinkedIn Learning depuis 2019, organisés par compétence et reliés aux projets où j'ai appliqué ces acquis.",
@@ -1622,7 +1625,8 @@ export const MESSAGES = {
       "15-excel-data-cleaning-lesson": { title: "Cours de nettoyage de données avec Excel", text: "Cours guidé, classeur d'exercices et grille d'évaluation pour nettoyer et résumer des données d'inspection." },
       "16-inspection-model-mlops": { title: "Pipeline de modèle de durée d'inspection", text: "Entraîne, évalue et versionne un petit modèle de régression face à une référence avec un jeu de test fixe." },
       "17-copper-mine-operations": { title: "Console d'exploitation d'une mine de cuivre", text: "Suit une mine de cuivre à ciel ouvert fictive du sondage au cuivre : modèle de ressources krigé, optimisation de la fosse, flotte de roulage, modèle de récupération de l'usine, réconciliation et QA/QC des analyses." },
-      "18-bovine-tb-drift-monitor": { title: "Moniteur de surveillance de la tuberculose bovine", text: "Rejoue des statistiques publiques réelles sur la tuberculose bovine en Grande-Bretagne et en Irlande, mises à l'échelle des importations de bovins du Mexique vers les États-Unis, pour montrer quand le seuil d'un modèle de dépistage devient obsolète et ce que coûte chaque correction." }
+      "18-bovine-tb-drift-monitor": { title: "Moniteur de surveillance de la tuberculose bovine", text: "Rejoue des statistiques publiques réelles sur la tuberculose bovine en Grande-Bretagne et en Irlande, mises à l'échelle des importations de bovins du Mexique vers les États-Unis, pour montrer quand le seuil d'un modèle de dépistage devient obsolète et ce que coûte chaque correction." },
+      "19-mexicali-quake-weather": { title: "Séismes et météo à Mexicali", text: "Affiche les derniers séismes de l’USGS près de Mexicali, ou de n’importe quelle ville, à côté de la météo en direct d’Open-Meteo, et vérifie sur 30 jours de données si les séismes se regroupent avec un type de temps." }
     },
     timeline: [
       { title: "Logiciels publics, ERP et opérations informatiques", text: "J'ai créé des applications web et de bureau internes à Mexicali, géré l'infrastructure et les budgets informatiques, et développé des systèmes ERP et administratifs." },

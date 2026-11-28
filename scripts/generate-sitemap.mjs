@@ -25,6 +25,7 @@ const pages = [
   { path: "projects/09-employee-erp-integration/index.html" },
   { path: "projects/17-copper-mine-operations/index.html" },
   { path: "projects/18-bovine-tb-drift-monitor/index.html" },
+  { path: "projects/19-mexicali-quake-weather/index.html" },
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

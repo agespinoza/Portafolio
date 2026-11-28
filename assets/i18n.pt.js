@@ -47,7 +47,7 @@ export const PT = {
     "projectsIntro": "{n} demonstrações com dados e cenários simulados. Cada uma inclui código-fonte, dados de exemplo e instruções.",
     "applicationsKicker": "Software para explorar",
     "applicationsTitle": "Aplicativos",
-    "applicationsIntro": "O Satellite Operations Console, o RH–ERP Integration Console, o Copper Mine Operations Console, o monitor de vigilância da tuberculose bovina e o Daily Data Lab operam neste local. O Power BI e os aplicativos baseados em servidor incluem código-fonte e instruções de configuração.",
+    "applicationsIntro": "O Satellite Operations Console, o RH–ERP Integration Console, o Copper Mine Operations Console, o monitor de vigilância da tuberculose bovina, a página de terremotos e clima em Mexicali e o Daily Data Lab operam neste local. O Power BI e os aplicativos baseados em servidor incluem código-fonte e instruções de configuração.",
     "learningKicker": "Aprendizagem contínua",
     "learningTitle": "Registro de aprendizagem",
     "learningIntro": "Cursos realizados no LinkedIn Learning desde 2019, organizados por área e relacionados aos projetos onde apliquei o que aprendi.",
@@ -377,6 +377,10 @@ export const PT = {
     "18-bovine-tb-drift-monitor": {
       "title": "Monitor de vigilância da tuberculose bovina",
       "text": "Reproduz estatísticas públicas reais de tuberculose bovina da Grã-Bretanha e da Irlanda, escaladas pelas importações de gado do México para os EUA, para mostrar quando o limiar de um modelo de triagem fica desatualizado e quanto custa cada correção."
+    },
+    "19-mexicali-quake-weather": {
+      "title": "Terremotos e clima em Mexicali",
+      "text": "Mostra os terremotos mais recentes do USGS perto de Mexicali, ou de qualquer cidade, ao lado do clima ao vivo do Open-Meteo, e verifica com 30 dias de dados se os terremotos se agrupam em algum tipo de clima."
     }
   },
   "timeline": [

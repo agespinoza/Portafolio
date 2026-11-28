@@ -47,7 +47,7 @@ export const ZH = {
     "projectsIntro": "{n} 个使用模拟数据和场景的演示，每个都附有源代码、示例数据和使用说明。",
     "applicationsKicker": "探索软件",
     "applicationsTitle": "应用",
-    "applicationsIntro": "卫星操作控制台、RH-ERP 集成控制台、铜矿操作控制台、牛结核病监测器和 Daily Data Lab 在此站点运行。 Power BI 和基于服务器的应用程序包括源代码和设置说明。",
+    "applicationsIntro": "卫星操作控制台、RH-ERP 集成控制台、铜矿操作控制台、牛结核病监测器、墨西卡利地震与天气页面和 Daily Data Lab 在此站点运行。 Power BI 和基于服务器的应用程序包括源代码和设置说明。",
     "learningKicker": "持续学习",
     "learningTitle": "学习记录",
     "learningIntro": "自 2019 年以来在 LinkedIn Learning 上完成的课程，按领域组织，并与我应用所学知识的项目相关。",
@@ -377,6 +377,10 @@ export const ZH = {
     "18-bovine-tb-drift-monitor": {
       "title": "牛结核病监测器",
       "text": "回放英国和爱尔兰真实的牛结核病公开统计数据，并按从墨西哥输往美国的牛只进口量进行缩放，展示筛查模型的阈值何时失效以及每种修正的成本。"
+    },
+    "19-mexicali-quake-weather": {
+      "title": "墨西卡利地震与天气",
+      "text": "在 Open-Meteo 实时天气旁显示 USGS 记录的墨西卡利（或任意城市）附近最新地震，并用 30 天的数据检验地震是否集中出现在某种天气中。"
     }
   },
   "timeline": [
