@@ -380,7 +380,7 @@ export const ZH = {
     },
     "19-mexicali-quake-weather": {
       "title": "墨西卡利地震与天气",
-      "text": "在 Open-Meteo 实时天气旁显示 USGS 记录的墨西卡利（或任意城市）附近最新地震，并用 30 天的数据检验地震是否集中出现在某种天气中。"
+      "text": "把 USGS 的实时地震按真实深度放在墨西卡利（或任意城市）的三维地形图上，旁边是 Open-Meteo 的实时天气，并用 30 天的数据检验地震是否随天气变化。"
     }
   },
   "timeline": [

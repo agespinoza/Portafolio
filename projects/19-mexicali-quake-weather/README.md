@@ -1,30 +1,46 @@
 # Mexicali Earthquakes and Weather
 
-A single HTML page, in Spanish ("Temblores y clima"), that puts live earthquakes and live weather side by side for Mexicali, Baja California. Eight cities are built in, and the search box finds any city in the world.
+A live console that puts the latest earthquakes from the US Geological Survey on a 3D relief map of Mexicali, Baja California, each one at its real depth, beside the weather right now from Open-Meteo. It then checks 30 days of both to see whether earthquakes come with heat, cold or low pressure. Eight cities are built in, and the search box finds any place in the world.
+
+It uses the same night theme, navigation and seven languages as the portfolio's other consoles (English, Spanish, Japanese, Italian, French, Brazilian Portuguese and Simplified Chinese; choose with `?lang=xx`).
 
 ## What it shows
 
-| Section | What it answers |
+| Panel | What it answers |
 | --- | --- |
-| Latest nearby earthquake | Magnitude, place, time, distance and depth of the latest earthquake in the chosen radius (100, 250 or 500 km), counts for the last 24 hours and 7 days, and a seismograph-style strip of the past week. |
-| Weather now | Temperature, feels-like, humidity, pressure, wind and rain, plus a six-day forecast. |
-| Does the weather have anything to do with earthquakes? | Places each earthquake from the last 30 days on the hourly temperature line, and compares the share of earthquakes in cold, mild and hot hours (and low, medium and high pressure) with the share of hours in each band. Explains why weather does not cause earthquakes and why it can look as if it does. |
-| Recent earthquakes | A list for the chosen city, Mexico, the United States, or the world (M4.5+) over the last 7 days, with links to each USGS event page. |
-| If it shakes again | Basic safety steps and official sources. |
-
-The page refreshes itself every 5 minutes. It saves the chosen city and radius in the browser.
+| Key figures | Latest nearby earthquake, earthquakes in 7 days and in 24 hours, the strongest of the week, and the temperature now. |
+| 01 3D map | Real relief and sea floor with satellite imagery; every earthquake of the last 30 days within the radius hangs at its USGS depth, coloured by magnitude. Drag to turn, zoom, change the vertical scale, hover for details, click to open the USGS event page. |
+| 02 Seismograph strip | The last 7 days as a seismograph: one line per earthquake, taller for stronger. |
+| 03 Weather now | Temperature, feels-like, humidity, pressure, wind, rain and a six-day forecast. |
+| 04 30-day check | Each earthquake on the hourly temperature line, and the share of earthquakes in cold, mild and hot hours (and low, medium and high pressure) against the share of hours with that weather. |
+| 05 Recent earthquakes | The last 7 days near the city, in Mexico, in the United States, or worldwide (M4.5+). |
+| 06 What the science says | Why weather does not cause earthquakes, why it can seem to, and what to do if it shakes again. |
+| 07 Sources | Publisher, use and licence of every source. |
 
 ## Data
 
-All data is public and loaded live from the browser. Nothing is stored in this repository.
+All data is public and loaded live in the browser. Nothing is stored in this repository, and the page refreshes itself every 5 minutes.
 
 | Source | Used for |
 | --- | --- |
-| [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/fdsnws/event/1/): FDSN event query and the [M2.5+ weekly feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) | Earthquakes near the city (30 days, M1+) and across the world (7 days, M2.5+) |
-| [Open-Meteo](https://open-meteo.com/) forecast API | Current weather, 30 past days of hourly temperature and pressure, and the six-day forecast |
-| [Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) geocoding API | The city search |
+| [USGS FDSN event service](https://earthquake.usgs.gov/fdsnws/event/1/) | Earthquakes near the city, last 30 days, M1 and up |
+| [USGS M2.5+ weekly feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) | Earthquakes in Mexico, the US and the world, last 7 days |
+| [Open-Meteo forecast API](https://open-meteo.com/en/docs) | Weather now, 30 days of hourly temperature and pressure, six-day forecast |
+| [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api) | City search |
+| [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen, AWS Open Data) | Relief and sea floor for the 3D map |
+| [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) | Satellite imagery draped on the relief |
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `index.html` | Page structure, with English text marked for translation |
+| `app.js` | Data loading, key figures, charts, list and controls |
+| `map3d.js` | The 3D map (three.js): terrain from elevation tiles, imagery, earthquakes at depth |
+| `i18n.js`, `messages.js` | Language handling and the six translations |
+| `styles.css` | The consoles' night theme plus this page's pieces |
 
 ## How to open it
 
 - On the site: [agespinoza.github.io/Portafolio/projects/19-mexicali-quake-weather/](https://agespinoza.github.io/Portafolio/projects/19-mexicali-quake-weather/index.html)
-- Locally: open `index.html` in Chrome, Edge, Safari or Firefox. It needs an internet connection and no build or server.
+- Locally: the page uses JavaScript modules, so serve the repository root, for example `python3 -m http.server`, and open `http://localhost:8000/projects/19-mexicali-quake-weather/`. It needs an internet connection and a browser with WebGL for the 3D map; everything else works without WebGL.

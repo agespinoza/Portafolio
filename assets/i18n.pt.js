@@ -380,7 +380,7 @@ export const PT = {
     },
     "19-mexicali-quake-weather": {
       "title": "Terremotos e clima em Mexicali",
-      "text": "Mostra os terremotos mais recentes do USGS perto de Mexicali, ou de qualquer cidade, ao lado do clima ao vivo do Open-Meteo, e verifica com 30 dias de dados se os terremotos se agrupam em algum tipo de clima."
+      "text": "Coloca os terremotos ao vivo do USGS em um mapa 3D com relevo de Mexicali, ou de qualquer cidade, cada um na sua profundidade real, ao lado do clima ao vivo do Open-Meteo, e verifica com 30 dias de dados se os terremotos acompanham o clima."
     }
   },
   "timeline": [

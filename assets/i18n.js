@@ -348,7 +348,7 @@ export const MESSAGES = {
       "16-inspection-model-mlops": { title: "Pipeline de modelo de duración de inspección", text: "Entrena, evalúa y versiona un modelo de regresión pequeño frente a una línea base y una partición de prueba fija." },
       "17-copper-mine-operations": { title: "Consola de operaciones de una mina de cobre", text: "Sigue una mina de cobre a cielo abierto ficticia del barreno al cobre: modelo de recursos por kriging, optimización del pit, flota de acarreo, modelo de recuperación de planta, reconciliación y QA/QC de ensayes." },
       "18-bovine-tb-drift-monitor": { title: "Monitor de vigilancia de tuberculosis bovina", text: "Reproduce estadísticas públicas reales de tuberculosis bovina de Gran Bretaña e Irlanda, escaladas con las importaciones de ganado de México a EE. UU., para mostrar cuándo el umbral de un modelo de detección se vuelve obsoleto y cuánto cuesta cada corrección." },
-      "19-mexicali-quake-weather": { title: "Temblores y clima en Mexicali", text: "Muestra los temblores más recientes de USGS cerca de Mexicali, o de cualquier ciudad, junto al clima en vivo de Open-Meteo, y revisa con 30 días de datos si los temblores se agrupan con algún tipo de clima." }
+      "19-mexicali-quake-weather": { title: "Temblores y clima en Mexicali", text: "Coloca los temblores en vivo de USGS en un mapa 3D con relieve de Mexicali, o de cualquier ciudad, cada uno a su profundidad real, junto al clima en vivo de Open-Meteo, y revisa con 30 días de datos si los temblores siguen al clima." }
     },
     timeline: [
       { title: "Software público, ERP y operaciones de TI", text: "Creé aplicaciones internas web y de escritorio en Mexicali, administré infraestructura y presupuestos de TI, y desarrollé sistemas ERP y administrativos." },
@@ -774,7 +774,7 @@ export const MESSAGES = {
       "16-inspection-model-mlops": { title: "検査時間モデルのパイプライン", text: "固定ホールドアウトでベースラインと比較し、小規模な回帰モデルを学習・評価・バージョン管理します。" },
       "17-copper-mine-operations": { title: "銅鉱山オペレーションコンソール", text: "架空の露天掘り銅鉱山をボーリングから銅まで追跡：クリギングによる資源モデル、ピット最適化、運搬フリート、選鉱回収率モデル、リコンシリエーション、分析のQA/QC。" },
       "18-bovine-tb-drift-monitor": { title: "牛結核病サーベイランス・モニター", text: "英国とアイルランドの牛結核に関する実際の公開統計を、メキシコから米国への牛の輸入頭数で調整して再生し、スクリーニングモデルのしきい値がいつ古くなるか、各対策にどれだけのコストがかかるかを示します。" },
-      "19-mexicali-quake-weather": { title: "メキシカリの地震と天気", text: "メキシカリ（または任意の都市）周辺のUSGSによる最新の地震を、Open-Meteoのリアルタイムの天気と並べて表示し、30日分のデータで地震が特定の天気に集中するかを確かめます。" }
+      "19-mexicali-quake-weather": { title: "メキシカリの地震と天気", text: "USGSのリアルタイムの地震を、メキシカリ（または任意の都市）の3D地形図上に実際の深さで表示し、Open-Meteoのリアルタイムの天気と並べて、30日分のデータで地震が天気に左右されるかを確かめます。" }
     },
     timeline: [
       { title: "公共向けソフトウェア、ERP、IT運用", text: "メヒカリで社内Web・デスクトップアプリを開発し、ITインフラと予算を管理し、ERPや管理システムを構築しました。" },
@@ -1200,7 +1200,7 @@ export const MESSAGES = {
       "16-inspection-model-mlops": { title: "Pipeline del modello di durata ispezioni", text: "Addestra, valuta e versiona un piccolo modello di regressione rispetto a una baseline con holdout fisso." },
       "17-copper-mine-operations": { title: "Console operativa di una miniera di rame", text: "Segue una miniera di rame a cielo aperto immaginaria dal sondaggio al rame: modello delle risorse con kriging, ottimizzazione della cava, flotta di trasporto, modello di recupero dell'impianto, riconciliazione e QA/QC delle analisi." },
       "18-bovine-tb-drift-monitor": { title: "Monitor di sorveglianza della tubercolosi bovina", text: "Riproduce statistiche pubbliche reali sulla tubercolosi bovina di Gran Bretagna e Irlanda, scalate sulle importazioni di bovini dal Messico agli Stati Uniti, per mostrare quando la soglia di un modello di screening diventa obsoleta e quanto costa ogni correzione." },
-      "19-mexicali-quake-weather": { title: "Terremoti e meteo a Mexicali", text: "Mostra i terremoti più recenti registrati dall’USGS vicino a Mexicali, o a qualsiasi città, accanto al meteo in tempo reale di Open-Meteo, e verifica su 30 giorni di dati se i terremoti si concentrano con un certo tipo di tempo." }
+      "19-mexicali-quake-weather": { title: "Terremoti e meteo a Mexicali", text: "Colloca i terremoti in tempo reale dell’USGS su una mappa 3D in rilievo di Mexicali, o di qualsiasi città, ciascuno alla sua profondità reale, accanto al meteo in tempo reale di Open-Meteo, e verifica su 30 giorni di dati se i terremoti seguono il tempo." }
     },
     timeline: [
       { title: "Software pubblico, ERP e operazioni IT", text: "Ho sviluppato applicazioni web e desktop interne a Mexicali, gestito infrastrutture e budget IT e realizzato sistemi ERP e amministrativi." },
@@ -1626,7 +1626,7 @@ export const MESSAGES = {
       "16-inspection-model-mlops": { title: "Pipeline de modèle de durée d'inspection", text: "Entraîne, évalue et versionne un petit modèle de régression face à une référence avec un jeu de test fixe." },
       "17-copper-mine-operations": { title: "Console d'exploitation d'une mine de cuivre", text: "Suit une mine de cuivre à ciel ouvert fictive du sondage au cuivre : modèle de ressources krigé, optimisation de la fosse, flotte de roulage, modèle de récupération de l'usine, réconciliation et QA/QC des analyses." },
       "18-bovine-tb-drift-monitor": { title: "Moniteur de surveillance de la tuberculose bovine", text: "Rejoue des statistiques publiques réelles sur la tuberculose bovine en Grande-Bretagne et en Irlande, mises à l'échelle des importations de bovins du Mexique vers les États-Unis, pour montrer quand le seuil d'un modèle de dépistage devient obsolète et ce que coûte chaque correction." },
-      "19-mexicali-quake-weather": { title: "Séismes et météo à Mexicali", text: "Affiche les derniers séismes de l’USGS près de Mexicali, ou de n’importe quelle ville, à côté de la météo en direct d’Open-Meteo, et vérifie sur 30 jours de données si les séismes se regroupent avec un type de temps." }
+      "19-mexicali-quake-weather": { title: "Séismes et météo à Mexicali", text: "Place les séismes en direct de l’USGS sur une carte 3D en relief de Mexicali, ou de n’importe quelle ville, chacun à sa profondeur réelle, à côté de la météo en direct d’Open-Meteo, et vérifie sur 30 jours de données si les séismes suivent la météo." }
     },
     timeline: [
       { title: "Logiciels publics, ERP et opérations informatiques", text: "J'ai créé des applications web et de bureau internes à Mexicali, géré l'infrastructure et les budgets informatiques, et développé des systèmes ERP et administratifs." },

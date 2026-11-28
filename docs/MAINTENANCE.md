@@ -85,6 +85,7 @@ GitHub Pages lets browsers cache every file for 10 minutes. Without versions, a 
 | 09 HR–ERP Integration Console | `node projects/09-employee-erp-integration/generate_data.mjs` | `node --test projects/09-employee-erp-integration/engine.test.mjs` |
 | 17 Copper Mine Operations Console | `python3 projects/17-copper-mine-operations/pipeline/build.py` (about a minute, seeded) | `python3 -m unittest discover -s projects/17-copper-mine-operations/tests` and `node --test projects/17-copper-mine-operations/mine.test.mjs` |
 | 18 Bovine TB Surveillance Monitor | `python3 projects/18-bovine-tb-drift-monitor/build_data.py` (downloads Defra/APHA, CSO and USDA ERS files; add `--cache DIR` to reuse saved copies) | `node --test projects/18-bovine-tb-drift-monitor/engine.test.mjs` |
+| 19 Mexicali Earthquakes and Weather | None stored: USGS, Open-Meteo, Terrain Tiles and Esri imagery load live in the browser. Translations in `messages.js` were drafted by a local model and checked with the keys and placeholders of the English text. | Review in the browser (the 3D map needs WebGL). |
 
 When a change alters the number of tests, update the count quoted in that project's README.
 
