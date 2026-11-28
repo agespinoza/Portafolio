@@ -1,4 +1,4 @@
-/* Mexicali Earthquakes and Weather — the consoles' night theme built on the
+/* Earthquakes and Weather — the consoles' night theme built on the
    portfolio's tokens (Instrument Serif, Inter, JetBrains Mono, night navy). */
 :root {
   color-scheme: dark;
@@ -363,3 +363,5 @@ select { padding-right: 28px; cursor: pointer; max-width: 100%; text-overflow: e
 .safety-title { font: 400 24px/1.1 var(--serif); margin: 28px 0 12px; }
 @media (max-width: 900px) { .test-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .days { grid-template-columns: repeat(3, minmax(0, 1fr)); } .band-bars li { grid-template-columns: minmax(0, 1fr); } .map3d { height: 380px; } }
+.coverage { margin: -20px 0 32px; max-width: 78ch; padding: 10px 14px; border-left: 3px solid var(--copper); background: rgba(227, 163, 95, .07); border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink-2); }
+.coverage[hidden] { display: none; }

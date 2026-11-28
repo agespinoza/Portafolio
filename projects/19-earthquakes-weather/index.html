@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mexicali Earthquakes and Weather | Alicia Espinoza</title>
-<meta name="description" content="Live USGS earthquakes on a 3D relief map, beside live Open-Meteo weather, for Mexicali or any city, with a 30-day check of whether earthquakes follow the weather.">
+<title>Earthquakes and Weather | Alicia Espinoza</title>
+<meta name="description" content="Live USGS earthquakes on a 3D relief map beside live Open-Meteo weather, for dozens of cities in earthquake country or any place in the world, with a 30-day check of whether earthquakes follow the weather.">
 <meta name="color-scheme" content="dark">
-<link rel="canonical" href="https://agespinoza.github.io/Portafolio/projects/19-mexicali-quake-weather/index.html">
+<link rel="canonical" href="https://agespinoza.github.io/Portafolio/projects/19-earthquakes-weather/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1424'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f4efe6' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128a">
+<link rel="stylesheet" href="styles.css?v=20261128c">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -52,11 +52,12 @@
 <main id="main">
 <section class="hero wrap">
   <p class="breadcrumb"><a href="../../index.html#applications" data-portfolio-link data-i18n="hero.back">← Applications</a></p>
-  <p class="kicker"><span data-i18n="hero.kicker">Live public data</span> <span id="hero-place">Mexicali, Baja California</span></p>
+  <p class="kicker"><span data-i18n="hero.kicker">Live public data</span> <span id="hero-place"></span></p>
   <h1><span data-i18n="hero.title">The ground moves.</span> <em data-i18n="hero.titleEm">Does the weather?</em></h1>
-  <p class="lead" data-i18n="hero.lead">Mexicali sits where the Pacific and North American plates grind past each other, so the ground shakes often. This page puts the latest earthquakes from the US Geological Survey on a 3D relief map, each one at its real depth, beside the weather right now from Open-Meteo. Then it checks a month of both to see whether earthquakes come with heat, cold or low pressure.</p>
-  <p class="badge-line"><span class="sim-badge sim-badge--live" data-i18n="hero.badge">Live data · refreshes every 5 minutes</span> <span data-i18n="hero.note">Nothing here is simulated. Pick another city or search for any place in the world; the radius sets how far from the city earthquakes are counted.</span></p>
+  <p class="lead" data-i18n="hero.lead">Earthquakes happen where tectonic plates meet: around the Pacific Ring of Fire from Chile to Japan, and across the belt from the Mediterranean to the Himalayas. This page puts the latest earthquakes from the US Geological Survey on a 3D relief map of the city you choose, each one at its real depth, beside the weather right now from Open-Meteo. Then it checks a month of both to see whether earthquakes come with heat, cold or low pressure.</p>
+  <p class="badge-line"><span class="sim-badge sim-badge--live" data-i18n="hero.badge">Live data · refreshes every 5 minutes</span> <span id="hero-note"></span></p>
   <div class="kpis" id="kpis"></div>
+  <p class="coverage" id="coverage" hidden></p>
 </section>
 
 <section class="controls" aria-label="Controls" data-i18n-aria="controls.aria">
@@ -68,7 +69,7 @@
       <form class="field search" id="search-form" role="search">
         <label for="search" data-i18n="controls.search">Search any city</label>
         <span class="search__row">
-          <input id="search" type="search" autocomplete="off" placeholder="Ensenada, Tokyo, Lima…" data-i18n-placeholder="controls.searchPlaceholder">
+          <input id="search" type="search" autocomplete="off" placeholder="Kathmandu, Lima, Naples…" data-i18n-placeholder="controls.searchPlaceholder">
           <button type="submit" class="button" data-i18n="controls.go">Search</button>
         </span>
         <span class="search__results" id="search-results" hidden></span>
@@ -174,7 +175,7 @@
     <div class="notes__grid">
       <div>
         <h3 data-i18n="method.idTitle">An old idea</h3>
-        <p data-i18n="method.id">“Earthquake weather” goes back to Aristotle, who thought earthquakes were winds trapped underground. The USGS has looked for it: earthquakes happen about as often in heat, cold and rain. Mexicali’s earthquakes start several kilometres down, on faults such as the Imperial and Cerro Prieto, where the plates slide past each other. Surface weather has no force to move that.</p>
+        <p data-i18n="method.id">“Earthquake weather” goes back to Aristotle, who thought earthquakes were winds trapped underground. The USGS has looked for it: earthquakes happen about as often in heat, cold and rain. Most earthquakes start several kilometres down, on faults where plates slide past or under each other, such as the San Andreas in California or the subduction zones off Japan and Chile. Surface weather has no force to move that.</p>
       </div>
       <div>
         <h3 data-i18n="method.seemTitle">Why it can seem true</h3>
@@ -190,7 +191,7 @@
       <div><h3 data-i18n="safety.dropTitle">Drop, cover, hold on</h3><p data-i18n="safety.drop">Get under a sturdy table or next to an inside wall, away from windows and things that can fall.</p></div>
       <div><h3 data-i18n="safety.afterTitle">Expect aftershocks</h3><p data-i18n="safety.after">Smaller earthquakes follow a strong one for days. That is normal; the list above shows them as they come in.</p></div>
       <div><h3 data-i18n="safety.gasTitle">Check gas and power</h3><p data-i18n="safety.gas">If you smell gas, get out and do not switch anything on. Look for cracks before going back inside.</p></div>
-      <div><h3 data-i18n="safety.officialTitle">Official sources</h3><p data-i18n="safety.official">Civil Protection and Mexico’s National Seismological Service (SSN). Distrust “predictions” on social media: nobody can predict earthquakes.</p></div>
+      <div><h3 data-i18n="safety.officialTitle">Official sources</h3><p data-i18n="safety.official">Your country’s civil protection agency and its national seismological service. Distrust “predictions” on social media: nobody can predict earthquakes.</p></div>
     </div>
   </section>
 
@@ -205,7 +206,7 @@
   </section>
 </div>
 </main>
-<footer class="foot"><div class="wrap foot__inner"><span>© 2026 Alicia Espinoza</span><span data-i18n="footer.data">Live public data from USGS and Open-Meteo. For Mexico, also check the SSN at UNAM.</span></div></footer>
-<script type="module" src="app.js?v=20261128a"></script>
+<footer class="foot"><div class="wrap foot__inner"><span>© 2026 Alicia Espinoza</span><span data-i18n="footer.data">Live public data from USGS and Open-Meteo. For official alerts, follow your national seismological service.</span></div></footer>
+<script type="module" src="app.js?v=20261128c"></script>
 </body>
 </html>

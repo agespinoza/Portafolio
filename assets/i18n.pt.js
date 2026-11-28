@@ -47,7 +47,7 @@ export const PT = {
     "projectsIntro": "{n} demonstrações com dados e cenários simulados. Cada uma inclui código-fonte, dados de exemplo e instruções.",
     "applicationsKicker": "Software para explorar",
     "applicationsTitle": "Aplicativos",
-    "applicationsIntro": "O Satellite Operations Console, o RH–ERP Integration Console, o Copper Mine Operations Console, o monitor de vigilância da tuberculose bovina, a página de terremotos e clima em Mexicali e o Daily Data Lab operam neste local. O Power BI e os aplicativos baseados em servidor incluem código-fonte e instruções de configuração.",
+    "applicationsIntro": "O Satellite Operations Console, o RH–ERP Integration Console, o Copper Mine Operations Console, o monitor de vigilância da tuberculose bovina, a página de terremotos e clima e o Daily Data Lab operam neste local. O Power BI e os aplicativos baseados em servidor incluem código-fonte e instruções de configuração.",
     "learningKicker": "Aprendizagem contínua",
     "learningTitle": "Registro de aprendizagem",
     "learningIntro": "Cursos realizados no LinkedIn Learning desde 2019, organizados por área e relacionados aos projetos onde apliquei o que aprendi.",
@@ -378,9 +378,9 @@ export const PT = {
       "title": "Monitor de vigilância da tuberculose bovina",
       "text": "Reproduz estatísticas públicas reais de tuberculose bovina da Grã-Bretanha e da Irlanda, escaladas pelas importações de gado do México para os EUA, para mostrar quando o limiar de um modelo de triagem fica desatualizado e quanto custa cada correção."
     },
-    "19-mexicali-quake-weather": {
-      "title": "Terremotos e clima em Mexicali",
-      "text": "Coloca os terremotos ao vivo do USGS em um mapa 3D com relevo de Mexicali, ou de qualquer cidade, cada um na sua profundidade real, ao lado do clima ao vivo do Open-Meteo, e verifica com 30 dias de dados se os terremotos acompanham o clima."
+    "19-earthquakes-weather": {
+      "title": "Terremotos e clima",
+      "text": "Coloca os terremotos ao vivo do USGS em um mapa 3D com relevo, cada um na sua profundidade real, ao lado do clima ao vivo do Open-Meteo para dezenas de cidades em zonas sísmicas ou qualquer lugar do mundo, e verifica com 30 dias de dados se os terremotos acompanham o clima."
     }
   },
   "timeline": [

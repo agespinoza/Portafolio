@@ -1,4 +1,4 @@
-import { LANGUAGES, LANGUAGE_NAMES, ago, dateTime, language, localeFor, num, site, tr, translatePage } from './i18n.js?v=20261128a';
+import { LANGUAGES, LANGUAGE_NAMES, ago, dateTime, language, localeFor, num, site, tr, translatePage } from './i18n.js?v=20261128c';
 
 const $ = selector => document.querySelector(selector);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -21,19 +21,69 @@ const svg = (tag, attrs = {}, ...children) => {
 
 const DAY = 864e5;
 const REFRESH_MS = 5 * 60 * 1000;
+// Cities in earthquake country. Names: English, then only the languages where the name differs
+// (order: es, ja, it, fr, pt, zh). Countries are named by the browser (Intl.DisplayNames) in every language.
+const N = (en, es, ja, it, fr, pt, zh) => ({ en, es: es || en, ja, it: it || en, fr: fr || en, pt: pt || en, zh });
+const C = (id, region, cc, tz, lat, lon, name) => ({ id, region, cc, tz, lat, lon, names: name });
 const PRESETS = [
-    { id: 'mexicali', name: 'Mexicali', admin: ['place.bc', 'Baja California, Mexico'], lat: 32.6245, lon: -115.4523 },
-    { id: 'tijuana', name: 'Tijuana', admin: ['place.bc', 'Baja California, Mexico'], lat: 32.5149, lon: -117.0382 },
-    { id: 'hermosillo', name: 'Hermosillo', admin: ['place.son', 'Sonora, Mexico'], lat: 29.0729, lon: -110.9559 },
-    { id: 'cdmx', name: ['city.cdmx', 'Mexico City'], admin: ['place.mx', 'Mexico'], lat: 19.4326, lon: -99.1332 },
-    { id: 'la', name: ['city.la', 'Los Angeles'], admin: ['place.ca', 'California, United States'], lat: 34.0522, lon: -118.2437 },
-    { id: 'phoenix', name: 'Phoenix', admin: ['place.az', 'Arizona, United States'], lat: 33.4484, lon: -112.074 },
-    { id: 'tokyo', name: ['city.tokyo', 'Tokyo'], admin: ['place.jp', 'Japan'], lat: 35.6762, lon: 139.6503 },
-    { id: 'santiago', name: 'Santiago', admin: ['place.cl', 'Chile'], lat: -33.4489, lon: -70.6693 },
+    C('mexicali', 'americas', 'MX', 'America/Tijuana', 32.6245, -115.4523, N('Mexicali', '', 'メヒカリ', '', '', '', '墨西卡利')),
+    C('tijuana', 'americas', 'MX', 'America/Tijuana', 32.5149, -117.0382, N('Tijuana', '', 'ティフアナ', '', '', '', '蒂华纳')),
+    C('hermosillo', 'americas', 'MX', 'America/Hermosillo', 29.0729, -110.9559, N('Hermosillo', '', 'エルモシージョ', '', '', '', '埃莫西约')),
+    C('cdmx', 'americas', 'MX', 'America/Mexico_City', 19.4326, -99.1332, N('Mexico City', 'Ciudad de México', 'メキシコシティ', 'Città del Messico', 'Mexico', 'Cidade do México', '墨西哥城')),
+    C('oaxaca', 'americas', 'MX', 'America/Mexico_City', 17.0732, -96.7266, N('Oaxaca', '', 'オアハカ', '', '', '', '瓦哈卡')),
+    C('acapulco', 'americas', 'MX', 'America/Mexico_City', 16.8531, -99.8237, N('Acapulco', '', 'アカプルコ', '', '', '', '阿卡普尔科')),
+    C('la', 'americas', 'US', 'America/Los_Angeles', 34.0522, -118.2437, N('Los Angeles', 'Los Ángeles', 'ロサンゼルス', '', '', '', '洛杉矶')),
+    C('sf', 'americas', 'US', 'America/Los_Angeles', 37.7749, -122.4194, N('San Francisco', '', 'サンフランシスコ', '', '', 'São Francisco', '旧金山')),
+    C('seattle', 'americas', 'US', 'America/Los_Angeles', 47.6062, -122.3321, N('Seattle', '', 'シアトル', '', '', '', '西雅图')),
+    C('phoenix', 'americas', 'US', 'America/Phoenix', 33.4484, -112.074, N('Phoenix', '', 'フェニックス', '', '', '', '菲尼克斯')),
+    C('anchorage', 'americas', 'US', 'America/Anchorage', 61.2181, -149.9003, N('Anchorage', '', 'アンカレッジ', '', '', '', '安克雷奇')),
+    C('honolulu', 'americas', 'US', 'Pacific/Honolulu', 21.3069, -157.8583, N('Honolulu', '', 'ホノルル', '', '', '', '檀香山')),
+    C('vancouver', 'americas', 'CA', 'America/Vancouver', 49.2827, -123.1207, N('Vancouver', '', 'バンクーバー', '', '', '', '温哥华')),
+    C('sanjuan', 'americas', 'PR', 'America/Puerto_Rico', 18.4655, -66.1057, N('San Juan', '', 'サンフアン', '', '', '', '圣胡安')),
+    C('portauprince', 'americas', 'HT', 'America/Port-au-Prince', 18.5944, -72.3074, N('Port-au-Prince', 'Puerto Príncipe', 'ポルトープランス', 'Port-au-Prince', '', 'Porto Príncipe', '太子港')),
+    C('guatemala', 'americas', 'GT', 'America/Guatemala', 14.6349, -90.5069, N('Guatemala City', 'Ciudad de Guatemala', 'グアテマラシティ', 'Città del Guatemala', 'Guatemala', 'Cidade da Guatemala', '危地马拉城')),
+    C('sansalvador', 'americas', 'SV', 'America/El_Salvador', 13.6929, -89.2182, N('San Salvador', '', 'サンサルバドル', '', '', '', '圣萨尔瓦多')),
+    C('managua', 'americas', 'NI', 'America/Managua', 12.1364, -86.2514, N('Managua', '', 'マナグア', '', '', '', '马那瓜')),
+    C('sanjose', 'americas', 'CR', 'America/Costa_Rica', 9.9281, -84.0907, N('San José', '', 'サンホセ', '', '', '', '圣何塞')),
+    C('bogota', 'americas', 'CO', 'America/Bogota', 4.711, -74.0721, N('Bogotá', '', 'ボゴタ', '', '', '', '波哥大')),
+    C('quito', 'americas', 'EC', 'America/Guayaquil', -0.1807, -78.4678, N('Quito', '', 'キト', '', '', '', '基多')),
+    C('lima', 'americas', 'PE', 'America/Lima', -12.0464, -77.0428, N('Lima', '', 'リマ', '', '', '', '利马')),
+    C('santiago', 'americas', 'CL', 'America/Santiago', -33.4489, -70.6693, N('Santiago', 'Santiago de Chile', 'サンティアゴ', '', '', '', '圣地亚哥')),
+    C('mendoza', 'americas', 'AR', 'America/Argentina/Mendoza', -32.8895, -68.8458, N('Mendoza', '', 'メンドーサ', '', '', '', '门多萨')),
+    C('tokyo', 'asia', 'JP', 'Asia/Tokyo', 35.6762, 139.6503, N('Tokyo', 'Tokio', '東京', '', '', 'Tóquio', '东京')),
+    C('sendai', 'asia', 'JP', 'Asia/Tokyo', 38.2682, 140.8694, N('Sendai', '', '仙台', '', '', '', '仙台')),
+    C('taipei', 'asia', 'TW', 'Asia/Taipei', 25.033, 121.5654, N('Taipei', 'Taipéi', '台北', '', 'Taipei', '', '台北')),
+    C('manila', 'asia', 'PH', 'Asia/Manila', 14.5995, 120.9842, N('Manila', '', 'マニラ', '', 'Manille', '', '马尼拉')),
+    C('jakarta', 'asia', 'ID', 'Asia/Jakarta', -6.2088, 106.8456, N('Jakarta', 'Yakarta', 'ジャカルタ', 'Giacarta', 'Jakarta', 'Jacarta', '雅加达')),
+    C('chengdu', 'asia', 'CN', 'Asia/Shanghai', 30.5728, 104.0668, N('Chengdu', '', '成都', '', '', '', '成都')),
+    C('kathmandu', 'asia', 'NP', 'Asia/Kathmandu', 27.7172, 85.324, N('Kathmandu', 'Katmandú', 'カトマンズ', '', 'Katmandou', 'Catmandu', '加德满都')),
+    C('tehran', 'asia', 'IR', 'Asia/Tehran', 35.6892, 51.389, N('Tehran', 'Teherán', 'テヘラン', 'Teheran', 'Téhéran', 'Teerã', '德黑兰')),
+    C('wellington', 'asia', 'NZ', 'Pacific/Auckland', -41.2865, 174.7762, N('Wellington', '', 'ウェリントン', '', '', '', '惠灵顿')),
+    C('christchurch', 'asia', 'NZ', 'Pacific/Auckland', -43.5321, 172.6362, N('Christchurch', '', 'クライストチャーチ', '', '', '', '基督城')),
+    C('istanbul', 'emea', 'TR', 'Europe/Istanbul', 41.0082, 28.9784, N('Istanbul', 'Estambul', 'イスタンブール', '', '', 'Istambul', '伊斯坦布尔')),
+    C('athens', 'emea', 'GR', 'Europe/Athens', 37.9838, 23.7275, N('Athens', 'Atenas', 'アテネ', 'Atene', 'Athènes', 'Atenas', '雅典')),
+    C('naples', 'emea', 'IT', 'Europe/Rome', 40.8518, 14.2681, N('Naples', 'Nápoles', 'ナポリ', 'Napoli', '', 'Nápoles', '那不勒斯')),
+    C('lisbon', 'emea', 'PT', 'Europe/Lisbon', 38.7223, -9.1393, N('Lisbon', 'Lisboa', 'リスボン', 'Lisbona', 'Lisbonne', 'Lisboa', '里斯本')),
+    C('reykjavik', 'emea', 'IS', 'Atlantic/Reykjavik', 64.1466, -21.9426, N('Reykjavík', '', 'レイキャビク', '', '', '', '雷克雅未克')),
+    C('addis', 'emea', 'ET', 'Africa/Addis_Ababa', 9.03, 38.74, N('Addis Ababa', 'Adís Abeba', 'アディスアベバ', 'Addis Abeba', 'Addis-Abeba', 'Adis Abeba', '亚的斯亚贝巴')),
 ];
-const label = value => Array.isArray(value) ? tr(value[0], value[1]) : value;
-const placeName = p => label(p.name);
-const placeAdmin = p => label(p.admin) || '';
+const REGIONS = [['americas', 'Americas'], ['asia', 'Asia and Oceania'], ['emea', 'Europe, Middle East and Africa']];
+const countryName = (cc, lang = language) => {
+    if (!cc) return '';
+    try { return new Intl.DisplayNames([localeFor(lang)], { type: 'region' }).of(cc) || cc; } catch { return cc; }
+};
+const placeName = p => p.names ? (p.names[language] || p.names.en) : p.name;
+const placeAdmin = p => p.names ? countryName(p.cc) : (p.admin || '');
+/** First visit: the preset in the reader's own time zone, else one on the same continent. No location is asked for. */
+function defaultPlace() {
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* keep empty */ }
+    const exact = PRESETS.find(p => p.tz === zone);
+    if (exact) return exact;
+    const area = zone.split('/')[0];
+    const fallback = { America: 'cdmx', Asia: 'tokyo', Europe: 'istanbul', Africa: 'addis', Atlantic: 'reykjavik', Pacific: 'wellington', Australia: 'wellington' }[area] || 'tokyo';
+    return PRESETS.find(p => p.id === fallback);
+}
 
 const store = {
     get(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } },
@@ -41,12 +91,13 @@ const store = {
 };
 
 const state = {
-    place: PRESETS[0], radius: 250, tab: 'near',
+    place: null, radius: 250, tab: 'near',
     wx: null, near: [], week: [], map: null, timer: null, loading: false,
 };
 {
     const saved = store.get('eqw-place');
-    if (saved && Number.isFinite(saved.lat) && Number.isFinite(saved.lon)) state.place = PRESETS.find(p => p.id === saved.id) || saved;
+    if (saved && Number.isFinite(saved.lat) && Number.isFinite(saved.lon)) state.place = PRESETS.find(p => p.id === saved.id) || (saved.id ? null : saved);
+    state.place ||= defaultPlace();
     const radius = store.get('eqw-radius');
     if ([100, 250, 500].includes(radius)) state.radius = radius;
 }
@@ -119,11 +170,20 @@ const WMO = code => {
 
 function renderCityOptions() {
     const select = $('#city');
-    const options = PRESETS.map(p => el('option', { value: p.id }, placeName(p)));
-    if (!state.place.id) options.unshift(el('option', { value: 'custom' }, state.place.name));
-    select.replaceChildren(...options);
+    const collator = new Intl.Collator(localeFor(language));
+    const groups = REGIONS.map(([key, fallback]) => el('optgroup', { label: tr(`region.${key}`, fallback) },
+        PRESETS.filter(p => p.region === key)
+            .sort((a, b) => collator.compare(countryName(a.cc), countryName(b.cc)) || collator.compare(placeName(a), placeName(b)))
+            .map(p => el('option', { value: p.id }, `${placeName(p)} · ${countryName(p.cc)}`))));
+    if (!state.place.id) groups.unshift(el('option', { value: 'custom' }, [placeName(state.place), placeAdmin(state.place)].filter(Boolean).join(' · ')));
+    select.replaceChildren(...groups);
     select.value = state.place.id || 'custom';
     $('#hero-place').textContent = [placeName(state.place), placeAdmin(state.place)].filter(Boolean).join(', ');
+    const coverage = $('#coverage');
+    coverage.hidden = !state.place.cc || state.place.cc === 'US';
+    coverage.textContent = coverage.hidden ? '' : tr('coverage.note', 'Outside the United States, the USGS mostly records earthquakes of magnitude 4 and up, so small ones near {city} can be missing from the counts, the seismograph and the 30-day check. {country}’s national seismological service keeps the full record.', { city: placeName(state.place), country: countryName(state.place.cc) });
+    const countries = new Set(PRESETS.map(p => p.cc)).size;
+    $('#hero-note').textContent = tr('hero.note', 'Nothing here is simulated. Choose one of {n} cities in {c} countries, or search for any place in the world; the radius sets how far from the city earthquakes are counted.', { n: PRESETS.length, c: countries });
 }
 
 function setPlace(place) {
@@ -165,7 +225,7 @@ function initControls() {
                     onclick: () => {
                         results.hidden = true;
                         $('#search').value = '';
-                        setPlace({ name: r.name, admin, lat: r.latitude, lon: r.longitude });
+                        setPlace({ name: r.name, admin, cc: r.country_code, lat: r.latitude, lon: r.longitude });
                     },
                 }, el('strong', {}, r.name), el('span', {}, admin));
             }));
@@ -250,7 +310,7 @@ function renderKpis() {
 async function initMap() {
     const status = $('#map-status');
     try {
-        const { createMap, magColor } = await import('./map3d.js?v=20261128a');
+        const { createMap, magColor } = await import('./map3d.js?v=20261128c');
         state.magColor = magColor;
         state.map = createMap($('#map3d'), {
             onInteract: () => { $('#spin').checked = false; },
@@ -460,21 +520,35 @@ function drawTestChart(hours, quakes) {
 
 const US = /(Alaska|Hawaii|California|, CA$|Nevada|Oklahoma|Texas|Utah|Washington|Oregon|Idaho|Montana|Wyoming|Arizona|New Mexico|Colorado|Kansas|Tennessee|Missouri|Arkansas|Kentucky|Puerto Rico|Virgin Islands|Guam|New York|Maine|Carolina|Virginia|Georgia|Illinois|Indiana|Ohio|Nebraska|Dakota)/i;
 const isUS = p => US.test(p);
-const isMX = p => !isUS(p) && /(Mexico|México|, MX$|B\.C\.|Gulf of California)/i.test(p);
+// USGS names places in English: "12 km SW of Ciudad, Country". These cover names that differ from the browser's.
+const ALIASES = { MX: ['Mexico', 'México', 'B.C.', 'Gulf of California'], TR: ['Turkey', 'Türkiye'], PR: ['Puerto Rico'], CN: ['China'], TW: ['Taiwan'], IR: ['Iran'], NZ: ['New Zealand', 'Kermadec'] };
+function inCountry(place, cc) {
+    if (cc === 'US') return isUS(place);
+    if (cc === 'MX' && isUS(place)) return false;
+    const names = [countryName(cc, 'en'), ...(ALIASES[cc] || [])];
+    return names.some(name => place.includes(name));
+}
 
 function renderList() {
+    const cc = state.place.cc;
+    const country = countryName(cc);
     const tabs = [
         ['near', tr('list.near', 'Near {city}', { city: placeName(state.place) })],
-        ['mx', tr('list.mx', 'Mexico')], ['us', tr('list.us', 'United States')], ['world', tr('list.world', 'World (M4.5+)')],
-    ];
+        cc ? ['country', tr('list.country', '{country} (M2.5+)', { country })] : null,
+        ['world', tr('list.world', 'World (M4.5+)')],
+    ].filter(Boolean);
+    if (!tabs.some(([key]) => key === state.tab)) state.tab = 'near';
     $('#tabs').replaceChildren(...tabs.map(([key, text]) => el('button', {
         type: 'button', class: 'button button--small', 'aria-pressed': String(state.tab === key),
         onclick: () => { state.tab = key; renderList(); },
     }, text)));
     let rows, note;
     if (state.tab === 'near') { rows = state.near.filter(q => q.recent); note = tr('list.nearNote', 'Every earthquake within {r} km, M1 and up.', { r: state.radius }); }
-    else if (state.tab === 'mx') { rows = state.week.filter(q => isMX(q.place)); note = tr('list.mxNote', 'Mexico and the Gulf of California, M2.5 and up (USGS). For small earthquakes in southern Mexico, also check the SSN.'); }
-    else if (state.tab === 'us') { rows = state.week.filter(q => isUS(q.place)); note = tr('list.usNote', 'United States, M2.5 and up.'); }
+    else if (state.tab === 'country') {
+        rows = state.week.filter(q => inCountry(q.place, cc));
+        note = cc === 'US' ? tr('list.usNote', 'United States, M2.5 and up.')
+            : tr('list.countryNote', '{country}, M2.5 and up (USGS). Outside the United States small earthquakes can be missing; your national seismological service has the full record.', { country });
+    }
     else { rows = state.week.filter(q => q.mag >= 4.5); note = tr('list.worldNote', 'The whole world, M4.5 and up.'); }
     rows = [...rows].sort((a, b) => b.t - a.t);
     const count = rows.length > 80
@@ -499,7 +573,7 @@ function renderList() {
 function renderSources() {
     const rows = [
         ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/fdsnws/event/1/', tr('sources.usgsNear', 'Earthquakes near the city, last 30 days, M1 and up'), tr('sources.publicDomain', 'US public domain')],
-        ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php', tr('sources.usgsWorld', 'Earthquakes in Mexico, the US and the world, last 7 days, M2.5 and up'), tr('sources.publicDomain', 'US public domain')],
+        ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php', tr('sources.usgsWorld', 'Earthquakes in the city’s country and the world, last 7 days, M2.5 and up'), tr('sources.publicDomain', 'US public domain')],
         ['Open-Meteo', 'https://open-meteo.com/en/docs', tr('sources.weather', 'Weather now, hourly temperature and pressure for 30 days, six-day forecast'), 'CC BY 4.0'],
         ['Open-Meteo', 'https://open-meteo.com/en/docs/geocoding-api', tr('sources.geocoding', 'City search'), 'CC BY 4.0'],
         ['Terrain Tiles (Mapzen, AWS Open Data)', 'https://registry.opendata.aws/terrain-tiles/', tr('sources.relief', 'Relief and sea floor for the 3D map'), tr('sources.reliefLicence', 'Open, with attribution')],

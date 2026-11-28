@@ -7,12 +7,12 @@ import {
   projectText,
   t,
   timelineText,
-} from "./i18n.js?v=20261128c";
-import { DAILY_DATA_LAB_DAYS } from "./daily-data-lab-days.js?v=20261128c";
-import { getContributionCalendar } from "./contributions.js?v=20261128c";
-import { effectiveTheme, toggleTheme } from "./theme.js?v=20261128c";
-import { LAB_INSIGHT, insightText } from "./daily-data-lab-insights.js?v=20261128c";
-import { syncLanguageMeta } from "./seo.js?v=20261128c";
+} from "./i18n.js?v=20261128d";
+import { DAILY_DATA_LAB_DAYS } from "./daily-data-lab-days.js?v=20261128d";
+import { getContributionCalendar } from "./contributions.js?v=20261128d";
+import { effectiveTheme, toggleTheme } from "./theme.js?v=20261128d";
+import { LAB_INSIGHT, insightText } from "./daily-data-lab-insights.js?v=20261128d";
+import { syncLanguageMeta } from "./seo.js?v=20261128d";
 
 function el(tag, attrs, children) {
   var node = document.createElement(tag);
@@ -61,11 +61,11 @@ function labDaysNewestFirst() {
 function labArt(language, day, cls) {
   return el("div", { class: "lab-feature__art " + (cls || "") }, day.preview ? [
     el("img", {
-      class: day.previewLight ? "art-dark" : "", src: day.preview + "?v=20261128c",
+      class: day.previewLight ? "art-dark" : "", src: day.preview + "?v=20261128d",
       alt: dayText(language, day.slug, "previewAlt", day.previewAlt || ""), width: "792", height: "346", loading: "lazy",
     }),
     day.previewLight ? el("img", {
-      class: "art-light", src: day.previewLight + "?v=20261128c",
+      class: "art-light", src: day.previewLight + "?v=20261128d",
       alt: dayText(language, day.slug, "previewAlt", day.previewAlt || ""), width: "792", height: "346", loading: "lazy",
     }) : null,
   ] : []);
@@ -270,8 +270,8 @@ function renderContributionCalendar(language) {
       text: "Follows a fictional open-pit copper mine from drillhole to copper: kriged resource model, pit optimization, haul fleet, plant recovery model, reconciliation, and assay QA/QC." },
     { id: "18-bovine-tb-drift-monitor", title: "Bovine TB Surveillance Monitor", area: "ai", tech: ["JavaScript", "Model monitoring", "Data drift", "Public data", "Automated tests"], demo: true, applicationStatus: "Live demo on this site",
       text: "Replays real public bovine tuberculosis statistics from Great Britain and Ireland, scaled by US cattle imports from Mexico, to show when a screening model's threshold goes stale and what each fix costs." },
-    { id: "19-mexicali-quake-weather", title: "Mexicali Earthquakes and Weather", area: "analytics", tech: ["JavaScript", "three.js", "3D terrain", "USGS API", "Open-Meteo API", "Live public data"], demo: true, applicationStatus: "Live demo on this site",
-      text: "Puts live USGS earthquakes on a 3D relief map of Mexicali, or any city, each at its real depth, beside live Open-Meteo weather, and checks 30 days of data to see whether earthquakes follow the weather." }
+    { id: "19-earthquakes-weather", title: "Earthquakes and Weather", area: "analytics", tech: ["JavaScript", "three.js", "3D terrain", "USGS API", "Open-Meteo API", "Live public data"], demo: true, applicationStatus: "Live demo on this site",
+      text: "Puts live USGS earthquakes on a 3D relief map, each at its real depth, beside live Open-Meteo weather for dozens of cities in earthquake country or any place in the world, and checks 30 days of data to see whether earthquakes follow the weather." }
   ];
 
   /* Project count: computed from PROJECTS, so adding a project updates the hero stat and the intro in every language. */
@@ -308,7 +308,7 @@ function renderContributionCalendar(language) {
       projects: ["14-inspection-project-coordination", "01-trajectory-etl", "02-trajectory-visualization", "07-inspection-status-api"] },
     { years: "2026 – Present", title: "Production analytics & AI platforms",
       text: "Back in mining operations software since March 2026, partnering with data scientists to turn pipelines into production applications and supporting cloud analytics platforms, with a focus on MLOps.",
-      projects: ["17-copper-mine-operations", "16-inspection-model-mlops", "19-mexicali-quake-weather"] }
+      projects: ["17-copper-mine-operations", "16-inspection-model-mlops", "19-earthquakes-weather"] }
   ];
 
   var byId = {};
@@ -390,7 +390,7 @@ function renderContributionCalendar(language) {
     "09-employee-erp-integration": ["site.statusLiveDemo", "Live demo on this site"],
     "17-copper-mine-operations": ["site.statusLiveDemo", "Live demo on this site"],
     "18-bovine-tb-drift-monitor": ["site.statusLiveDemo", "Live demo on this site"],
-    "19-mexicali-quake-weather": ["site.statusLiveDemo", "Live demo on this site"],
+    "19-earthquakes-weather": ["site.statusLiveDemo", "Live demo on this site"],
     "10-internal-request-tracker": ["site.statusPhp", "Requires PHP 8.1 and SQLite"],
     "daily-data-lab": ["site.statusLiveApp", "Live app on this site"]
   };
