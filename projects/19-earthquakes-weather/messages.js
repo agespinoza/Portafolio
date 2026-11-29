@@ -124,7 +124,6 @@ export const MESSAGES = {
         "list.nearNote": "Todos los temblores en {r} km, M1 o más.",
         "coverage.note": "Fuera de Estados Unidos, el USGS registra sobre todo temblores de magnitud 4 o más, así que pueden faltar temblores chicos cerca de {city} en los conteos, el sismógrafo y la revisión de 30 días. El servicio sismológico nacional de {country} tiene el registro completo.",
         "list.worldNote": "Todo el mundo, M4.5 o más.",
-        "list.countCut": "{n} en total; se muestran los 80 más recientes.",
         "list.count": "{n} en total.",
         "list.mag": "Magnitud",
         "list.place": "Lugar",
@@ -221,7 +220,12 @@ export const MESSAGES = {
         "country.period": "Periodo",
         "country.days7": "Últimos 7 días",
         "country.days30": "Últimos 30 días",
-        "cmp.searchPlaceholder": "Osaka, Lima…"
+        "cmp.searchPlaceholder": "Osaka, Lima…",
+        "list.prev": "← Anterior",
+        "list.next": "Siguiente →",
+        "list.page": "Página {p} de {pages}",
+        "list.range": "{a}–{b} de {n}",
+        "list.pagerAria": "Páginas de la tabla"
     },
     ja: {
         "page.title": "地震と天気 | Alicia Espinoza",
@@ -345,7 +349,6 @@ export const MESSAGES = {
         "list.nearNote": "{r} km 以内のすべての地震、M1以上。",
         "coverage.note": "米国以外では、USGSは主にマグニチュード4以上の地震を記録しているため、{city}周辺の小さな地震は件数、地震計ストリップ、30日間チェックに含まれないことがあります。完全な記録は{country}の地震観測機関にあります。",
         "list.worldNote": "全世界、M4.5 以上。",
-        "list.countCut": "合計 {n} 件。最新の80件を表示しています。",
         "list.count": "合計 {n} 件。",
         "list.mag": "マグニチュード",
         "list.place": "場所",
@@ -442,7 +445,12 @@ export const MESSAGES = {
         "country.period": "期間",
         "country.days7": "過去7日",
         "country.days30": "過去30日",
-        "cmp.searchPlaceholder": "大阪、リマ…"
+        "cmp.searchPlaceholder": "大阪、リマ…",
+        "list.prev": "← 前へ",
+        "list.next": "次へ →",
+        "list.page": "{p} / {pages} ページ",
+        "list.range": "{n} 件中 {a}–{b} 件",
+        "list.pagerAria": "テーブルのページ"
     },
     it: {
         "page.title": "Terremoti e meteo | Alicia Espinoza",
@@ -566,7 +574,6 @@ export const MESSAGES = {
         "list.nearNote": "Ogni terremoto entro {r} km, M1 e oltre.",
         "coverage.note": "Fuori dagli Stati Uniti l’USGS registra soprattutto terremoti di magnitudo 4 e oltre, quindi i terremoti piccoli vicino a {city} possono mancare dai conteggi, dal sismografo e dalla verifica a 30 giorni. Il servizio sismologico nazionale di {country} ha l’elenco completo.",
         "list.worldNote": "Tutto il mondo, M4.5 e oltre.",
-        "list.countCut": "{n} in totale; sono mostrati gli 80 più recenti.",
         "list.count": "{n} in totale.",
         "list.mag": "Magnitudo",
         "list.place": "Luogo",
@@ -663,7 +670,12 @@ export const MESSAGES = {
         "country.period": "Periodo",
         "country.days7": "Ultimi 7 giorni",
         "country.days30": "Ultimi 30 giorni",
-        "cmp.searchPlaceholder": "Osaka, Lima…"
+        "cmp.searchPlaceholder": "Osaka, Lima…",
+        "list.prev": "← Precedente",
+        "list.next": "Successivo →",
+        "list.page": "Pagina {p} di {pages}",
+        "list.range": "{a}–{b} su {n}",
+        "list.pagerAria": "Pagine della tabella"
     },
     fr: {
         "page.title": "Séismes et météo | Alicia Espinoza",
@@ -787,7 +799,6 @@ export const MESSAGES = {
         "list.nearNote": "Tous les séismes dans un rayon de {r} km, M1 et plus.",
         "coverage.note": "Hors des États-Unis, l’USGS enregistre surtout les séismes de magnitude 4 et plus : de petits séismes près de {city} peuvent donc manquer dans les décomptes, le sismographe et la vérification sur 30 jours. Le service sismologique national de {country} en a le registre complet.",
         "list.worldNote": "Le monde entier, M4.5 et plus.",
-        "list.countCut": "{n} au total ; les 80 plus récents sont affichés.",
         "list.count": "{n} au total.",
         "list.mag": "Magnitude",
         "list.place": "Lieu",
@@ -884,7 +895,12 @@ export const MESSAGES = {
         "country.period": "Période",
         "country.days7": "7 derniers jours",
         "country.days30": "30 derniers jours",
-        "cmp.searchPlaceholder": "Osaka, Lima…"
+        "cmp.searchPlaceholder": "Osaka, Lima…",
+        "list.prev": "← Précédent",
+        "list.next": "Suivant →",
+        "list.page": "Page {p} sur {pages}",
+        "list.range": "{a}–{b} sur {n}",
+        "list.pagerAria": "Pages du tableau"
     },
     pt: {
         "page.title": "Terremotos e clima | Alicia Espinoza",
@@ -1008,7 +1024,6 @@ export const MESSAGES = {
         "list.nearNote": "Cada terremoto dentro de {r} km, M1 e acima.",
         "coverage.note": "Fora dos Estados Unidos, o USGS registra principalmente terremotos de magnitude 4 ou mais, então terremotos pequenos perto de {city} podem faltar nas contagens, no sismógrafo e na verificação de 30 dias. O serviço sismológico nacional de {country} tem o registro completo.",
         "list.worldNote": "Todo o mundo, M4.5 e acima.",
-        "list.countCut": "{n} no total; os 80 mais recentes são mostrados.",
         "list.count": "{n} no total.",
         "list.mag": "Magnitude",
         "list.place": "Lugar",
@@ -1105,7 +1120,12 @@ export const MESSAGES = {
         "country.period": "Período",
         "country.days7": "Últimos 7 dias",
         "country.days30": "Últimos 30 dias",
-        "cmp.searchPlaceholder": "Osaka, Lima…"
+        "cmp.searchPlaceholder": "Osaka, Lima…",
+        "list.prev": "← Anterior",
+        "list.next": "Próximo →",
+        "list.page": "Página {p} de {pages}",
+        "list.range": "{a}–{b} de {n}",
+        "list.pagerAria": "Páginas da tabela"
     },
     zh: {
         "page.title": "地震与天气 | Alicia Espinoza",
@@ -1229,7 +1249,6 @@ export const MESSAGES = {
         "list.nearNote": "{r} 公里范围内的所有地震，震级 M1 及以上。",
         "coverage.note": "在美国以外，USGS 主要记录 4 级及以上的地震，因此{city}附近的小地震可能不会出现在统计、地震仪条带和 30 天检查中。完整记录请查看{country}的国家地震局。",
         "list.worldNote": "全世界，震级 M4.5 及以上。",
-        "list.countCut": "共 {n} 次；显示最近的 80 次。",
         "list.count": "共 {n} 次。",
         "list.mag": "震级",
         "list.place": "地点",
@@ -1326,6 +1345,11 @@ export const MESSAGES = {
         "country.period": "时间段",
         "country.days7": "过去7天",
         "country.days30": "过去30天",
-        "cmp.searchPlaceholder": "大阪、利马…"
+        "cmp.searchPlaceholder": "大阪、利马…",
+        "list.prev": "← 上一页",
+        "list.next": "下一页 →",
+        "list.page": "第 {p} 页，共 {pages} 页",
+        "list.range": "第 {a}–{b} 条，共 {n} 条",
+        "list.pagerAria": "表格分页"
     }
 };

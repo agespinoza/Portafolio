@@ -1,10 +1,11 @@
-import { LANGUAGES, LANGUAGE_NAMES, ago, dateTime, language, localeFor, num, site, tr, translatePage } from './i18n.js?v=20261128d';
+import { LANGUAGES, LANGUAGE_NAMES, ago, dateTime, language, localeFor, num, site, tr, translatePage } from './i18n.js?v=20261128e';
 
 const $ = selector => document.querySelector(selector);
 const SVG = 'http://www.w3.org/2000/svg';
 const el = (tag, props = {}, ...children) => {
     const node = document.createElement(tag);
     for (const [key, value] of Object.entries(props)) {
+        if (value === null || value === undefined || value === false) continue;
         if (key === 'class') node.className = value;
         else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
         else node.setAttribute(key, value);
@@ -21,6 +22,7 @@ const svg = (tag, attrs = {}, ...children) => {
 
 const DAY = 864e5;
 const REFRESH_MS = 5 * 60 * 1000;
+const PAGE_SIZE = 20;
 // Cities in earthquake country. Names: English, then only the languages where the name differs
 // (order: es, ja, it, fr, pt, zh). Countries are named by the browser (Intl.DisplayNames) in every language.
 const N = (en, es, ja, it, fr, pt, zh) => ({ en, es: es || en, ja, it: it || en, fr: fr || en, pt: pt || en, zh });
@@ -93,7 +95,7 @@ const store = {
 const state = {
     place: null, radius: 250, tab: 'near',
     wx: null, near: [], week: [], month: null, map: null, timer: null, loading: false,
-    country: null, period: 7, rankMin: 4.5,
+    country: null, period: 7, rankMin: 4.5, page: 1, listView: '',
     compare: [], cmpMin: 2.5, cmpData: new Map(),
 };
 const validPlace = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon);
@@ -342,7 +344,7 @@ function renderKpis() {
 async function initMap() {
     const status = $('#map-status');
     try {
-        const { createMap, magColor } = await import('./map3d.js?v=20261128d');
+        const { createMap, magColor } = await import('./map3d.js?v=20261128e');
         state.magColor = magColor;
         state.map = createMap($('#map3d'), {
             onInteract: () => { $('#spin').checked = false; },
@@ -719,21 +721,45 @@ function renderList() {
     }
     else { rows = state.week.filter(q => q.mag >= 4.5); note = tr('list.worldNote', 'The whole world, M4.5 and up.'); }
     rows = [...rows].sort((a, b) => b.t - a.t);
-    const count = rows.length > 80
-        ? tr('list.countCut', '{n} in total; the 80 most recent are shown.', { n: num(rows.length) })
-        : tr('list.count', '{n} in total.', { n: num(rows.length) });
-    $('#list-note').textContent = sentences(note, count);
+    // Back to page 1 whenever the view changes (tab, country, period, city or radius); a refresh keeps the page.
+    const view = [state.tab, state.country, state.period, placeKey(state.place), state.radius].join('|');
+    if (view !== state.listView) { state.listView = view; state.page = 1; }
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    state.page = Math.min(Math.max(1, state.page), pages);
+    const first = (state.page - 1) * PAGE_SIZE;
+    $('#list-note').textContent = sentences(note, tr('list.count', '{n} in total.', { n: num(rows.length) }));
     const color = state.magColor || (() => 'var(--ink-3)');
     const head = [tr('list.mag', 'Magnitude'), tr('list.place', 'Place'), tr('list.when', 'When'), tr('list.depth', 'Depth'), tr('list.detail', 'Detail')];
     $('#quake-table').replaceChildren(
         el('thead', {}, el('tr', {}, head.map((h, i) => el('th', { scope: 'col', class: i === 3 ? 'num' : '' }, h)))),
-        el('tbody', {}, rows.length ? rows.slice(0, 80).map(q => el('tr', {},
+        el('tbody', {}, rows.length ? rows.slice(first, first + PAGE_SIZE).map(q => el('tr', {},
             el('td', {}, el('span', { class: 'mag-chip', style: `--chip:${color(q.mag)}` }, mag(q.mag))),
             el('td', { class: 'wrap-cell' }, q.place),
             el('td', {}, ago(q.t), el('div', { class: 'muted' }, when(q.t))),
             el('td', { class: 'num' }, km(q.depth)),
             el('td', {}, q.url ? el('a', { href: q.url, target: '_blank', rel: 'noopener' }, 'USGS') : '—'))) :
             el('tr', {}, el('td', { colspan: '5', class: 'muted' }, tr('list.empty', 'No earthquakes in this view.')))));
+    renderPager(rows.length, pages, first);
+}
+
+/** Previous / next under the table, with "Page 2 of 9 · 21–40 of 172". Hidden when everything fits on one page. */
+function renderPager(total, pages, first) {
+    const pager = $('#pager');
+    pager.hidden = pages < 2;
+    if (pager.hidden) { pager.replaceChildren(); return; }
+    const go = page => {
+        state.page = page;
+        renderList();
+        const top = $('#quake-table').getBoundingClientRect().top;
+        if (top < 80) $('#quake-table').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    };
+    pager.replaceChildren(
+        el('button', { type: 'button', class: 'button button--small', disabled: state.page === 1 ? '' : null, onclick: () => go(state.page - 1) }, tr('list.prev', '← Previous')),
+        el('span', { class: 'pager__info', 'aria-live': 'polite' },
+            el('strong', {}, tr('list.page', 'Page {p} of {pages}', { p: num(state.page), pages: num(pages) })),
+            el('span', { class: 'muted' }, tr('list.range', '{a}–{b} of {n}', { a: num(first + 1), b: num(Math.min(first + PAGE_SIZE, total)), n: num(total) }))),
+        el('button', { type: 'button', class: 'button button--small', disabled: state.page === pages ? '' : null, onclick: () => go(state.page + 1) }, tr('list.next', 'Next →')),
+    );
 }
 
 // ---------- Compare places ----------

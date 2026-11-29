@@ -407,3 +407,11 @@ select { padding-right: 28px; cursor: pointer; max-width: 100%; text-overflow: e
   .region-bars li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .region-bars .cost-bars__val { text-align: left; }
 }
+
+/* Pages of the earthquake table */
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-top: 14px; }
+.pager[hidden] { display: none; }
+.pager .button { min-height: 44px; }
+.pager .button:disabled { opacity: .4; cursor: default; }
+.pager__info { display: grid; justify-items: center; gap: 2px; font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
+#quake-table { scroll-margin-top: 90px; }
