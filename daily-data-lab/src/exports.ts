@@ -14,6 +14,7 @@ import { CAUSES, CLASSES, CUBES, ORBITS, OWNERS, PARENTS, RCS_CLASSES } from "./
 import { BLUE_ZONES, COUNTRIES as LONG_COUNTRIES, RECORD, REGIONS as LONG_REGIONS, TREND, TREND_KEYS, prestonResidual } from "./days/day-009-longevity/data";
 import { COUNTRIES as SKY_COUNTRIES, GAN, PLACES as SKY_PLACES, WORLD as SKY_WORLD, bands as skyBands, people as skyPeople } from "./days/day-010-dark-skies/data";
 import { BY_ISO as SP_ISO, CHECKS as SP_CHECKS, COUNTRIES as SP_COUNTRIES, EVENTS as SP_EVENTS, FLOWS as SP_FLOWS, FLOW_YEARS as SP_FLOW_YEARS, PROD as SP_PROD, PROD_FLAG as SP_FLAG, SPICES as SP_SPICES, TRADE as SP_TRADE, WORLD as SP_WORLD, YEARS as SP_YEARS, yi as spYi } from "./days/day-011-spices/data";
+import { CELL_FLYWAY as BD_CELL_FW, DATASETS as BD_DATASETS, EFFORT as BD_EFFORT, LIT as BD_LIT, SPECIES as BD_SPECIES, cellCentre as bdCentre, cellsFor as bdCellsFor } from "./days/day-012-birds/data";
 import { CENTRES, COUNTRIES as SEED_COUNTRIES, CROPS_BY_CONTINENT, CUMULATIVE, DEPOSITORS, EVENTS, GENERA, ORIGIN, TREND as SEED_TREND, WIEWS_CENTRES, backupShare } from "./days/day-008-seed-banks/data";
 
 type Rows = Sheet["rows"];
@@ -182,6 +183,29 @@ export const EXPORTS: Record<string, () => Sheet[]> = {
         SP_CHECKS.map((c) => [c.spiceId, c.worldT, c.sumT, c.worldX, c.worldM, c.gapPct, c.worldXusd, c.worldMusd])),
       sheet("History", ["ID", "When", "Start", "End", "Spice", "Event", "Reference key", "Part of the source read", "Places"],
         SP_EVENTS.map((e) => [e.id, e.when, e.start, e.end, e.spice, e.text, e.ref, e.basis, e.places.map((p) => `${p[2]} (${p[1]}, ${p[0]})`).join("; ")])),
+    ];
+  },
+  "bird-flyways": () => {
+    const M = Array.from({ length: 12 }, (_, i) => i + 1);
+    const cells: Rows = [];
+    for (const s of BD_SPECIES) for (const m of M) for (const c of bdCellsFor(s.id, m)) {
+      const [lon, lat] = bdCentre(c.idx);
+      cells.push([s.sciName, s.nameEn, m, c.idx, Math.round(lat * 100) / 100, Math.round(lon * 100) / 100, BD_CELL_FW[c.idx] ?? "", c.n, c.eff]);
+    }
+    const K = BD_LIT.kirby2008;
+    return [
+      sheet("Species", ["ID", "Scientific name", "English name", "Spanish name", "Family", "Order", "IUCN category", "IUCN assessment year", "IUCN citation", "Population trend",
+        "GBIF records 2000-2025", "Records without month", "Americas pct", "Africa-Eurasia pct", "Asia-Pacific pct", "Flyway regions", "Migratory type (from records)", "Seasonal shift deg", "Seasonal shift km", "Peak month (raw)"],
+        BD_SPECIES.map((s) => [s.id, s.sciName, s.nameEn, s.nameEs ?? "", s.family, s.order, s.iucnStatus, s.iucnYear, s.iucnSource ?? "", "not available (IUCN API token)",
+          s.total, s.noMonth, s.regionPct.americas, s.regionPct.afroeurasia, s.regionPct.asiapacific, s.flywayIds.join("; "), s.migratoryType, s.shiftDeg, s.shiftKm, s.peakMonth])),
+      sheet("Monthly", ["Scientific name", "Month", "GBIF records world", "All bird records world", "Records Sonora", "Records Arizona", "All bird records Sonora", "All bird records Arizona", "Median latitude of records"],
+        BD_SPECIES.flatMap((s) => M.map((m) => [s.sciName, m, s.monthly[m - 1], BD_EFFORT.monthly[m - 1], s.sonora[m - 1], s.arizona[m - 1], BD_EFFORT.sonora[m - 1], BD_EFFORT.arizona[m - 1], s.medLat[m - 1]]))),
+      sheet("H3 cells", ["Scientific name", "English name", "Month", "Cell index", "Cell centre lat", "Cell centre lon", "USFWS flyway", "GBIF records", "All bird records (same cell and month)"], cells),
+      sheet("Lit declines", ["ID", "Region", "Percent", "What it measures (Kirby et al. 2008)"], K.declines.map((d) => [d.id, d.region, d.pct, d.label])),
+      sheet("Lit threatened by region", ["Region", "Landbirds T+NT", "Landbirds all", "Waterbirds T+NT", "Waterbirds all", "Soaring T+NT", "Soaring all", "Total T+NT", "Total"],
+        K.table2.map((t) => [t.label, ...t.landbirds, ...t.waterbirds, ...t.soaring, ...t.total])),
+      sheet("Lit threats", ["ID", "Threat class", "Percent of 177 species (digitised)"], K.figure2.threats.map((t) => [t[0], t[1], t[2]])),
+      sheet("GBIF datasets", ["Dataset key", "Title", "Publisher", "Records (top-10 facets)", "Licence", "DOI"], BD_DATASETS.map((d) => [d.key, d.title, d.publisher, d.records, d.license, d.doi ?? ""])),
     ];
   },
 };

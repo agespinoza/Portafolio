@@ -23,7 +23,9 @@
     "data:longevity": "node scripts/day-009/snapshot.mjs && node scripts/day-009/preview.mjs",
     "data:darksky": "python3 -I scripts/day-010/falchi_table.py && node scripts/day-010/snapshot.mjs && node scripts/day-010/preview.mjs",
     "raster:darksky": "python -I scripts/day-010/raster.py",
-    "data:spices": "python3 -I scripts/day-011/m49.py && duckdb < scripts/day-011/extract.sql && node scripts/day-011/snapshot.mjs && node scripts/day-011/preview.mjs"
+    "data:spices": "python3 -I scripts/day-011/m49.py && duckdb < scripts/day-011/extract.sql && node scripts/day-011/snapshot.mjs && node scripts/day-011/preview.mjs",
+    "data:birds": "node scripts/day-012/snapshot.mjs && node scripts/day-012/preview.mjs",
+    "fetch:birds": "sh scripts/day-012/fetch_flyways.sh && python3 -I scripts/day-012/fetch_gbif.py"
   },
   "dependencies": {
     "react": "18.3.1",

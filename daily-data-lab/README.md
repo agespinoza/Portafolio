@@ -15,6 +15,7 @@ One small, interactive data visualization a day, each on a different everyday to
 | 009 | Health | [Where do people live longest and healthiest, and do blue zones survive age validation?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/9) | [UN World Population Prospects 2024](https://population.un.org/wpp/), [WHO Global Health Observatory](https://www.who.int/data/gho) and [World Bank WDI](https://datatopics.worldbank.org/world-development-indicators/) |
 | 010 | Astronomy | [How many people have lost the night sky, how fast are the stars fading, and where are dark skies protected?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/10) | [Falchi et al. 2016](https://doi.org/10.1126/sciadv.1600377) and the [World Atlas 2015](https://doi.org/10.5880/GFZ.1.4.2016.001) (CC BY-NC 4.0), [Globe at Night](https://globeatnight.org/maps-data/) (NOIRLab, CC BY 4.0), [Wikidata](https://www.wikidata.org/) (CC0) and [World Bank WDI](https://datatopics.worldbank.org/world-development-indicators/) |
 | 011 | Economic history | [Who grows and buys the world's spices, how concentrated is supply, and how does today's map compare with the old Spice Route?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/11) | [FAO FAOSTAT](https://www.fao.org/faostat/en/) production, trade and detailed trade matrix (CC BY 4.0), [World Bank WDI](https://datatopics.worldbank.org/world-development-indicators/) (CC BY 4.0), [UN M49](https://unstats.un.org/unsd/methodology/m49/overview/) and cited historians |
+| 012 | Ecology | [Where and when do migratory birds travel, which are declining and why, and how protected are the places they stop?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/12) | [GBIF.org](https://www.gbif.org/) occurrence aggregates (CC0/CC BY datasets, eBird and others), [IUCN Red List via GBIF](https://doi.org/10.15468/0qnb58), [USFWS flyways](https://www.arcgis.com/home/item.html?id=857fe0c9f3fc4e848e905fb24c487d36) and cited studies |
 
 ## Data downloads
 
@@ -252,6 +253,34 @@ Production and trade of eight FAOSTAT spice groups (pepper, dry chillies, ginger
 - Deflated prices and grade splits (black vs white pepper, cassia vs true cinnamon, nutmeg vs cardamom).
 - Digitised historical export series (Bulbeck et al. 1998) plotted next to FAOSTAT.
 
+## Day 012: Where and when do migratory birds travel, which are declining and why, and how protected are the places they stop?
+
+Twenty-five migratory bird species mapped month by month from 37,088,607 open-licence GBIF records (2000–2025) on an H3 resolution-3 grid, divided by 1.9 billion records of all birds to correct for observer effort; IUCN status, literature declines and threats by flyway region, a Sonora–Arizona species × month calendar, the Arctic tern's year, and a link to Day 010's light pollution.
+
+- **Data pipeline (`scripts/day-012/`):** `fetch_flyways.sh` downloads the USFWS administrative flyways (public domain); `fetch_gbif.py` reads GBIF without credentials and without raw rows: monthly facets (world, Sonora `MEX.26_1`, Arizona `USA.3_1`) and ad-hoc map-tile bins per species and month, plus the same for all birds (effort) and for 19 datasets whose metadata licence is CC BY-NC (`excluded_datasets.json`, subtracted); `snapshot.mjs` (DuckDB + h3 extension) builds `dim_species`, `fact_occ_monthly` {speciesKey, month, hexId, count}, `fact_effort_monthly` and `dim_flyway` as Parquet in `raw/` and `data/day-012-birds/day-012.json` (1.4 MB, delta-encoded); `literature.json` holds every literature number with the part of the source read; `preview.mjs` draws the previews. Rebuild with `npm run fetch:birds` then `npm run data:birds`.
+- **Checks:** for every species and month, the H3 counts equal GBIF's own facet count, before and after subtracting the excluded datasets (tile bins sit at the centroid of their records and shift between queries, so the subtraction is done per H3 cell, with any remainder taken from neighbours up to two rings away; 0 records left unmatched). Only CC0 and CC BY 4.0 datasets remain in the attribution list.
+- **Finding:** dividing by all bird records changes the peak month of 19 of 25 species; Arizona has 53.8 times as many bird records as Sonora. The Arctic tern's GBIF median latitude moves 13,978 km in a year, against about 90,000 km measured with geolocators (Fijn et al. 2013).
+- **Brief deviations:** the brief asked for Recharts, MapLibre, h3-js and DuckDB-WASM. The lab draws hand-built SVG on Day 003's Equal Earth map (CLAUDE.md); H3 cells are computed in DuckDB at build time and shipped as vertices, so neither h3-js nor DuckDB-WASM is needed in the browser. No credentials were available, so GBIF was read through the public APIs (no download DOI), IUCN population trends are missing (token), BirdLife flyways are replaced by the four USFWS flyways (redistribution terms) and no Movebank track is drawn (account and licence). "% declining by flyway" and the threats chart use Kirby et al. (2008), not IUCN per-species data; "% of key sites protected" became Runge et al.'s (2015) 9% of migratory birds adequately protected across the annual cycle.
+- **Local model delegation:** five evidence jobs went to the local Ollama model (small profile): two extractions of Kirby et al.'s threat percentages and three claim-vs-abstract checks. One check (Egevang 2010, < 125 g) was accepted after reading its quote; the other four failed the worker's quote verification twice and were done by hand (Figure 2 was digitised from the rendered page). Translations were written by hand, not delegated.
+- **Downloads** go to `daily-data-lab/raw/day-012-birds/` (not versioned).
+
+### Sprint 1
+
+- [x] GBIF species, IUCN category, monthly occurrence → H3 res 3 with DuckDB; Sonora–Arizona matrix (#46)
+- [x] Dashboard: 8 KPIs, migration map with play/pause, track panel, IUCN donut, flyway-region and threat bars, Sonora–Arizona heatmap, ranking, profiles, Day 010 link (#47)
+- [x] Research blocks, translations, research article, Excel export, previews, cross-day insight (#48)
+
+### Sprint 2
+
+- [x] Flyway polygons: USFWS administrative flyways (BirdLife's are not redistributable) (#49)
+- [ ] Arctic tern Movebank track: blocked (account and study licence) (#50)
+
+### Follow-up ideas
+
+- IUCN Red List API token: population trend and threat codes per species, to replace the literature bars with this sample's own data.
+- Protected-area coverage of the H3 cells (WDPA) and Important Bird Areas, to measure stopover protection directly.
+- A GBIF SQL download (account) for a citable download DOI and exact positions, and an open Movebank Arctic tern study.
+
 ## Languages and publication calendar
 
 The portfolio and Daily Data Lab can be switched manually between English, Spanish, Japanese, Italian, French, Brazilian Portuguese, and Simplified Chinese. English is the default; the selected language is shared through the `lang` URL parameter. The contribution-style calendar shows published days from the last 12 months and links each marked date to its visualization. Publication metadata is maintained once in [`../assets/daily-data-lab-days.js`](../assets/daily-data-lab-days.js) and used by both the portfolio and this app.
@@ -267,6 +296,7 @@ npm run build      # builds into ../lab for GitHub Pages
 npm run snapshot   # refreshes the saved CBP data (Day 001)
 npm run snapshot:glowworms   # refreshes GBIF records, climate, and the NZ outline (Day 002)
 npm run snapshot:pillars     # rebuilds the Commons catalog, ERA5 weather, and world outline (Day 003)
+npm run data:birds           # GBIF aggregates → DuckDB/H3 → day-012.json and previews (Day 012; run npm run fetch:birds first)
 npm run data:spices          # FAOSTAT + World Bank → DuckDB → day-011.json and previews (Day 011; run scripts/day-011/fetch.sh first)
 npm run data:abraham         # HydroLAKES → dim_lake.parquet → snapshot (Day 004; needs the zip in raw/)
 npm run fetch:abraham        # continues the Open-Meteo winter backfill within today's budget (Day 004)

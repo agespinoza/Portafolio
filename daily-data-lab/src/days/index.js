@@ -9,6 +9,7 @@ import SeedBanksDay from "./day-008-seed-banks/SeedBanksDay.tsx";
 import LongevityDay from "./day-009-longevity/LongevityDay.tsx";
 import DarkSkiesDay from "./day-010-dark-skies/DarkSkiesDay.tsx";
 import SpicesDay from "./day-011-spices/SpicesDay.tsx";
+import BirdsDay from "./day-012-birds/BirdsDay.tsx";
 import { DAILY_DATA_LAB_DAYS } from "../../../assets/daily-data-lab-days.js";
 
 const COMPONENTS = {
@@ -23,6 +24,7 @@ const COMPONENTS = {
   longevity: LongevityDay,
   "dark-skies": DarkSkiesDay,
   spices: SpicesDay,
+  "bird-flyways": BirdsDay,
 };
 
 export const DAYS = DAILY_DATA_LAB_DAYS.map((day) => ({

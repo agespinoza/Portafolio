@@ -1,0 +1,30 @@
+{
+  "note": "Day 012 selection: 25 migratory bird species chosen to cover the three broad flyway regions of Kirby et al. (2008) (Americas; Europe, Central Asia, Africa & Middle East; Asia–Pacific), long-distance record holders, and species that pass through Sonora and Arizona. It is a teaching sample, not a census: percentages over these species describe the sample only.",
+  "species": [
+    { "id": "arctic-tern", "sciName": "Sterna paradisaea", "why": "longest known migration (Egevang et al. 2010; Fijn et al. 2013)" },
+    { "id": "bar-tailed-godwit", "sciName": "Limosa lapponica", "why": "long non-stop flights across the Pacific" },
+    { "id": "short-tailed-shearwater", "sciName": "Ardenna tenuirostris", "why": "trans-Pacific seabird migrant" },
+    { "id": "red-knot", "sciName": "Calidris canutus", "why": "long-distance shorebird, Americas and Africa–Eurasia" },
+    { "id": "swainsons-hawk", "sciName": "Buteo swainsoni", "why": "soaring raptor, passes through Sonora and Arizona to Argentina" },
+    { "id": "rufous-hummingbird", "sciName": "Selasphorus rufus", "why": "hummingbird migrating through Arizona and Sonora" },
+    { "id": "barn-swallow", "sciName": "Hirundo rustica", "why": "aerial insectivore on every flyway" },
+    { "id": "sandhill-crane", "sciName": "Antigone canadensis", "why": "winters in Arizona and northern Mexico" },
+    { "id": "western-sandpiper", "sciName": "Calidris mauri", "why": "Pacific-coast shorebird, Gulf of California stopovers" },
+    { "id": "wilsons-phalarope", "sciName": "Phalaropus tricolor", "why": "saline-lake stopovers in western North America" },
+    { "id": "elegant-tern", "sciName": "Thalasseus elegans", "why": "breeds mainly in the Gulf of California" },
+    { "id": "chimney-swift", "sciName": "Chaetura pelagica", "why": "declining aerial insectivore, Nearctic–Neotropical migrant" },
+    { "id": "bobolink", "sciName": "Dolichonyx oryzivorus", "why": "grassland migrant to South America" },
+    { "id": "bank-swallow", "sciName": "Riparia riparia", "why": "aerial insectivore on several flyways" },
+    { "id": "wilsons-warbler", "sciName": "Cardellina pusilla", "why": "songbird common in Sonora–Arizona on passage" },
+    { "id": "western-tanager", "sciName": "Piranga ludoviciana", "why": "songbird of western North America" },
+    { "id": "swainsons-thrush", "sciName": "Catharus ustulatus", "why": "thrush, Nearctic–Neotropical migrant" },
+    { "id": "western-kingbird", "sciName": "Tyrannus verticalis", "why": "summer visitor to Sonora and Arizona" },
+    { "id": "white-stork", "sciName": "Ciconia ciconia", "why": "soaring migrant, Europe–Africa" },
+    { "id": "common-cuckoo", "sciName": "Cuculus canorus", "why": "Palearctic–Afrotropical migrant" },
+    { "id": "turtle-dove", "sciName": "Streptopelia turtur", "why": "declining Palearctic–Afrotropical migrant" },
+    { "id": "northern-wheatear", "sciName": "Oenanthe oenanthe", "why": "small songbird crossing from Alaska and Greenland to Africa" },
+    { "id": "amur-falcon", "sciName": "Falco amurensis", "why": "raptor crossing the Indian Ocean" },
+    { "id": "far-eastern-curlew", "sciName": "Numenius madagascariensis", "why": "East Asian–Australasian shorebird" },
+    { "id": "spoon-billed-sandpiper", "sciName": "Calidris pygmaea", "why": "rare East Asian–Australasian shorebird" }
+  ]
+}

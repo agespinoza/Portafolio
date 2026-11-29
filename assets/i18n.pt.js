@@ -475,6 +475,12 @@ export const PT = {
       "summary": "Produção e comércio de oito grupos de especiarias da FAOSTAT em todos os países desde 1961, os 50 maiores fluxos comerciais de cada um, quão concentrada é a oferta, quanto vale um quilo e oito momentos citados da rota histórica das especiarias, com destaque para a pimenta-do-reino e a baunilha do México.",
       "topic": "História econômica",
       "previewAlt": "Prévia: a produção mundial de pimenta-do-reino desde 1961 por produtor, ao lado da concentração da oferta (IHH) dos oito grupos de especiarias."
+    },
+    "bird-flyways": {
+      "title": "Por onde e quando viajam as aves migratórias, quais estão em declínio e por quê, e quão protegidos são os lugares onde elas param?",
+      "summary": "Vinte e cinco espécies de aves migratórias mapeadas mês a mês a partir de registros do GBIF numa grade H3, corrigidas pelo esforço de observação, com seu status na Lista Vermelha da IUCN, os declínios e ameaças relatados na literatura, um calendário de Sonora–Arizona de quem passa e quando, e o ano de polo a polo do trinta-réis-ártico.",
+      "topic": "Ecologia",
+      "previewAlt": "Prévia: registros do GBIF do trinta-réis-ártico por mês num mapa H3, ao lado da latitude mediana dos seus registros ao longo do ano."
     }
   },
   "lab": {

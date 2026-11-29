@@ -44,7 +44,7 @@ function Icon() {
 export const hasDownloads = (slug) => Boolean(EXPORTS[slug]);
 
 /** Builds and saves the day's workbook. */
-export function downloadDay(day, language) {
+export async function downloadDay(day, language) {
   const copy = copyFor(language);
   const data = EXPORTS[day.slug]();
   const pad = String(day.day).padStart(3, "0");
@@ -63,7 +63,7 @@ export function downloadDay(day, language) {
     [copy.sheets, ""],
     ...data.map((s) => [s.name, `${s.rows.length.toLocaleString(localeFor(language))} ${copy.rows}`]),
   ]);
-  const blob = workbook([about, ...data], `Daily Data Lab · ${pad} · ${day.title}`);
+  const blob = await workbook([about, ...data], `Daily Data Lab · ${pad} · ${day.title}`);
   saveBlob(blob, `daily-data-lab-${pad}-${day.slug}-data${language === "en" ? "" : `-${language}`}.xlsx`);
 }
 
@@ -72,7 +72,7 @@ function useDownload(day, language) {
   const run = () => {
     setBusy(true);
     // Let the label repaint before the work starts.
-    setTimeout(() => { try { downloadDay(day, language); } finally { setBusy(false); } }, 30);
+    setTimeout(async () => { try { await downloadDay(day, language); } finally { setBusy(false); } }, 30);
   };
   return [busy, run];
 }

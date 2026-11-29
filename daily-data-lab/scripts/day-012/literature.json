@@ -1,0 +1,224 @@
+{
+ "note": "Day 012 · numbers taken from the literature, each with the part of the source that was read. Nothing here is computed from GBIF.",
+ "kirby2008": {
+  "doi": "10.1017/S0959270908000439",
+  "read": "abstract and full text (open PDF, Cambridge Core), Table 2, Figure 2 and the regional-status sections",
+  "migratorySpecies": 1593,
+  "threatenedOrNT": 177,
+  "threatenedOrNTPct": 11,
+  "table2": [
+   {
+    "region": "americas",
+    "label": "Americas",
+    "landbirds": [
+     47,
+     579
+    ],
+    "waterbirds": [
+     18,
+     202
+    ],
+    "soaring": [
+     1,
+     45
+    ],
+    "total": [
+     65,
+     819
+    ]
+   },
+   {
+    "region": "afroeurasia",
+    "label": "Europe, Central Asia, Africa & Middle East",
+    "landbirds": [
+     29,
+     365
+    ],
+    "waterbirds": [
+     26,
+     162
+    ],
+    "soaring": [
+     16,
+     67
+    ],
+    "total": [
+     55,
+     582
+    ]
+   },
+   {
+    "region": "asiapacific",
+    "label": "Asia–Pacific",
+    "landbirds": [
+     52,
+     477
+    ],
+    "waterbirds": [
+     46,
+     201
+    ],
+    "soaring": [
+     24,
+     73
+    ],
+    "total": [
+     98,
+     728
+    ]
+   }
+  ],
+  "declines": [
+   {
+    "id": "nnw",
+    "region": "americas",
+    "pct": 65,
+    "label": "Nearctic–Neotropical migrants, western BBS region, 1980–2005 (Sauer et al. 2005)"
+   },
+   {
+    "id": "nne",
+    "region": "americas",
+    "pct": 62,
+    "label": "Nearctic–Neotropical migrants, eastern BBS region, 1980–2005 (Sauer et al. 2005)"
+   },
+   {
+    "id": "tzw",
+    "region": "americas",
+    "pct": 70,
+    "label": "Temperate-zone migrants, western BBS region, 1980–2005 (Sauer et al. 2005)"
+   },
+   {
+    "id": "pa",
+    "region": "afroeurasia",
+    "pct": 40,
+    "label": "Palearctic–African migrants breeding in Europe with substantial declines, 1970–2000 (48 of 119; Sanderson et al. 2006)"
+   },
+   {
+    "id": "aewa",
+    "region": "afroeurasia",
+    "pct": 42,
+    "label": "AEWA waterbird populations decreasing, 2006 (41–42%; Delany et al. 2007)"
+   },
+   {
+    "id": "rap",
+    "region": "afroeurasia",
+    "pct": 51,
+    "label": "Migratory raptors in Africa and Eurasia threatened, near threatened or declining (39 of 77; Goriup & Tucker 2007)"
+   },
+   {
+    "id": "asiawb",
+    "region": "asiapacific",
+    "pct": 62,
+    "label": "Asian waterbird populations decreasing or extinct (Delany & Scott 2006)"
+   },
+   {
+    "id": "eaus",
+    "region": "asiapacific",
+    "pct": 79,
+    "label": "Fall in migratory shorebird populations of eastern Australia over 24 years (Nebel et al. 2008; a fall in numbers, not a share of species)",
+    "kind": "fall"
+   },
+   {
+    "id": "rapas",
+    "region": "asiapacific",
+    "pct": 33,
+    "label": "Migratory raptors in central, southern and eastern Asia with unfavourable status (17 of 51; Goriup & Tucker 2007)"
+   }
+  ],
+  "figure2": {
+   "method": "Digitised from Figure 2 (page S57, rasterised to 1972 × 2800 px): bar end minus the 0% axis, divided by the 0–100% axis length (692.5 px). Reading error about ±1 percentage point.",
+   "unit": "% of the 177 threatened and near-threatened migratory land- and waterbird species affected",
+   "threats": [
+    [
+     "agriculture",
+     "Agriculture & aquaculture",
+     78.9
+    ],
+    [
+     "bio",
+     "Biological resource use",
+     73.7
+    ],
+    [
+     "natsys",
+     "Natural system modifications",
+     41.7
+    ],
+    [
+     "pollution",
+     "Pollution",
+     41.7
+    ],
+    [
+     "invasive",
+     "Invasive & other problematic species & genes",
+     37.6
+    ],
+    [
+     "residential",
+     "Residential & commercial development",
+     34.3
+    ],
+    [
+     "disturbance",
+     "Human intrusions & disturbance",
+     31.0
+    ],
+    [
+     "climate",
+     "Climate change & severe weather",
+     21.3
+    ],
+    [
+     "transport",
+     "Transportation & service corridors",
+     16.5
+    ],
+    [
+     "energy",
+     "Energy production & mining",
+     13.2
+    ],
+    [
+     "geological",
+     "Geological events",
+     1.9
+    ]
+   ]
+  }
+ },
+ "rosenberg2019": {
+  "doi": "10.1126/science.aaw1313",
+  "read": "abstract",
+  "lostBirds": 2900000000.0,
+  "lostText": "a net loss approaching 3 billion birds",
+  "lostPct": 29,
+  "since": 1970
+ },
+ "egevang2010": {
+  "doi": "10.1073/pnas.0909493107",
+  "read": "abstract",
+  "tracked": 11,
+  "kmText": "more than 80,000 km annually for some individuals",
+  "km": 80000
+ },
+ "fijn2013": {
+  "doi": "10.5253/078.101.0102",
+  "read": "abstract",
+  "tracked": 5,
+  "km": 90000,
+  "kmSd": 2000,
+  "daysAway": 273
+ },
+ "runge2015": {
+  "doi": "10.1126/science.aac9180",
+  "read": "abstract",
+  "adequatelyProtectedPct": 9,
+  "species": 1451,
+  "nonMigratoryPct": 45
+ },
+ "horton2019": {
+  "doi": "10.1002/fee.2029",
+  "read": "abstract"
+ }
+}

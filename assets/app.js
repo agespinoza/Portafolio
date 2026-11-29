@@ -7,12 +7,12 @@ import {
   projectText,
   t,
   timelineText,
-} from "./i18n.js?v=20261128d";
-import { DAILY_DATA_LAB_DAYS } from "./daily-data-lab-days.js?v=20261128d";
-import { getContributionCalendar } from "./contributions.js?v=20261128d";
-import { effectiveTheme, toggleTheme } from "./theme.js?v=20261128d";
-import { LAB_INSIGHT, insightText } from "./daily-data-lab-insights.js?v=20261128d";
-import { syncLanguageMeta } from "./seo.js?v=20261128d";
+} from "./i18n.js?v=20261129a";
+import { DAILY_DATA_LAB_DAYS } from "./daily-data-lab-days.js?v=20261129a";
+import { getContributionCalendar } from "./contributions.js?v=20261129a";
+import { effectiveTheme, toggleTheme } from "./theme.js?v=20261129a";
+import { LAB_INSIGHT, insightText } from "./daily-data-lab-insights.js?v=20261129a";
+import { syncLanguageMeta } from "./seo.js?v=20261129a";
 
 function el(tag, attrs, children) {
   var node = document.createElement(tag);
@@ -61,11 +61,11 @@ function labDaysNewestFirst() {
 function labArt(language, day, cls) {
   return el("div", { class: "lab-feature__art " + (cls || "") }, day.preview ? [
     el("img", {
-      class: day.previewLight ? "art-dark" : "", src: day.preview + "?v=20261128d",
+      class: day.previewLight ? "art-dark" : "", src: day.preview + "?v=20261129a",
       alt: dayText(language, day.slug, "previewAlt", day.previewAlt || ""), width: "792", height: "346", loading: "lazy",
     }),
     day.previewLight ? el("img", {
-      class: "art-light", src: day.previewLight + "?v=20261128d",
+      class: "art-light", src: day.previewLight + "?v=20261129a",
       alt: dayText(language, day.slug, "previewAlt", day.previewAlt || ""), width: "792", height: "346", loading: "lazy",
     }) : null,
   ] : []);

@@ -1,0 +1,119 @@
+{
+ "note": "Datasets whose GBIF metadata licence is CC BY-NC 4.0 although their bird records are indexed as CC0 or CC BY (some, such as iNaturalist, license each record separately). The licence is unclear for this page's purpose, so their records are subtracted from every count (fetch_gbif.py → raw/day-012-birds/excluded/, applied in snapshot.mjs). Found on 2026-11-29 by checking the metadata of the 5,000 datasets with open-licence bird records, 2000–2025.",
+ "datasets": [
+  {
+   "key": "6ff8b3b0-ef0f-4f79-a310-5a5615c6aa0b",
+   "title": "Birda - Global Observation Dataset",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 6087838
+  },
+  {
+   "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "title": "iNaturalist Research-grade Observations",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 5204393
+  },
+  {
+   "key": "c7fb31e7-cefe-40a4-92b6-4cf37e9510a2",
+   "title": "Bird Survey Around Mida Creek",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 29195
+  },
+  {
+   "key": "e25ac472-37cc-40c9-9d57-73fa87dc6fc0",
+   "title": "Seguimiento de aves comunes en las Illes Balears",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 23287
+  },
+  {
+   "key": "a307e4d7-1de2-4adc-95d5-a0a8d5f57236",
+   "title": "Natural History Museum Rotterdam - Specimens",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 3962
+  },
+  {
+   "key": "869d4bcc-f8a8-475c-9635-973e1456984d",
+   "title": "MCP-Aves - Coleção de Aves",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 3892
+  },
+  {
+   "key": "7482c011-1692-412d-a87c-220a579ccfd2",
+   "title": "Avifauna del Refugio de vida silvestre El Pambilar",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 3638
+  },
+  {
+   "key": "ca2e422f-be48-42a5-bca5-a37cada435c8",
+   "title": "FNJV - Fonoteca Neotropical Jacques Vielliard",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 2857
+  },
+  {
+   "key": "cb16fc5b-70b7-420c-ad10-e3c6b7baf184",
+   "title": "Registro de trampas cámara del monitoreo a escala de paisajes",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 2470
+  },
+  {
+   "key": "0f0aa3c5-6399-4634-89e4-63b32bd792e5",
+   "title": "ENI GHANA SHOREBIRD MONITORING FOR THE OCTP PROJECT",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 1497
+  },
+  {
+   "key": "9105d363-8e5d-4d3f-9d74-a5e176f178fc",
+   "title": "MINKA_Danube Delta Open Living Lab",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 1364
+  },
+  {
+   "key": "1347e6fd-46fc-4933-8d6b-529d235eefb3",
+   "title": "Fototrampeo Área Metropolitana del Valle de Aburrá",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 1331
+  },
+  {
+   "key": "2bf7b2c0-34dc-4458-8ee4-4f99fac03b33",
+   "title": "Biodiversity4all Research-Grade Observations",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 1111
+  },
+  {
+   "key": "71bd1057-20ca-430e-bb8a-3fcd78c74392",
+   "title": "Avian Occurrence Records from Eni Ghana Environmental Monitoring (2015–2025)",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 1030
+  },
+  {
+   "key": "a6474305-bc0e-48e2-9bd5-4cd60fc79c15",
+   "title": "Sampling design influences on airborne eDNA detections - 12SV5 marker",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 706
+  },
+  {
+   "key": "45a34757-f7fa-4989-a9fc-e98629361c43",
+   "title": "MBML-Aves - Coleção de Aves MBML",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 513
+  },
+  {
+   "key": "1d0212a5-5c5e-4696-8114-f39b2b35de5f",
+   "title": "Birds — Osteological Collection",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 204
+  },
+  {
+   "key": "db44543f-c1f5-4241-b9ab-1ed1c1b4ece1",
+   "title": "ZUEC-AVE - Coleção de Aves do Museu de Zoologia da UNICAMP",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 160
+  },
+  {
+   "key": "2944e5fd-fc4b-4e40-8dba-5a737f18cfc3",
+   "title": "EDP Foz-Tua: Terrestrial Birds (point counts) Complementary Studies [2010]",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "birdRecords": 149
+  }
+ ]
+}

@@ -150,4 +150,18 @@ export const DAILY_DATA_LAB_DAYS = [
     previewLight: "assets/img/lab-day-011-light.svg",
     previewAlt: "Preview: world production of black pepper since 1961 by grower, next to the concentration of supply (HHI) for the eight spice groups.",
   },
+  {
+    day: 12,
+    slug: "bird-flyways",
+    date: "2026-11-29",
+    title: "Where and when do migratory birds travel, which are declining and why, and how protected are the places they stop?",
+    summary:
+      "Twenty-five migratory bird species mapped month by month from GBIF records on an H3 grid, corrected for where people birdwatch, with their IUCN status, the declines and threats reported in the literature, a Sonora–Arizona calendar of who passes and when, and the Arctic tern's pole-to-pole year.",
+    topic: "Ecology",
+    tags: ["React", "TypeScript", "DuckDB", "H3", "GBIF", "Map", "Birds"],
+    source: "GBIF occurrence aggregates (CC0/CC BY datasets), IUCN Red List via GBIF, USFWS flyways and cited studies",
+    preview: "assets/img/lab-day-012.svg",
+    previewLight: "assets/img/lab-day-012-light.svg",
+    previewAlt: "Preview: Arctic tern GBIF records by month on an H3 map, next to the median latitude of its records through the year.",
+  },
 ];

@@ -1,4 +1,5 @@
-// A small .xlsx writer that runs in the browser (no library): Office Open XML parts in an uncompressed ZIP.
+// A small .xlsx writer that runs in the browser (no library): Office Open XML parts in a ZIP, deflated with the browser's
+// CompressionStream when it exists (Day 012's 157,000-row sheet is 60 MB stored) and stored uncompressed otherwise.
 // Each sheet gets a bold, frozen header row, an AutoFilter, column widths, and typed cells (numbers stay numbers).
 
 export type Cell = string | number | boolean | null | undefined;
@@ -88,21 +89,31 @@ function crc32(b: Uint8Array): number {
   for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
-function zip(files: [string, string][]): Blob {
+/** Raw DEFLATE of one part, or null when the browser has no CompressionStream("deflate-raw"). */
+async function deflate(data: Uint8Array): Promise<Uint8Array | null> {
+  if (typeof CompressionStream === "undefined") return null;
+  try {
+    const stream = new Blob([data as BlobPart]).stream().pipeThrough(new CompressionStream("deflate-raw" as CompressionFormat));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  } catch { return null; }
+}
+async function zip(files: [string, string][]): Promise<Blob> {
   const parts: Uint8Array[] = [], central: Uint8Array[] = [];
   let offset = 0;
   for (const [path, text] of files) {
-    const name = enc.encode(path), data = enc.encode(text), crc = crc32(data);
+    const name = enc.encode(path), raw = enc.encode(text), crc = crc32(raw);
+    const packed = await deflate(raw);
+    const method = packed && packed.length < raw.length ? 8 : 0, data = method ? packed! : raw;
     const local = new DataView(new ArrayBuffer(30));
     local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true); local.setUint16(6, 0x0800, true); // UTF-8 names
-    local.setUint16(8, 0, true); local.setUint32(10, 0x00210000, true); // stored; 1980-01-01
-    local.setUint32(14, crc, true); local.setUint32(18, data.length, true); local.setUint32(22, data.length, true);
+    local.setUint16(8, method, true); local.setUint32(10, 0x00210000, true); // 8 = deflate, 0 = stored; 1980-01-01
+    local.setUint32(14, crc, true); local.setUint32(18, data.length, true); local.setUint32(22, raw.length, true);
     local.setUint16(26, name.length, true); local.setUint16(28, 0, true);
     parts.push(new Uint8Array(local.buffer), name, data);
     const cen = new DataView(new ArrayBuffer(46));
     cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true); cen.setUint16(8, 0x0800, true);
-    cen.setUint16(10, 0, true); cen.setUint32(12, 0x00210000, true); cen.setUint32(16, crc, true);
-    cen.setUint32(20, data.length, true); cen.setUint32(24, data.length, true); cen.setUint16(28, name.length, true);
+    cen.setUint16(10, method, true); cen.setUint32(12, 0x00210000, true); cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true); cen.setUint32(24, raw.length, true); cen.setUint16(28, name.length, true);
     cen.setUint32(42, offset, true);
     central.push(new Uint8Array(cen.buffer), name);
     offset += 30 + name.length + data.length;
@@ -115,7 +126,7 @@ function zip(files: [string, string][]): Blob {
 }
 
 /** Builds the workbook as a Blob. */
-export function workbook(sheets: Sheet[], title = ""): Blob {
+export function workbook(sheets: Sheet[], title = ""): Promise<Blob> {
   const names = sheetNames(sheets.map((s) => s.name));
   const files: [string, string][] = [
     ["[Content_Types].xml", XML + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'

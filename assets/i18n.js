@@ -423,6 +423,12 @@ export const MESSAGES = {
         topic: "Historia econ\u00f3mica",
         previewAlt: "Vista previa: la producci\u00f3n mundial de pimienta negra desde 1961 por productor, junto a la concentraci\u00f3n de la oferta (IHH) de los ocho grupos de especias.",
       },
+      "bird-flyways": {
+        title: "¿Por dónde y cuándo viajan las aves migratorias, cuáles están disminuyendo y por qué, y qué tan protegidos están los lugares donde se detienen?",
+        summary: "Veinticinco especies de aves migratorias mapeadas mes a mes con registros de GBIF en una malla H3, corregidas por dónde observa la gente, con su estatus en la Lista Roja de la UICN, las disminuciones y amenazas que reporta la literatura, un calendario de Sonora–Arizona de quién pasa y cuándo, y el año de polo a polo del charrán ártico.",
+        topic: "Ecología",
+        previewAlt: "Vista previa: registros de GBIF del charrán ártico por mes en un mapa H3, junto a la latitud mediana de sus registros a lo largo del año.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -848,6 +854,12 @@ export const MESSAGES = {
         summary: "1961\u5e74\u4ee5\u964d\u306e\u5168\u3066\u306e\u56fd\u306b\u304a\u3051\u308bFAOSTAT\u306e8\u3064\u306e\u30b9\u30d1\u30a4\u30b9\u7fa4\u306e\u751f\u7523\u3068\u8cbf\u6613\u3001\u5404\u30b9\u30d1\u30a4\u30b9\u306e\u4e0a\u4f4d50\u306e\u8cbf\u6613\u30d5\u30ed\u30fc\u3001\u4f9b\u7d66\u306e\u96c6\u4e2d\u5ea6\u30011\u30ad\u30ed\u30b0\u30e9\u30e0\u306e\u4fa1\u5024\u3001\u305d\u3057\u3066\u6b74\u53f2\u7684\u306a\u9999\u8f9b\u6599\u30eb\u30fc\u30c8\u306e\u5f15\u7528\u4ed8\u304d\u306e8\u3064\u306e\u51fa\u6765\u4e8b\u3002\u9ed2\u30b3\u30b7\u30e7\u30a6\u3068\u30e1\u30ad\u30b7\u30b3\u306e\u30d0\u30cb\u30e9\u3092\u8a73\u3057\u304f\u898b\u307e\u3059\u3002",
         topic: "\u7d4c\u6e08\u53f2",
         previewAlt: "\u30d7\u30ec\u30d3\u30e5\u30fc\uff1a1961\u5e74\u4ee5\u964d\u306e\u751f\u7523\u56fd\u5225\u306e\u9ed2\u30b3\u30b7\u30e7\u30a6\u306e\u4e16\u754c\u751f\u7523\u3068\u30018\u3064\u306e\u30b9\u30d1\u30a4\u30b9\u7fa4\u306e\u4f9b\u7d66\u96c6\u4e2d\u5ea6\uff08HHI\uff09\u3002",
+      },
+      "bird-flyways": {
+        title: "渡り鳥はどこをいつ旅するのか。どの種が減り、なぜ減っているのか。立ち寄る場所はどれほど守られているのか。",
+        summary: "25種の渡り鳥をGBIFの記録からH3グリッドで月ごとに地図化し、観察者の偏りを補正。IUCNレッドリストの評価、文献が報告する減少と脅威、ソノラ州とアリゾナ州を通る鳥のカレンダー、キョクアジサシの極から極への一年を示します。",
+        topic: "生態学",
+        previewAlt: "プレビュー：H3地図上のキョクアジサシのGBIF記録（月別）と、一年を通じた記録の緯度の中央値。",
       },
     },
     lab: {
@@ -1275,6 +1287,12 @@ export const MESSAGES = {
         topic: "Storia economica",
         previewAlt: "Anteprima: la produzione mondiale di pepe nero dal 1961 per produttore, accanto alla concentrazione dell\u2019offerta (HHI) degli otto gruppi di spezie.",
       },
+      "bird-flyways": {
+        title: "Dove e quando viaggiano gli uccelli migratori, quali sono in declino e perché, e quanto sono protetti i luoghi in cui sostano?",
+        summary: "Venticinque specie di uccelli migratori mappate mese per mese dai dati GBIF su una griglia H3, corrette per dove si fa birdwatching, con il loro stato nella Lista Rossa IUCN, i declini e le minacce riportati dalla letteratura, un calendario Sonora–Arizona di chi passa e quando, e l'anno da polo a polo della sterna codalunga.",
+        topic: "Ecologia",
+        previewAlt: "Anteprima: record GBIF della sterna codalunga per mese su una mappa H3, accanto alla latitudine mediana dei suoi record durante l'anno.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -1700,6 +1718,12 @@ export const MESSAGES = {
         summary: "Production et commerce de huit groupes d\u2019\u00e9pices FAOSTAT dans chaque pays depuis 1961, les 50 plus grands flux commerciaux de chacun, la concentration de l\u2019offre, la valeur d\u2019un kilogramme et huit moments cit\u00e9s de la route historique des \u00e9pices, avec des gros plans sur le poivre noir et la vanille du Mexique.",
         topic: "Histoire \u00e9conomique",
         previewAlt: "Aper\u00e7u : la production mondiale de poivre noir depuis 1961 par producteur, \u00e0 c\u00f4t\u00e9 de la concentration de l\u2019offre (IHH) des huit groupes d\u2019\u00e9pices.",
+      },
+      "bird-flyways": {
+        title: "Où et quand voyagent les oiseaux migrateurs, lesquels déclinent et pourquoi, et à quel point les lieux où ils font halte sont-ils protégés ?",
+        summary: "Vingt-cinq espèces d'oiseaux migrateurs cartographiées mois par mois à partir des données GBIF sur une grille H3, corrigées selon les lieux où l'on observe les oiseaux, avec leur statut sur la Liste rouge de l'UICN, les déclins et menaces rapportés par la littérature, un calendrier Sonora–Arizona de qui passe et quand, et l'année pôle à pôle de la sterne arctique.",
+        topic: "Écologie",
+        previewAlt: "Aperçu : données GBIF de la sterne arctique par mois sur une carte H3, à côté de la latitude médiane de ses observations au fil de l'année.",
       },
     },
     lab: {

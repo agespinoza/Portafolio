@@ -1321,3 +1321,83 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .sp-cite { color: var(--ink-3); font-size: 13px; }
 .sp-cite small { font-size: 11.5px; }
 @media (max-width: 900px) { .sp-events li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* ---------- Day 012 · Bird migration flyways ---------- */
+:root {
+  --bd-q0: #d7ebe6; --bd-q1: #9fd1c6; --bd-q2: #4fa7a0; --bd-q3: #1f7a80; --bd-q4: #0f4a5c; --bd-qx: #c9c3b6;
+  --bd-cr: #a8322a; --bd-en: #d0622f; --bd-vu: #d9a03a; --bd-nt: #8fa64a; --bd-lc: #4f8f7e; --bd-dd: #9aa0a6;
+  --bd-bar: #3f7d86; --bd-flyway: #95551e; --bd-ocean: #eef3f4; --bd-land: #e4dfd2;
+  --bd-h0: transparent; --bd-h1: #d7ebe6; --bd-h2: #9fd1c6; --bd-h3: #4fa7a0; --bd-h4: #1f7a80; --bd-h5: #0f4a5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bd-q0: #1d3b45; --bd-q1: #22606a; --bd-q2: #2f8f8f; --bd-q3: #5cc2c0; --bd-q4: #b6ece3; --bd-qx: #3a4558;
+    --bd-cr: #f07a6e; --bd-en: #f09a5f; --bd-vu: #f0c35a; --bd-nt: #b9d36a; --bd-lc: #6fc4ad; --bd-dd: #8d96a3;
+    --bd-bar: #6fc4cc; --bd-flyway: #f2a65a; --bd-ocean: #0c1626; --bd-land: #1b2840;
+    --bd-h1: #1d3b45; --bd-h2: #22606a; --bd-h3: #2f8f8f; --bd-h4: #5cc2c0; --bd-h5: #b6ece3;
+  }
+}
+:root[data-theme="dark"] {
+  --bd-q0: #1d3b45; --bd-q1: #22606a; --bd-q2: #2f8f8f; --bd-q3: #5cc2c0; --bd-q4: #b6ece3; --bd-qx: #3a4558;
+  --bd-cr: #f07a6e; --bd-en: #f09a5f; --bd-vu: #f0c35a; --bd-nt: #b9d36a; --bd-lc: #6fc4ad; --bd-dd: #8d96a3;
+  --bd-bar: #6fc4cc; --bd-flyway: #f2a65a; --bd-ocean: #0c1626; --bd-land: #1b2840;
+  --bd-h1: #1d3b45; --bd-h2: #22606a; --bd-h3: #2f8f8f; --bd-h4: #5cc2c0; --bd-h5: #b6ece3;
+}
+/* Day 012 uses the night page of Day 003 (.lp), so the map follows it unless the visitor picks light. */
+:root:not([data-theme="light"]):has(.bd) {
+  --bd-q0: #1d3b45; --bd-q1: #22606a; --bd-q2: #2f8f8f; --bd-q3: #5cc2c0; --bd-q4: #b6ece3; --bd-qx: #3a4558;
+  --bd-cr: #f07a6e; --bd-en: #f09a5f; --bd-vu: #f0c35a; --bd-nt: #b9d36a; --bd-lc: #6fc4ad; --bd-dd: #8d96a3;
+  --bd-bar: #6fc4cc; --bd-flyway: #f2a65a; --bd-ocean: #0c1626; --bd-land: #1b2840;
+  --bd-h1: #1d3b45; --bd-h2: #22606a; --bd-h3: #2f8f8f; --bd-h4: #5cc2c0; --bd-h5: #b6ece3;
+}
+.bd-species select { max-width: 100%; }
+.bd-months { flex: 1 1 100%; }
+.bd-play { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 16px; font: 500 13px var(--sans); cursor: pointer; align-self: flex-end; }
+.bd-play.on, .bd-play:hover { border-color: var(--accent); color: var(--accent); }
+.bd-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bd-map svg { display: block; width: 100%; height: auto; max-height: 620px; }
+.bd-ocean { fill: var(--bd-ocean); }
+.bd-land { fill: var(--bd-land); stroke: var(--paper); stroke-width: .3; }
+.bd-cell { stroke: var(--surface); stroke-width: .15; cursor: pointer; }
+.bd-cell:hover, .bd-cell--on { stroke: var(--ink); stroke-width: .9; }
+.bd-q0 { fill: var(--bd-q0); background: var(--bd-q0); } .bd-q1 { fill: var(--bd-q1); background: var(--bd-q1); }
+.bd-q2 { fill: var(--bd-q2); background: var(--bd-q2); } .bd-q3 { fill: var(--bd-q3); background: var(--bd-q3); }
+.bd-q4 { fill: var(--bd-q4); background: var(--bd-q4); } .bd-qx { fill: var(--bd-qx); background: var(--bd-qx); opacity: .6; }
+.bd-flyway { fill: none; stroke: var(--bd-flyway); stroke-width: .8; stroke-dasharray: 3 2; pointer-events: none; }
+.bd-legend { align-items: center; }
+.bd-key { display: inline-block; }
+.bd-key--fw { width: 18px !important; height: 0 !important; border-top: 2px dashed var(--bd-flyway); border-radius: 0 !important; background: transparent !important; }
+.bd-profile h3 { font: 400 24px/1.15 var(--serif); margin: 2px 0 4px; }
+.bd-sci { color: var(--ink-3); font-size: 13px; margin: 0 0 6px; }
+.bd-iucn { font-size: 13.5px; margin: 0 0 4px; }
+.bd-badge { display: inline-block; min-width: 26px; text-align: center; padding: 1px 6px; border-radius: 6px; font: 600 11px var(--mono); color: #fff; }
+:root[data-theme="dark"] .bd-badge { color: #0b1424; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bd-badge { color: #0b1424; } }
+.bd-h4 { font: 600 12px var(--sans); color: var(--ink-2); margin: 14px 0 4px; }
+.bd-bars12 { display: block; width: 100%; height: auto; }
+.bd-bar12 { outline: none; }
+.bd-bar12:hover rect, .bd-bar12:focus rect { filter: brightness(1.15); stroke: var(--ink); stroke-width: .8; }
+.bd-mini-readout { min-height: 1.4em; font-size: 12px; }
+.bd-heat__scroll { overflow-x: auto; }
+.bd-heat svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.bd-heat__cell { outline: none; cursor: pointer; stroke: var(--line); stroke-width: .5; }
+.bd-heat__cell:hover, .bd-heat__cell:focus { stroke: var(--ink); stroke-width: 1.5; }
+.bd-h0 { fill: var(--paper-2); } .bd-h1 { fill: var(--bd-h1); } .bd-h2 { fill: var(--bd-h2); } .bd-h3 { fill: var(--bd-h3); } .bd-h4 { fill: var(--bd-h4); } .bd-h5 { fill: var(--bd-h5); }
+.bd-heat__name { cursor: pointer; }
+.bd-heat__name:hover { fill: var(--accent); }
+.bd-track { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.bd-track > * { min-width: 0; }
+.bd-track svg { display: block; width: 100%; height: auto; }
+.bd-tern polyline, .bd-other polyline { fill: none; stroke-width: 2.2; }
+.bd-tern polyline { stroke: var(--copper); } .bd-tern circle { fill: var(--copper); }
+.bd-other polyline { stroke: var(--accent); } .bd-other circle { fill: var(--accent); }
+.bd-tern circle, .bd-other circle { stroke: var(--surface); stroke-width: 1; outline: none; }
+.bd-tern circle:focus, .bd-other circle:focus, .bd-tern circle:hover, .bd-other circle:hover { stroke: var(--ink); stroke-width: 2; }
+.bd-eq { stroke: var(--ink-3); stroke-dasharray: 4 3; }
+.bd-now { stroke: var(--line-2); stroke-width: 10; opacity: .5; }
+.bd-mtick { cursor: pointer; }
+.bd-connect .ds-facts { font-size: 14.5px; }
+.bd-datasets { margin: 14px 0; }
+.bd-datasets summary { cursor: pointer; font-weight: 600; }
+.bd .stats .stat__note { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .bd-track { grid-template-columns: minmax(0, 1fr); } }
