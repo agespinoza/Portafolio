@@ -365,3 +365,45 @@ select { padding-right: 28px; cursor: pointer; max-width: 100%; text-overflow: e
 @media (max-width: 640px) { .days { grid-template-columns: repeat(3, minmax(0, 1fr)); } .band-bars li { grid-template-columns: minmax(0, 1fr); } .map3d { height: 380px; } }
 .coverage { margin: -20px 0 32px; max-width: 78ch; padding: 10px 14px; border-left: 3px solid var(--copper); background: rgba(227, 163, 95, .07); border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink-2); }
 .coverage[hidden] { display: none; }
+
+/* 05 Compare places and the by-country view of 06 */
+.cmp-intro { margin: -8px 0 16px; }
+.cmp-tools, .country-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 16px; }
+.country-tools[hidden], #cmp-limit[hidden] { display: none; }
+.cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.cmp-card { position: relative; background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+.cmp-card__name { font: 400 24px/1.15 var(--serif); padding-right: 40px; }
+.cmp-card__admin { font-size: 12.5px; }
+.cmp-card__remove { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--ink-3); font: 400 22px/1 var(--sans); cursor: pointer; }
+.cmp-card__remove:hover, .cmp-card__remove:focus-visible { background: var(--surface-2); color: var(--ink); }
+.cmp-card__big { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+.cmp-card__big .tile__label { margin: 0 0 2px; }
+.cmp-card__big .tile__value { font-size: 38px; }
+.cmp-card__temp { color: var(--sky); }
+.cmp-card__quakes { color: var(--quake); }
+.cmp-card__desc { font-size: 13px; margin: 4px 0 8px; min-height: 1.4em; }
+.cmp-card__row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.cmp-card__row strong { font-weight: 500; color: var(--ink); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.cmp-card__sub { display: block; font-size: 12px; font-weight: 400; }
+.cmp-card__error { margin-top: 10px; font-size: 13px; color: var(--quake); }
+.cmp-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 32px; }
+.cmp-bar-list, .region-bars { margin-top: 10px; gap: 10px; }
+.cmp-bar-list li { grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr) 4.5rem; gap: 10px; }
+.region-bars li { grid-template-columns: minmax(8rem, 16rem) minmax(0, 1fr) 7rem; }
+.coverage--panel { margin: 12px 0 0; }
+.rank-lead { font: 400 clamp(19px, 2vw, 24px)/1.25 var(--serif); margin: 4px 0 12px; max-width: 60ch; }
+.rank { display: grid; gap: 2px; max-width: 860px; }
+.rank__row { display: grid; grid-template-columns: 1.8em minmax(0, 12rem) minmax(0, 1fr) 7.5em; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 400 14px var(--sans); text-align: left; cursor: pointer; }
+.rank__row:hover, .rank__row[aria-pressed="true"] { background: var(--surface-2); }
+.rank__row:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rank__pos { color: var(--ink-3); text-align: right; font: 400 12.5px var(--mono); }
+.rank__val { text-align: right; font: 500 13px var(--mono); white-space: nowrap; }
+#rank:not(:empty) { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+#country-sum:not(:empty) { margin-bottom: 18px; scroll-margin-top: 90px; }
+@media (max-width: 600px) {
+  .rank__row { grid-template-columns: 1.5em minmax(0, 7rem) minmax(0, 1fr) 6em; gap: 8px; }
+  .cmp-bar-list li { grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) 4rem; }
+  .cmp-tools .field, .country-tools .field, .cmp-tools .search { width: 100%; }
+  .region-bars li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .region-bars .cost-bars__val { text-align: left; }
+}

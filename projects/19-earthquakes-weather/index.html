@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128c">
+<link rel="stylesheet" href="styles.css?v=20261128d">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -157,20 +157,68 @@
     <p class="panel__note" data-i18n="test.note">Blue line: hourly temperature. Red dots: each earthquake in the radius, placed at the temperature at that hour. If the weather caused them, the dots would gather on the peaks or in the dips.</p>
   </section>
 
+  <section class="panel panel--wide" aria-labelledby="cmp-title">
+    <div class="panel__head">
+      <div>
+        <p class="kicker kicker--small"><span>05</span> <span data-i18n="cmp.kicker">Compare places</span></p>
+        <h2 id="cmp-title" data-i18n="cmp.title">Where did it shake more, and where is it warmer?</h2>
+      </div>
+    </div>
+    <p class="panel__note cmp-intro" data-i18n="cmp.intro">Put up to four places side by side: your home, your family’s, another country. Each one gets its earthquakes of the last 30 days and its weather right now.</p>
+    <div class="cmp-tools">
+      <label class="field"><span data-i18n="cmp.add">Add a city</span>
+        <select id="cmp-add"></select>
+      </label>
+      <form class="field search" id="cmp-search-form" role="search">
+        <label for="cmp-search" data-i18n="cmp.search">Or search any place</label>
+        <span class="search__row">
+          <input id="cmp-search" type="search" autocomplete="off" placeholder="Osaka, Lima…" data-i18n-placeholder="cmp.searchPlaceholder">
+          <button type="submit" class="button" data-i18n="cmp.go">Add</button>
+        </span>
+        <span class="search__results" id="cmp-search-results" hidden></span>
+      </form>
+      <label class="field"><span data-i18n="cmp.min">Count earthquakes from</span>
+        <select id="cmp-min"><option value="2.5">M 2.5</option><option value="4">M 4.0</option><option value="4.5">M 4.5</option></select>
+      </label>
+    </div>
+    <p class="panel__note" id="cmp-limit" hidden></p>
+    <p class="verdict" id="cmp-sum"></p>
+    <div class="cmp-grid" id="cmp-grid"></div>
+    <div class="cmp-bars">
+      <div><h3 class="mini-title" id="cmp-bars-quakes-title"></h3><div id="cmp-bars-quakes"></div></div>
+      <div><h3 class="mini-title" data-i18n="cmp.tempTitle">Temperature now</h3><div id="cmp-bars-temp"></div></div>
+    </div>
+    <p class="panel__note" id="cmp-note"></p>
+    <p class="coverage coverage--panel" id="cmp-warn" hidden></p>
+  </section>
+
   <section class="panel panel--wide" aria-labelledby="list-title">
     <div class="panel__head">
       <div>
-        <p class="kicker kicker--small"><span>05</span> <span data-i18n="list.kicker">Recent earthquakes</span></p>
+        <p class="kicker kicker--small"><span>06</span> <span data-i18n="list.kicker">Recent earthquakes</span></p>
         <h2 id="list-title" data-i18n="list.title">The last 7 days</h2>
       </div>
       <div class="tabs" id="tabs" role="group" aria-label="Region" data-i18n-aria="list.tabsAria"></div>
     </div>
+    <div class="country-tools" id="country-tools" hidden>
+      <label class="field"><span data-i18n="country.country">Country</span>
+        <select id="country"></select>
+      </label>
+      <label class="field"><span data-i18n="country.rankMin">Ranking from</span>
+        <select id="rank-min"><option value="4.5" data-i18n="country.fair">M 4.5 (fair comparison)</option><option value="2.5" data-i18n="country.all">M 2.5 (everything recorded)</option></select>
+      </label>
+      <label class="field"><span data-i18n="country.period">Period</span>
+        <select id="period"><option value="7" data-i18n="country.days7">Last 7 days</option><option value="30" data-i18n="country.days30">Last 30 days</option></select>
+      </label>
+    </div>
+    <div id="rank"></div>
+    <div id="country-sum"></div>
     <p class="panel__note" id="list-note"></p>
     <div class="table-wrap"><table class="data-table data-table--static" id="quake-table"></table></div>
   </section>
 
   <section class="panel panel--wide notes" aria-labelledby="method-title">
-    <p class="kicker kicker--small"><span>06</span> <span data-i18n="method.kicker">What the science says</span></p>
+    <p class="kicker kicker--small"><span>07</span> <span data-i18n="method.kicker">What the science says</span></p>
     <h2 id="method-title" data-i18n="method.title">Why weather does not make earthquakes</h2>
     <div class="notes__grid">
       <div>
@@ -198,7 +246,7 @@
   <section class="panel panel--wide" aria-labelledby="sources-title">
     <div class="panel__head">
       <div>
-        <p class="kicker kicker--small"><span>07</span> <span data-i18n="sources.kicker">Sources</span></p>
+        <p class="kicker kicker--small"><span>08</span> <span data-i18n="sources.kicker">Sources</span></p>
         <h2 id="sources-title" data-i18n="sources.title">Where every number comes from</h2>
       </div>
     </div>
@@ -207,6 +255,6 @@
 </div>
 </main>
 <footer class="foot"><div class="wrap foot__inner"><span>© 2026 Alicia Espinoza</span><span data-i18n="footer.data">Live public data from USGS and Open-Meteo. For official alerts, follow your national seismological service.</span></div></footer>
-<script type="module" src="app.js?v=20261128c"></script>
+<script type="module" src="app.js?v=20261128d"></script>
 </body>
 </html>

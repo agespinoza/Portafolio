@@ -1,4 +1,4 @@
-import { LANGUAGES, LANGUAGE_NAMES, ago, dateTime, language, localeFor, num, site, tr, translatePage } from './i18n.js?v=20261128c';
+import { LANGUAGES, LANGUAGE_NAMES, ago, dateTime, language, localeFor, num, site, tr, translatePage } from './i18n.js?v=20261128d';
 
 const $ = selector => document.querySelector(selector);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -92,15 +92,26 @@ const store = {
 
 const state = {
     place: null, radius: 250, tab: 'near',
-    wx: null, near: [], week: [], map: null, timer: null, loading: false,
+    wx: null, near: [], week: [], month: null, map: null, timer: null, loading: false,
+    country: null, period: 7, rankMin: 4.5,
+    compare: [], cmpMin: 2.5, cmpData: new Map(),
 };
+const validPlace = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon);
+/** Saved places keep only an id for presets, so names follow the reader's language. */
+const restorePlace = saved => validPlace(saved) ? (PRESETS.find(p => p.id === saved.id) || (saved.id ? null : saved)) : null;
 {
-    const saved = store.get('eqw-place');
-    if (saved && Number.isFinite(saved.lat) && Number.isFinite(saved.lon)) state.place = PRESETS.find(p => p.id === saved.id) || (saved.id ? null : saved);
-    state.place ||= defaultPlace();
+    state.place = restorePlace(store.get('eqw-place')) || defaultPlace();
     const radius = store.get('eqw-radius');
     if ([100, 250, 500].includes(radius)) state.radius = radius;
+    state.country = state.place.cc || 'US';
+    const saved = store.get('eqw-compare');
+    const list = Array.isArray(saved) ? saved.map(restorePlace).filter(Boolean) : [];
+    state.compare = (list.length ? list : [state.place, ...['tokyo', 'santiago', 'la'].map(id => PRESETS.find(p => p.id === id))])
+        .filter((p, i, all) => all.findIndex(o => placeKey(o) === placeKey(p)) === i).slice(0, 4);
+    const min = store.get('eqw-compare-min');
+    if ([2.5, 4, 4.5].includes(min)) state.cmpMin = min;
 }
+function placeKey(p) { return `${Number(p.lat).toFixed(3)},${Number(p.lon).toFixed(3)}`; }
 
 // ---------- Navigation (same behaviour as the portfolio) ----------
 
@@ -189,8 +200,39 @@ function renderCityOptions() {
 function setPlace(place) {
     state.place = place;
     store.set('eqw-place', place);
+    if (place.cc) state.country = place.cc;
     renderCityOptions();
     loadAll();
+}
+
+/** City search box (Open-Meteo geocoding); onPick gets { name, admin, cc, lat, lon }. */
+function wireSearch(form, input, results, onPick) {
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const query = input.value.trim();
+        if (!query) return;
+        results.hidden = false;
+        results.replaceChildren(el('span', { class: 'search__msg' }, tr('search.searching', 'Searching…')));
+        try {
+            const geo = await getJSON(`https://geocoding-api.open-meteo.com/v1/search?count=6&language=${language}&name=${encodeURIComponent(query)}`);
+            const found = geo.results || [];
+            if (!found.length) { results.replaceChildren(el('span', { class: 'search__msg' }, tr('search.none', 'No place found with that name.'))); return; }
+            results.replaceChildren(...found.map(r => {
+                const admin = [r.admin1, r.country].filter(Boolean).join(', ');
+                return el('button', {
+                    type: 'button', class: 'search__hit',
+                    onclick: () => {
+                        results.hidden = true;
+                        input.value = '';
+                        onPick({ name: r.name, admin, cc: r.country_code, lat: r.latitude, lon: r.longitude });
+                    },
+                }, el('strong', {}, r.name), el('span', {}, admin));
+            }));
+        } catch {
+            results.replaceChildren(el('span', { class: 'search__msg' }, tr('search.failed', 'The search did not respond. Check your connection.')));
+        }
+    });
+    document.addEventListener('click', event => { if (!form.contains(event.target)) results.hidden = true; });
 }
 
 function initControls() {
@@ -207,33 +249,21 @@ function initControls() {
     });
     $('#refresh').addEventListener('click', () => loadAll());
 
-    const results = $('#search-results');
-    $('#search-form').addEventListener('submit', async event => {
-        event.preventDefault();
-        const query = $('#search').value.trim();
-        if (!query) return;
-        results.hidden = false;
-        results.replaceChildren(el('span', { class: 'search__msg' }, tr('search.searching', 'Searching…')));
-        try {
-            const geo = await getJSON(`https://geocoding-api.open-meteo.com/v1/search?count=6&language=${language}&name=${encodeURIComponent(query)}`);
-            const found = geo.results || [];
-            if (!found.length) { results.replaceChildren(el('span', { class: 'search__msg' }, tr('search.none', 'No place found with that name.'))); return; }
-            results.replaceChildren(...found.map(r => {
-                const admin = [r.admin1, r.country].filter(Boolean).join(', ');
-                return el('button', {
-                    type: 'button', class: 'search__hit',
-                    onclick: () => {
-                        results.hidden = true;
-                        $('#search').value = '';
-                        setPlace({ name: r.name, admin, cc: r.country_code, lat: r.latitude, lon: r.longitude });
-                    },
-                }, el('strong', {}, r.name), el('span', {}, admin));
-            }));
-        } catch {
-            results.replaceChildren(el('span', { class: 'search__msg' }, tr('search.failed', 'The search did not respond. Check your connection.')));
-        }
+    wireSearch($('#search-form'), $('#search'), $('#search-results'), setPlace);
+    wireSearch($('#cmp-search-form'), $('#cmp-search'), $('#cmp-search-results'), addCompare);
+    $('#cmp-add').addEventListener('change', event => {
+        const preset = PRESETS.find(p => p.id === event.target.value);
+        if (preset) addCompare(preset);
     });
-    document.addEventListener('click', event => { if (!event.target.closest('#search-form')) results.hidden = true; });
+    $('#cmp-min').value = String(state.cmpMin);
+    $('#cmp-min').addEventListener('change', event => {
+        state.cmpMin = Number(event.target.value);
+        store.set('eqw-compare-min', state.cmpMin);
+        loadCompare();
+    });
+    $('#country').addEventListener('change', event => { state.country = event.target.value; renderList(); });
+    $('#period').addEventListener('change', event => { state.period = Number(event.target.value); renderList(); });
+    $('#rank-min').addEventListener('change', event => { state.rankMin = Number(event.target.value); renderList(); });
 
     $('#exag').addEventListener('input', event => {
         const value = Number(event.target.value);
@@ -273,7 +303,9 @@ async function loadAll() {
     renderSeismograph();
     renderWeather();
     renderTest();
+    state.month = null;
     renderList();
+    loadCompare(true);
     $('#status').textContent = tr('status.updated', 'Updated {time} · refreshes every 5 minutes', {
         time: new Date().toLocaleTimeString(localeFor(language), { hour: 'numeric', minute: '2-digit' }),
     });
@@ -310,7 +342,7 @@ function renderKpis() {
 async function initMap() {
     const status = $('#map-status');
     try {
-        const { createMap, magColor } = await import('./map3d.js?v=20261128c');
+        const { createMap, magColor } = await import('./map3d.js?v=20261128d');
         state.magColor = magColor;
         state.map = createMap($('#map3d'), {
             onInteract: () => { $('#spin').checked = false; },
@@ -516,45 +548,181 @@ function drawTestChart(hours, quakes) {
     host.replaceChildren(root);
 }
 
+// ---------- Countries in USGS place names ----------
+
+// USGS names places in English: "12 km SW of Town, Country", "Town, CA", or a sea region with no comma.
+const US_STATES = { AK: 'Alaska', AL: 'Alabama', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MA: 'Massachusetts', MD: 'Maryland', ME: 'Maine', MI: 'Michigan', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota', NE: 'Nebraska', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NV: 'Nevada', NY: 'New York', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', VT: 'Vermont', WA: 'Washington', WI: 'Wisconsin', WV: 'West Virginia', WY: 'Wyoming' };
+const US_STATE_NAMES = new Set(Object.values(US_STATES));
+const MX_STATES = { 'B.C.': 'Baja California', 'B.C.S.': 'Baja California Sur', 'Son.': 'Sonora', 'Chih.': 'Chihuahua' };
+/** English country name → ISO code, from the browser's own list plus the spellings USGS uses that differ. */
+const COUNTRY_CODES = (() => {
+    const map = { Turkey: 'TR', 'Türkiye': 'TR', Myanmar: 'MM', Burma: 'MM', 'Burma (Myanmar)': 'MM', 'East Timor': 'TL', 'Timor Leste': 'TL', 'Timor-Leste': 'TL', Micronesia: 'FM', 'Federated States of Micronesia': 'FM', 'Democratic Republic of the Congo': 'CD', 'Republic of the Congo': 'CG', 'Ivory Coast': 'CI', "Cote d'Ivoire": 'CI', Russia: 'RU', 'South Korea': 'KR', 'North Korea': 'KP', Macedonia: 'MK', 'Puerto Rico': 'PR', 'U.S. Virgin Islands': 'VI', 'British Virgin Islands': 'VG', 'Saint Helena': 'SH', Palestine: 'PS', 'Svalbard': 'SJ', 'Jan Mayen': 'SJ' };
+    try {
+        const names = new Intl.DisplayNames(['en'], { type: 'region' });
+        const A = 65;
+        for (let i = 0; i < 26; i++) for (let j = 0; j < 26; j++) {
+            const code = String.fromCharCode(A + i, A + j);
+            const name = names.of(code);
+            if (!name || name === code) continue;
+            map[name] ??= code;
+            map[name.replace(/ & /g, ' and ')] ??= code;
+            map[name.replace(/ \(.*\)$/, '')] ??= code;
+        }
+    } catch { /* old browser: the aliases above still work */ }
+    return map;
+})();
+const SEA = 'sea';
+/** Joins sentences: Japanese and Chinese put no space between them. */
+const sentences = (...parts) => parts.filter(Boolean).join(['ja', 'zh'].includes(language) ? '' : ' ');
+/** { country: ISO code, "x:Name" for unknown names, or "sea"; region: state or nearest town }. */
+function parsePlace(placeText) {
+    const s = String(placeText || '').trim();
+    const comma = s.lastIndexOf(',');
+    const strip = x => x.replace(/^.*?\bof\s+/, '').replace(/^(offshore|near the (east |west |north |south )?coast of)\s+/i, '').trim();
+    if (comma < 0) {
+        if (/Gulf of California/i.test(s)) return { country: 'MX', region: 'Gulf of California' };
+        const code = COUNTRY_CODES[strip(s).replace(/ region$/, '')];
+        return code ? { country: code, region: strip(s) } : { country: SEA, region: strip(s) || s };
+    }
+    // "Bonin Islands, Japan region": waters off a country count for that country.
+    const last = s.slice(comma + 1).trim().replace(/ region$/, ''), head = s.slice(0, comma).trim(), town = strip(head);
+    if (US_STATES[last]) return { country: 'US', region: US_STATES[last] };
+    if (US_STATE_NAMES.has(last)) return { country: 'US', region: last };
+    if (last === 'MX' || /^m[eé]xico$/i.test(last)) {
+        const parts = head.split(','), st = parts.length > 1 ? parts[parts.length - 1].trim() : '';
+        return { country: 'MX', region: MX_STATES[st] || st || town || last };
+    }
+    const code = COUNTRY_CODES[last];
+    return { country: code || `x:${last}`, region: town || last };
+}
+const placeOf = q => q.parsed || (q.parsed = parsePlace(q.place));
+const countryLabel = key => key === SEA ? tr('country.sea', 'Open sea and remote areas') : key.startsWith('x:') ? key.slice(2) : countryName(key);
+
 // ---------- List ----------
 
-const US = /(Alaska|Hawaii|California|, CA$|Nevada|Oklahoma|Texas|Utah|Washington|Oregon|Idaho|Montana|Wyoming|Arizona|New Mexico|Colorado|Kansas|Tennessee|Missouri|Arkansas|Kentucky|Puerto Rico|Virgin Islands|Guam|New York|Maine|Carolina|Virginia|Georgia|Illinois|Indiana|Ohio|Nebraska|Dakota)/i;
-const isUS = p => US.test(p);
-// USGS names places in English: "12 km SW of Ciudad, Country". These cover names that differ from the browser's.
-const ALIASES = { MX: ['Mexico', 'México', 'B.C.', 'Gulf of California'], TR: ['Turkey', 'Türkiye'], PR: ['Puerto Rico'], CN: ['China'], TW: ['Taiwan'], IR: ['Iran'], NZ: ['New Zealand', 'Kermadec'] };
-function inCountry(place, cc) {
-    if (cc === 'US') return isUS(place);
-    if (cc === 'MX' && isUS(place)) return false;
-    const names = [countryName(cc, 'en'), ...(ALIASES[cc] || [])];
-    return names.some(name => place.includes(name));
+async function loadMonth() {
+    try { state.month = (await getJSON('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson')).features.map(toQuake); }
+    catch { state.month = []; $('#alert').hidden = false; $('#alert').textContent = tr('country.monthFailed', 'The last 30 days of world earthquakes did not load. Try Last 7 days or press Refresh now.'); }
+    renderList();
+}
+
+/** "Countries with the most earthquakes": counts and strongest per country, open sea left out. */
+function renderRanking(source, days) {
+    const min = state.rankMin, totals = {};
+    let total = 0;
+    for (const q of source) {
+        if (q.mag < min) continue;
+        total++;
+        const key = placeOf(q).country;
+        if (key === SEA) continue;
+        const t = totals[key] ||= { n: 0, max: 0 };
+        t.n++;
+        t.max = Math.max(t.max, q.mag);
+    }
+    const ranked = Object.entries(totals).sort((a, b) => b[1].n - a[1].n || b[1].max - a[1].max);
+    if (!ranked.length) { $('#rank').replaceChildren(el('p', { class: 'panel__note' }, tr('country.noRank', 'No earthquakes of M{m}+ in this period.', { m: mag(min) }))); return; }
+    const top = ranked.slice(0, 15), most = top[0][1].n;
+    const strongest = [...ranked].sort((a, b) => b[1].max - a[1].max)[0];
+    let lead = tr('country.lead', '{country} leads with {n} earthquakes of M{m}+ in {d} days.', { country: countryLabel(top[0][0]), n: num(top[0][1].n), m: mag(min), d: days });
+    if (strongest[0] !== top[0][0]) lead = sentences(lead, tr('country.leadStrongest', 'The strongest was in {country} (M{mag}).', { country: countryLabel(strongest[0]), mag: mag(strongest[1].max) }));
+    const note = sentences(
+        ranked.length > 15
+            ? tr('country.rankNoteCut', '{total} earthquakes of M{m}+ worldwide in {d} days, in {c} countries; the top 15 are shown.', { total: num(total), m: mag(min), d: days, c: num(ranked.length) })
+            : tr('country.rankNote', '{total} earthquakes of M{m}+ worldwide in {d} days.', { total: num(total), m: mag(min), d: days }),
+        tr('country.rankHow', 'Each row: how many earthquakes and the strongest. Choose a country to see where it shook.'),
+        min < 4.5 ? tr('country.rankBias', 'With M2.5 the United States and its border rank high because the USGS records even small earthquakes there; for a fair comparison between countries use M4.5.')
+            : tr('country.rankSea', 'Earthquakes in the open sea, far from any country, are left out of the ranking.'),
+    );
+    $('#rank').replaceChildren(
+        el('h3', { class: 'mini-title' }, tr('country.rankTitle', 'Countries with the most earthquakes')),
+        el('p', { class: 'rank-lead' }, lead),
+        el('div', { class: 'rank' }, top.map(([key, t], i) => el('button', {
+            type: 'button', class: 'rank__row', 'aria-pressed': String(key === state.country),
+            onclick: () => {
+                state.country = key;
+                renderList();
+                $('#country-sum').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+            },
+        },
+        el('span', { class: 'rank__pos' }, num(i + 1)),
+        el('span', { class: 'rank__name' }, countryLabel(key)),
+        el('span', { class: 'cost-bars__track' }, el('span', { class: 'cost-bars__bar', style: `width:${(t.n / most * 100).toFixed(1)}%;background:var(--quake)` })),
+        el('span', { class: 'rank__val' }, `${num(t.n)} · M${mag(t.max)}`)))),
+        el('p', { class: 'panel__note' }, note),
+    );
+}
+
+/** One country: summary, "Where it shook most" by state or nearest town, and the rows for the table. */
+function renderCountry(source, days) {
+    const counts = {};
+    for (const q of source) { const key = placeOf(q).country; counts[key] = (counts[key] || 0) + 1; }
+    counts[state.country] ??= 0;
+    const collator = new Intl.Collator(localeFor(language));
+    const select = $('#country');
+    select.replaceChildren(...Object.entries(counts)
+        .sort((a, b) => b[1] - a[1] || collator.compare(countryLabel(a[0]), countryLabel(b[0])))
+        .map(([key, n]) => el('option', { value: key }, `${countryLabel(key)} (${num(n)})`)));
+    select.value = state.country;
+    const rows = source.filter(q => placeOf(q).country === state.country);
+    const name = countryLabel(state.country);
+    if (!rows.length) { $('#country-sum').replaceChildren(); return rows; }
+    const regions = {};
+    for (const q of rows) { const r = regions[placeOf(q).region] ||= { n: 0, max: 0 }; r.n++; r.max = Math.max(r.max, q.mag); }
+    const top = Object.entries(regions).sort((a, b) => b[1].n - a[1].n || b[1].max - a[1].max).slice(0, 10), most = top[0][1].n;
+    const big = rows.reduce((best, q) => (!best || q.mag > best.mag ? q : best), null);
+    const by = state.country === 'US' ? tr('country.byState', 'by state') : state.country === 'MX' ? tr('country.byStateOrPlace', 'by state or place') : tr('country.byTown', 'nearest town');
+    $('#country-sum').replaceChildren(
+        el('p', { class: 'rank-lead' }, tr('country.summary', '{country}: {n} earthquakes of M2.5+ in {d} days. The strongest, M{mag}: {place}, {ago}.', { country: name, n: num(rows.length), d: days, mag: mag(big.mag), place: big.place, ago: ago(big.t) })),
+        el('h3', { class: 'mini-title' }, tr('country.where', 'Where it shook most ({by})', { by })),
+        el('ul', { class: 'cost-bars region-bars' }, top.map(([region, r]) => el('li', {},
+            el('span', { class: 'cost-bars__name' }, region),
+            el('span', { class: 'cost-bars__track' }, el('span', { class: 'cost-bars__bar', style: `width:${(r.n / most * 100).toFixed(1)}%;background:var(--quake)` })),
+            el('span', { class: 'cost-bars__val' }, el('strong', {}, `${num(r.n)} · M${mag(r.max)}`))))),
+        el('p', { class: 'panel__note' }, tr('country.whereNote', 'Each bar: how many earthquakes, then the strongest.')),
+    );
+    return rows;
 }
 
 function renderList() {
-    const cc = state.place.cc;
-    const country = countryName(cc);
     const tabs = [
         ['near', tr('list.near', 'Near {city}', { city: placeName(state.place) })],
-        cc ? ['country', tr('list.country', '{country} (M2.5+)', { country })] : null,
+        ['country', tr('list.byCountry', 'By country')],
         ['world', tr('list.world', 'World (M4.5+)')],
-    ].filter(Boolean);
+    ];
     if (!tabs.some(([key]) => key === state.tab)) state.tab = 'near';
     $('#tabs').replaceChildren(...tabs.map(([key, text]) => el('button', {
         type: 'button', class: 'button button--small', 'aria-pressed': String(state.tab === key),
         onclick: () => { state.tab = key; renderList(); },
     }, text)));
+    const byCountry = state.tab === 'country';
+    $('#country-tools').hidden = !byCountry;
+    $('#rank').replaceChildren();
+    $('#country-sum').replaceChildren();
+    $('#list-title').textContent = byCountry && state.period === 30 ? tr('list.title30', 'The last 30 days') : tr('list.title', 'The last 7 days');
     let rows, note;
     if (state.tab === 'near') { rows = state.near.filter(q => q.recent); note = tr('list.nearNote', 'Every earthquake within {r} km, M1 and up.', { r: state.radius }); }
-    else if (state.tab === 'country') {
-        rows = state.week.filter(q => inCountry(q.place, cc));
-        note = cc === 'US' ? tr('list.usNote', 'United States, M2.5 and up.')
-            : tr('list.countryNote', '{country}, M2.5 and up (USGS). Outside the United States small earthquakes can be missing; your national seismological service has the full record.', { country });
+    else if (byCountry) {
+        const source = state.period === 30 ? state.month : state.week;
+        $('#period').value = String(state.period);
+        $('#rank-min').value = String(state.rankMin);
+        if (!source) {
+            $('#list-note').textContent = tr('country.monthLoading', 'Loading 30 days of earthquakes around the world…');
+            $('#quake-table').replaceChildren();
+            loadMonth();
+            return;
+        }
+        renderRanking(source, state.period);
+        rows = renderCountry(source, state.period);
+        note = state.country === 'US' || state.country === 'PR'
+            ? tr('country.note', '{country}, M2.5 and up, last {d} days.', { country: countryLabel(state.country), d: state.period })
+            : tr('country.noteOutside', '{country}, M2.5 and up, last {d} days (USGS). Outside the United States small earthquakes can be missing; the national seismological service has the full record.', { country: countryLabel(state.country), d: state.period });
     }
     else { rows = state.week.filter(q => q.mag >= 4.5); note = tr('list.worldNote', 'The whole world, M4.5 and up.'); }
     rows = [...rows].sort((a, b) => b.t - a.t);
     const count = rows.length > 80
         ? tr('list.countCut', '{n} in total; the 80 most recent are shown.', { n: num(rows.length) })
         : tr('list.count', '{n} in total.', { n: num(rows.length) });
-    $('#list-note').textContent = `${note} ${count}`;
+    $('#list-note').textContent = sentences(note, count);
     const color = state.magColor || (() => 'var(--ink-3)');
     const head = [tr('list.mag', 'Magnitude'), tr('list.place', 'Place'), tr('list.when', 'When'), tr('list.depth', 'Depth'), tr('list.detail', 'Detail')];
     $('#quake-table').replaceChildren(
@@ -568,12 +736,133 @@ function renderList() {
             el('tr', {}, el('td', { colspan: '5', class: 'muted' }, tr('list.empty', 'No earthquakes in this view.')))));
 }
 
+// ---------- Compare places ----------
+
+function addCompare(place) {
+    if (state.compare.length >= 4 || state.compare.some(p => placeKey(p) === placeKey(place))) { renderCompare(); return; }
+    state.compare.push(place);
+    saveCompare();
+    loadCompare();
+}
+function removeCompare(index) {
+    if (state.compare.length < 2) return;
+    state.compare.splice(index, 1);
+    saveCompare();
+    renderCompare();
+}
+const saveCompare = () => store.set('eqw-compare', state.compare.map(p => p.id ? { id: p.id, lat: p.lat, lon: p.lon } : p));
+const compareKey = p => `${placeKey(p)}|${state.radius}|${state.cmpMin}`;
+
+/** Weather now and 30 days of earthquakes for each compared place; cached until the next refresh. */
+async function loadCompare(fresh = false) {
+    if (fresh) state.cmpData.clear();
+    renderCompare();
+    const since = new Date(Date.now() - 30 * DAY).toISOString().slice(0, 19);
+    await Promise.all(state.compare.map(async p => {
+        const key = compareKey(p);
+        if (state.cmpData.has(key)) return;
+        state.cmpData.set(key, { loading: true });
+        const [w, q] = await Promise.allSettled([
+            getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`),
+            getJSON(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${p.lat}&longitude=${p.lon}&maxradiuskm=${state.radius}&starttime=${since}&minmagnitude=${state.cmpMin}&orderby=time&limit=4000`),
+        ]);
+        state.cmpData.set(key, { wx: w.status === 'fulfilled' ? w.value : null, quakes: q.status === 'fulfilled' ? q.value.features.map(toQuake) : null });
+        renderCompare();
+    }));
+}
+
+/** Rough area where the USGS record is complete down to small magnitudes: the US, its border with Mexico, Alaska, Hawaii, Puerto Rico. */
+const wellCovered = p => (p.lat > 14 && p.lat < 50 && p.lon > -126 && p.lon < -86) || (p.lat > 51 && p.lon < -129)
+    || (p.lat > 18 && p.lat < 23 && p.lon < -154) || (p.lat > 17 && p.lat < 19.5 && p.lon > -68 && p.lon < -64.5);
+
+function renderCompare() {
+    const full = state.compare.length >= 4;
+    const taken = new Set(state.compare.map(placeKey));
+    const select = $('#cmp-add');
+    const collator = new Intl.Collator(localeFor(language));
+    select.replaceChildren(el('option', { value: '' }, tr('cmp.choose', 'Choose a city…')), ...REGIONS.map(([key, fallback]) => el('optgroup', { label: tr(`region.${key}`, fallback) },
+        PRESETS.filter(p => p.region === key && !taken.has(placeKey(p)))
+            .sort((a, b) => collator.compare(placeName(a), placeName(b)))
+            .map(p => el('option', { value: p.id }, `${placeName(p)} · ${countryName(p.cc)}`)))));
+    select.value = '';
+    select.disabled = full;
+    $('#cmp-search').disabled = full;
+    $('#cmp-search-form').querySelector('button').disabled = full;
+    $('#cmp-limit').hidden = !full;
+    $('#cmp-limit').textContent = full ? tr('cmp.full', 'Up to four places. Remove one with × to add another.') : '';
+
+    const now = Date.now();
+    const rows = state.compare.map((p, i) => {
+        const d = state.cmpData.get(compareKey(p)) || { loading: true };
+        const quakes = d.quakes, c = d.wx?.current;
+        return {
+            p, i, d, name: placeName(p), ok: Boolean(quakes),
+            n30: quakes ? quakes.length : null, n7: quakes ? quakes.filter(q => q.t > now - 7 * DAY).length : null,
+            max: quakes ? quakes.reduce((best, q) => (!best || q.mag > best.mag ? q : best), null) : null, last: quakes ? quakes[0] : null,
+            temp: c ? c.temperature_2m : null, hum: c ? c.relative_humidity_2m : null, desc: c ? WMO(c.weather_code) : '',
+            hi: d.wx?.daily?.temperature_2m_max?.[0], lo: d.wx?.daily?.temperature_2m_min?.[0], tz: d.wx?.timezone,
+        };
+    });
+    const wait = r => (r.d.loading ? '…' : '—');
+    const kv = (label, value) => el('div', { class: 'cmp-card__row' }, el('span', {}, label), el('strong', {}, value));
+    $('#cmp-grid').replaceChildren(...rows.map(r => el('article', { class: 'cmp-card' },
+        state.compare.length > 1 ? el('button', { type: 'button', class: 'cmp-card__remove', 'aria-label': tr('cmp.remove', 'Remove {city}', { city: r.name }), onclick: () => removeCompare(r.i) }, '×') : null,
+        el('h3', { class: 'cmp-card__name' }, r.name),
+        el('p', { class: 'muted cmp-card__admin' }, placeAdmin(r.p)),
+        el('div', { class: 'cmp-card__big' },
+            el('div', {}, el('div', { class: 'tile__label' }, tr('cmp.weatherNow', 'Weather now')), el('div', { class: 'tile__value cmp-card__temp' }, r.temp == null ? wait(r) : deg(r.temp))),
+            el('div', {}, el('div', { class: 'tile__label' }, tr('cmp.quakes30', 'Earthquakes, 30 days')), el('div', { class: 'tile__value cmp-card__quakes' }, r.n30 == null ? wait(r) : num(r.n30)))),
+        el('p', { class: 'muted cmp-card__desc' }, r.desc),
+        kv(tr('cmp.hiLo', 'High / low today'), r.hi == null ? '—' : `${deg(r.hi)} / ${deg(r.lo)}`),
+        kv(tr('wx.humidity', 'Humidity'), r.hum == null ? '—' : `${num(r.hum)} %`),
+        kv(tr('cmp.quakes7', 'Earthquakes, 7 days'), r.n7 == null ? wait(r) : num(r.n7)),
+        kv(tr('cmp.strongest', 'Strongest, 30 days'), r.max
+            ? el('span', {}, `M ${mag(r.max.mag)}`, el('span', { class: 'muted cmp-card__sub' }, `${r.max.place} · ${dateTime(r.max.t, { day: 'numeric', month: 'short' }, r.tz)}`))
+            : (r.ok ? tr('cmp.none', 'None') : wait(r))),
+        kv(tr('cmp.latest', 'Latest earthquake'), r.last ? ago(r.last.t) : (r.ok ? tr('cmp.none30', 'None in 30 days') : wait(r))),
+        r.d.loading || (r.ok && r.d.wx) ? null : el('p', { class: 'cmp-card__error' }, tr('cmp.failed', 'Some data for this place did not load.')),
+    )));
+
+    const min = mag(state.cmpMin);
+    $('#cmp-bars-quakes-title').textContent = tr('cmp.quakesTitle', 'Earthquakes in 30 days (M{m}+, within {r} km)', { m: min, r: state.radius });
+    const withQuakes = rows.filter(r => r.n30 != null), most = Math.max(1, ...withQuakes.map(r => r.n30));
+    const bars = (list, width, value, color) => el('ul', { class: 'cost-bars cmp-bar-list' }, list.map(r => el('li', {},
+        el('span', { class: 'cost-bars__name' }, r.name),
+        el('span', { class: 'cost-bars__track' }, el('span', { class: 'cost-bars__bar', style: `width:${width(r).toFixed(1)}%;background:${color}` })),
+        el('span', { class: 'cost-bars__val' }, el('strong', {}, value(r))))));
+    $('#cmp-bars-quakes').replaceChildren(bars(rows, r => r.n30 == null ? 0 : r.n30 / most * 100, r => r.n30 == null ? wait(r) : num(r.n30), 'var(--quake)'));
+    const withTemp = rows.filter(r => r.temp != null);
+    const tLow = withTemp.length ? Math.min(...withTemp.map(r => r.temp)) - 5 : 0, tHigh = withTemp.length ? Math.max(...withTemp.map(r => r.temp)) : 1;
+    $('#cmp-bars-temp').replaceChildren(bars(rows, r => r.temp == null ? 0 : Math.max(4, (r.temp - tLow) / ((tHigh - tLow) || 1) * 100), r => r.temp == null ? wait(r) : `${deg(r.temp)} C`, 'var(--sky)'));
+
+    let summary = tr('cmp.loading', 'Loading the comparison…');
+    if (rows.length === 1) summary = tr('cmp.addOne', 'Add another place to compare.');
+    else if (withQuakes.length === rows.length) {
+        const sorted = [...withQuakes].sort((a, b) => b.n30 - a.n30), a = sorted[0], b = sorted[sorted.length - 1];
+        summary = a.n30 === b.n30
+            ? tr('cmp.same', 'In 30 days every place had {n} earthquakes of M{m}+.', { n: num(a.n30), m: min })
+            : tr('cmp.more', 'In 30 days it shook most in {a} ({na}) and least in {b} ({nb}).', { a: a.name, na: num(a.n30), b: b.name, nb: num(b.n30) });
+        if (withTemp.length > 1) {
+            const warm = [...withTemp].sort((x, y) => y.temp - x.temp);
+            summary = sentences(summary, tr('cmp.warmer', 'Right now it is warmest in {a} ({ta}) and coolest in {b} ({tb}).', { a: warm[0].name, ta: deg(warm[0].temp), b: warm[warm.length - 1].name, tb: deg(warm[warm.length - 1].temp) }));
+        }
+    }
+    $('#cmp-sum').textContent = summary;
+    $('#cmp-note').textContent = tr('cmp.note', 'Each place counts earthquakes within {r} km (change it above in Earthquake radius). In the United States and along its border with Mexico the USGS records nearly every earthquake, even small ones; elsewhere its record is complete only from about magnitude 4.5.', { r: state.radius });
+    const far = rows.filter(r => !wellCovered(r.p)).map(r => r.name);
+    const warn = $('#cmp-warn');
+    warn.hidden = !far.length || state.cmpMin >= 4.5;
+    let list = far.join(', ');
+    try { list = new Intl.ListFormat(localeFor(language), { type: 'conjunction' }).format(far); } catch { /* keep commas */ }
+    warn.textContent = warn.hidden ? '' : tr('cmp.warn', '{list}: outside that area, so with M{m} the count comes out lower than the real one. For a fair comparison choose M 4.5.', { list, m: min });
+}
+
 // ---------- Sources ----------
 
 function renderSources() {
     const rows = [
-        ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/fdsnws/event/1/', tr('sources.usgsNear', 'Earthquakes near the city, last 30 days, M1 and up'), tr('sources.publicDomain', 'US public domain')],
-        ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php', tr('sources.usgsWorld', 'Earthquakes in the city’s country and the world, last 7 days, M2.5 and up'), tr('sources.publicDomain', 'US public domain')],
+        ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/fdsnws/event/1/', tr('sources.usgsNear2', 'Earthquakes near the city and the compared places, last 30 days'), tr('sources.publicDomain', 'US public domain')],
+        ['USGS Earthquake Hazards Program', 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php', tr('sources.usgsWorld2', 'Earthquakes by country and around the world, last 7 or 30 days, M2.5 and up'), tr('sources.publicDomain', 'US public domain')],
         ['Open-Meteo', 'https://open-meteo.com/en/docs', tr('sources.weather', 'Weather now, hourly temperature and pressure for 30 days, six-day forecast'), 'CC BY 4.0'],
         ['Open-Meteo', 'https://open-meteo.com/en/docs/geocoding-api', tr('sources.geocoding', 'City search'), 'CC BY 4.0'],
         ['Terrain Tiles (Mapzen, AWS Open Data)', 'https://registry.opendata.aws/terrain-tiles/', tr('sources.relief', 'Relief and sea floor for the 3D map'), tr('sources.reliefLicence', 'Open, with attribution')],
