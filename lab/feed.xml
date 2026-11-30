@@ -5,8 +5,17 @@
   <link href="https://agespinoza.github.io/Portafolio/lab/"/>
   <link rel="self" type="application/atom+xml" href="https://agespinoza.github.io/Portafolio/lab/feed.xml"/>
   <id>https://agespinoza.github.io/Portafolio/lab/</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Alicia Espinoza</name></author>
+  <entry>
+    <title>Day 013: How many writing systems exist, of what type, how many people read each, and when did each reach Unicode?</title>
+    <link href="https://agespinoza.github.io/Portafolio/lab/studies/writing-systems.html"/>
+    <id>https://agespinoza.github.io/Portafolio/lab/studies/writing-systems.html</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <category term="Languages"/>
+    <summary>All 175 scripts in Unicode 18.0 and 14 unencoded historic scripts: their type, status and origin from Wikidata and UAX #31, characters and the version that encoded them from the Unicode Character Database, and CLDR-based estimates of how many people read each, from cuneiform to Braille.</summary>
+  </entry>
   <entry>
     <title>Day 012: Where and when do migratory birds travel, which are declining and why, and how protected are the places they stop?</title>
     <link href="https://agespinoza.github.io/Portafolio/lab/studies/bird-flyways.html"/>

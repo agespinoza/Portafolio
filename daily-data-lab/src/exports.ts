@@ -15,6 +15,7 @@ import { BLUE_ZONES, COUNTRIES as LONG_COUNTRIES, RECORD, REGIONS as LONG_REGION
 import { COUNTRIES as SKY_COUNTRIES, GAN, PLACES as SKY_PLACES, WORLD as SKY_WORLD, bands as skyBands, people as skyPeople } from "./days/day-010-dark-skies/data";
 import { BY_ISO as SP_ISO, CHECKS as SP_CHECKS, COUNTRIES as SP_COUNTRIES, EVENTS as SP_EVENTS, FLOWS as SP_FLOWS, FLOW_YEARS as SP_FLOW_YEARS, PROD as SP_PROD, PROD_FLAG as SP_FLAG, SPICES as SP_SPICES, TRADE as SP_TRADE, WORLD as SP_WORLD, YEARS as SP_YEARS, yi as spYi } from "./days/day-011-spices/data";
 import { CELL_FLYWAY as BD_CELL_FW, DATASETS as BD_DATASETS, EFFORT as BD_EFFORT, LIT as BD_LIT, SPECIES as BD_SPECIES, cellCentre as bdCentre, cellsFor as bdCellsFor } from "./days/day-012-birds/data";
+import { BY_VERSION as WS_VERSIONS, CHECKS as WS_CHECKS, CLDR_TOP as WS_CLDR, SCRIPTS as WS_SCRIPTS, VERSIONS as WS_V } from "./days/day-013-scripts/data";
 import { CENTRES, COUNTRIES as SEED_COUNTRIES, CROPS_BY_CONTINENT, CUMULATIVE, DEPOSITORS, EVENTS, GENERA, ORIGIN, TREND as SEED_TREND, WIEWS_CENTRES, backupShare } from "./days/day-008-seed-banks/data";
 
 type Rows = Sheet["rows"];
@@ -208,4 +209,16 @@ export const EXPORTS: Record<string, () => Sheet[]> = {
       sheet("GBIF datasets", ["Dataset key", "Title", "Publisher", "Records (top-10 facets)", "Licence", "DOI"], BD_DATASETS.map((d) => [d.key, d.title, d.publisher, d.records, d.license, d.doi ?? ""])),
     ];
   },
+  "writing-systems": () => [
+    sheet("Scripts", ["ISO 15924", "Script", "Encoded in Unicode", "Type", "Type source", "Status", "UAX 31 table", "Origin year (negative = BCE)", "Origin year precision", "End year",
+      "Region of origin", "Origin territory", "Characters", "First Unicode version", "Version year", "Readers (CLDR estimate, per language)", "Readers, one script per language", "CLDR languages", "CLDR territories",
+      "Sample character (CLDR)", "Right to left", "Wikidata"],
+      WS_SCRIPTS.map((s) => [s.code, s.name, s.encoded ? "yes" : "no", s.type, s.typeSource ?? "", s.status, s.uax31 ?? "", s.originYear, s.originPrecision ?? "", s.endYear,
+        s.region ?? "", s.originTerritory ?? "", s.charCount, s.unicodeVersion ?? "", s.unicodeYear, s.users, s.usersPrimary, s.langs, s.territories,
+        s.sample ? `U+${s.sample}` : "", s.rtl ? "yes" : "no", s.qid ?? ""])),
+    sheet("Unicode versions", ["Version", "Year", "Scripts added", "Scripts", "Cumulative scripts", "Characters added", "Cumulative characters"],
+      WS_VERSIONS.map((v) => [v.version, v.year, v.added, v.codes.join(" "), v.cumulative, v.chars, v.cumulativeChars])),
+    sheet("CLDR top languages", ["Language", "Script (ISO 15924)", "Readers (CLDR estimate)"], WS_CLDR.map((r) => [r[0], r[1], r[2]])),
+    sheet("Checks", ["Check", "Value"], [["Unicode version", WS_V.unicode], ["CLDR version", WS_V.cldr], ...Object.entries(WS_CHECKS).map(([k, v]) => [k, v])]),
+  ],
 };

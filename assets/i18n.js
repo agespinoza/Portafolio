@@ -429,6 +429,12 @@ export const MESSAGES = {
         topic: "Ecología",
         previewAlt: "Vista previa: registros de GBIF del charrán ártico por mes en un mapa H3, junto a la latitud mediana de sus registros a lo largo del año.",
       },
+      "writing-systems": {
+        title: "¿Cuántos sistemas de escritura existen, de qué tipo, cuántas personas leen cada uno y cuándo llegó cada uno a Unicode?",
+        summary: "Las 175 escrituras de Unicode 18.0 y 14 escrituras históricas sin codificar: su tipo, estado y origen según Wikidata y la UAX #31, sus caracteres y la versión que las codificó según la Unicode Character Database, y estimaciones basadas en CLDR de cuántas personas leen cada una, de la cuneiforme al braille.",
+        topic: "Lenguas",
+        previewAlt: "Vista previa: número acumulado de escrituras en Unicode por año de versión, 1993–2026, junto al número de escrituras codificadas de cada tipo.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -860,6 +866,12 @@ export const MESSAGES = {
         summary: "25種の渡り鳥をGBIFの記録からH3グリッドで月ごとに地図化し、観察者の偏りを補正。IUCNレッドリストの評価、文献が報告する減少と脅威、ソノラ州とアリゾナ州を通る鳥のカレンダー、キョクアジサシの極から極への一年を示します。",
         topic: "生態学",
         previewAlt: "プレビュー：H3地図上のキョクアジサシのGBIF記録（月別）と、一年を通じた記録の緯度の中央値。",
+      },
+      "writing-systems": {
+        title: "文字体系はいくつあり、どんな類型で、それぞれ何人が読み、いつUnicodeに入ったのか。",
+        summary: "Unicode 18.0の175の文字体系と未符号化の歴史的文字14。WikidataとUAX #31による類型・状態・成立地、Unicode Character Databaseによる文字数と収録版、CLDRに基づく読み手の推計を、楔形文字から点字まで示します。",
+        topic: "言語",
+        previewAlt: "プレビュー：版の年ごとのUnicodeの累積文字体系数（1993〜2026年）と、類型別の符号化済み文字体系数。",
       },
     },
     lab: {
@@ -1293,6 +1305,12 @@ export const MESSAGES = {
         topic: "Ecologia",
         previewAlt: "Anteprima: record GBIF della sterna codalunga per mese su una mappa H3, accanto alla latitudine mediana dei suoi record durante l'anno.",
       },
+      "writing-systems": {
+        title: "Quanti sistemi di scrittura esistono, di che tipo, quante persone leggono ciascuno e quando ciascuno è entrato in Unicode?",
+        summary: "Le 175 scritture di Unicode 18.0 e 14 scritture storiche non codificate: tipo, stato e origine da Wikidata e dall’UAX #31, caratteri e versione che le ha codificate dalla Unicode Character Database, e stime basate sul CLDR di quante persone leggono ciascuna, dal cuneiforme al braille.",
+        topic: "Lingue",
+        previewAlt: "Anteprima: numero cumulativo di scritture in Unicode per anno di versione, 1993–2026, accanto al numero di scritture codificate di ciascun tipo.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -1724,6 +1742,12 @@ export const MESSAGES = {
         summary: "Vingt-cinq espèces d'oiseaux migrateurs cartographiées mois par mois à partir des données GBIF sur une grille H3, corrigées selon les lieux où l'on observe les oiseaux, avec leur statut sur la Liste rouge de l'UICN, les déclins et menaces rapportés par la littérature, un calendrier Sonora–Arizona de qui passe et quand, et l'année pôle à pôle de la sterne arctique.",
         topic: "Écologie",
         previewAlt: "Aperçu : données GBIF de la sterne arctique par mois sur une carte H3, à côté de la latitude médiane de ses observations au fil de l'année.",
+      },
+      "writing-systems": {
+        title: "Combien de systèmes d’écriture existe-t-il, de quel type, combien de personnes lisent chacun, et quand chacun est-il entré dans Unicode ?",
+        summary: "Les 175 écritures d’Unicode 18.0 et 14 écritures historiques non codées : type, statut et origine selon Wikidata et l’UAX #31, caractères et version qui les a codées selon l’Unicode Character Database, et estimations fondées sur le CLDR du nombre de lecteurs de chacune, du cunéiforme au braille.",
+        topic: "Langues",
+        previewAlt: "Aperçu : nombre cumulé d’écritures dans Unicode par année de version, 1993–2026, à côté du nombre d’écritures codées de chaque type.",
       },
     },
     lab: {

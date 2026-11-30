@@ -16,6 +16,7 @@ One small, interactive data visualization a day, each on a different everyday to
 | 010 | Astronomy | [How many people have lost the night sky, how fast are the stars fading, and where are dark skies protected?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/10) | [Falchi et al. 2016](https://doi.org/10.1126/sciadv.1600377) and the [World Atlas 2015](https://doi.org/10.5880/GFZ.1.4.2016.001) (CC BY-NC 4.0), [Globe at Night](https://globeatnight.org/maps-data/) (NOIRLab, CC BY 4.0), [Wikidata](https://www.wikidata.org/) (CC0) and [World Bank WDI](https://datatopics.worldbank.org/world-development-indicators/) |
 | 011 | Economic history | [Who grows and buys the world's spices, how concentrated is supply, and how does today's map compare with the old Spice Route?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/11) | [FAO FAOSTAT](https://www.fao.org/faostat/en/) production, trade and detailed trade matrix (CC BY 4.0), [World Bank WDI](https://datatopics.worldbank.org/world-development-indicators/) (CC BY 4.0), [UN M49](https://unstats.un.org/unsd/methodology/m49/overview/) and cited historians |
 | 012 | Ecology | [Where and when do migratory birds travel, which are declining and why, and how protected are the places they stop?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/12) | [GBIF.org](https://www.gbif.org/) occurrence aggregates (CC0/CC BY datasets, eBird and others), [IUCN Red List via GBIF](https://doi.org/10.15468/0qnb58), [USFWS flyways](https://www.arcgis.com/home/item.html?id=857fe0c9f3fc4e848e905fb24c487d36) and cited studies |
+| 013 | Languages | [How many writing systems exist, of what type, how many people read each, and when did each reach Unicode?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/13) | [Unicode Character Database 18.0](https://www.unicode.org/ucd/), [UAX #31](https://www.unicode.org/reports/tr31/), [CLDR 49](https://cldr.unicode.org/downloads/cldr-49), [ISO 15924](https://www.unicode.org/iso15924/) and [Wikidata](https://www.wikidata.org/wiki/Property:P506) (CC0) |
 
 ## Data downloads
 
@@ -281,6 +282,29 @@ Twenty-five migratory bird species mapped month by month from 37,088,607 open-li
 - Protected-area coverage of the H3 cells (WDPA) and Important Bird Areas, to measure stopover protection directly.
 - A GBIF SQL download (account) for a citable download DOI and exact positions, and an open Movebank Arctic tern study.
 
+## Day 013: How many writing systems exist, of what type, how many people read each, and when did each reach Unicode?
+
+All 175 scripts of Unicode 18.0 (172,808 characters) plus 14 unencoded historic scripts with an ISO 15924 code: type and origin from Wikidata, modern use from UAX #31, the version that encoded each script from DerivedAge.txt, and CLDR-based estimates of readers per script, with cuneiform, Egyptian hieroglyphs, Han, Arabic, Latin and Braille highlighted.
+
+- **Data pipeline (`scripts/day-013/`):** `fetch.sh` downloads the UCD 18.0 files, the 17.0 and 18.0 release notes, Unicode publication dates, UAX #31, the ISO 15924 list, CLDR 49 (`supplementalData.xml`, `likelySubtags.xml`, `scriptMetadata.txt`) and two Wikidata SPARQL queries (`wikidata.rq`, `wikidata_types.rq`); `wd_dates.py` reads origin dates through the Wikibase API (the SPARQL service shifts year-precision BCE dates by one); `parse.py` (standard library) writes flat CSV tables; `snapshot.mjs` (DuckDB) expands every range into characters and writes `data/day-013-scripts/day-013.json` (96 KB); `preview.mjs` draws the previews; `type_overrides.json` holds the 4 editorial types. Rebuild with `npm run fetch:scripts` then `npm run data:scripts`.
+- **Checks:** the build stops unless the characters, without the 65 control codes, equal 172,808 (Unicode 18.0 release notes), the characters up to 17.0 equal 159,801 (17.0 notes), and the scripts equal 172 (17.0) + 3 new. Every one of the 1,630 CLDR language-population rows gets a script and a writing or literacy rate.
+- **Finding:** Latin, Han and Arabic hold 80.2% of 8.21 billion CLDR-estimated language-readers, but only 52 of 175 scripts have any CLDR population; 111 encoded scripts are historic or not in customary use (UAX #31); Han alone is 59.8% of all characters.
+- **Brief deviations:** the brief asked for Recharts and `public/data/day-013.json`; the lab draws hand-built SVG (CLAUDE.md) and keeps data in `data/day-013-scripts/`. "Living vs historic" uses UAX #31 (recommended + limited use vs excluded); Braille is in none of its tables and is shown as not rated. Glyph samples load only the six needed glyphs from Google Fonts (Noto, `text=` subset); the page has no other network call.
+- **Local model delegation:** the release-note totals (Unicode 17.0 and 18.0) were extracted by the local Ollama model (small profile) and matched the parser. The small model failed the coding qualification (huge digit strings), so only its three-line BCE/CE year formatter was used after review and an 8-case test; translations were written by hand.
+- **Downloads** go to `daily-data-lab/raw/day-013-scripts/` (not versioned).
+
+### Sprint 1
+
+- [x] Writing systems data pipeline with DuckDB and release-note checks (#51)
+- [x] Dashboard: type filter, 5 KPIs, glyph samples, donuts, top-20 bars, Unicode step line and per-version bars, timeline, region bars, sortable table (#52)
+- [x] Research blocks, translations, research article, Excel export, previews, cross-day insight (#53)
+
+### Follow-up ideas
+
+- Encoding proposals (Script Encoding Initiative, UTC document register) with their dates, to measure how long each script waited between proposal and encoding.
+- A curated typology with a source per script (Daniels & Bright 1996) to replace uneven Wikidata classes.
+- Braille and other tactile-script readership from national surveys, which CLDR does not cover.
+
 ## Languages and publication calendar
 
 The portfolio and Daily Data Lab can be switched manually between English, Spanish, Japanese, Italian, French, Brazilian Portuguese, and Simplified Chinese. English is the default; the selected language is shared through the `lang` URL parameter. The contribution-style calendar shows published days from the last 12 months and links each marked date to its visualization. Publication metadata is maintained once in [`../assets/daily-data-lab-days.js`](../assets/daily-data-lab-days.js) and used by both the portfolio and this app.
@@ -296,6 +320,7 @@ npm run build      # builds into ../lab for GitHub Pages
 npm run snapshot   # refreshes the saved CBP data (Day 001)
 npm run snapshot:glowworms   # refreshes GBIF records, climate, and the NZ outline (Day 002)
 npm run snapshot:pillars     # rebuilds the Commons catalog, ERA5 weather, and world outline (Day 003)
+npm run data:scripts         # UCD 18.0 + CLDR 49 + Wikidata → DuckDB → day-013.json and previews (Day 013; run npm run fetch:scripts first)
 npm run data:birds           # GBIF aggregates → DuckDB/H3 → day-012.json and previews (Day 012; run npm run fetch:birds first)
 npm run data:spices          # FAOSTAT + World Bank → DuckDB → day-011.json and previews (Day 011; run scripts/day-011/fetch.sh first)
 npm run data:abraham         # HydroLAKES → dim_lake.parquet → snapshot (Day 004; needs the zip in raw/)

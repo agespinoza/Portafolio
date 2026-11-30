@@ -1,0 +1,12 @@
+# Day 013 · every Wikidata item with an ISO 15924 code (P506): what kind of writing system it is (P31 instance of, P279 subclass of), when it
+# began (P571 inception, P580 start time), whether it ended (P582), and where it began (P495 country of origin,
+# P1071 location of creation, P17 country), as an ISO 3166-1 alpha-2 code (P297). CC0.
+SELECT ?code ?item ?itemLabel ?p ?v ?vLabel ?iso WHERE {
+  ?item wdt:P506 ?code .
+  VALUES ?p { wdt:P31 wdt:P279 wdt:P571 wdt:P580 wdt:P582 wdt:P495 wdt:P1071 wdt:P17 }
+  ?item ?p ?v .
+  OPTIONAL { ?v wdt:P297 ?iso0 . }
+  OPTIONAL { ?v wdt:P17 ?vc . ?vc wdt:P297 ?iso1 . }
+  BIND(COALESCE(?iso0, ?iso1) AS ?iso)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

@@ -1,0 +1,9 @@
+# Day 013 · fallback type: the writing-system classes an ISO 15924 item reaches through P31 (instance of) or P279
+# (subclass of) followed by any chain of P279. Used only when wikidata.rq finds no direct type. CC0.
+SELECT DISTINCT ?code ?tLabel WHERE {
+  ?item wdt:P506 ?code .
+  ?item (wdt:P31|wdt:P279)/wdt:P279* ?t .
+  ?t rdfs:label ?tLabel . FILTER(LANG(?tLabel) = "en")
+  FILTER(STR(?tLabel) IN ("featural writing system", "logographic writing system", "logosyllabary", "abjad", "abugida",
+    "syllabary", "alphabet", "alphabetic writing system"))
+}

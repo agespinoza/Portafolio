@@ -164,4 +164,18 @@ export const DAILY_DATA_LAB_DAYS = [
     previewLight: "assets/img/lab-day-012-light.svg",
     previewAlt: "Preview: Arctic tern GBIF records by month on an H3 map, next to the median latitude of its records through the year.",
   },
+  {
+    day: 13,
+    slug: "writing-systems",
+    date: "2026-11-30",
+    title: "How many writing systems exist, of what type, how many people read each, and when did each reach Unicode?",
+    summary:
+      "All 175 scripts in Unicode 18.0 and 14 unencoded historic scripts: their type, status and origin from Wikidata and UAX #31, characters and the version that encoded them from the Unicode Character Database, and CLDR-based estimates of how many people read each, from cuneiform to Braille.",
+    topic: "Languages",
+    tags: ["React", "TypeScript", "DuckDB", "Unicode", "CLDR", "Wikidata", "Writing systems"],
+    source: "Unicode Character Database 18.0, UAX #31, CLDR 49, ISO 15924 and Wikidata",
+    preview: "assets/img/lab-day-013.svg",
+    previewLight: "assets/img/lab-day-013-light.svg",
+    previewAlt: "Preview: cumulative number of scripts in Unicode by version year, 1993–2026, next to the number of encoded scripts of each type.",
+  },
 ];

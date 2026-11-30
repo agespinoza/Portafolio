@@ -481,6 +481,12 @@ export const PT = {
       "summary": "Vinte e cinco espécies de aves migratórias mapeadas mês a mês a partir de registros do GBIF numa grade H3, corrigidas pelo esforço de observação, com seu status na Lista Vermelha da IUCN, os declínios e ameaças relatados na literatura, um calendário de Sonora–Arizona de quem passa e quando, e o ano de polo a polo do trinta-réis-ártico.",
       "topic": "Ecologia",
       "previewAlt": "Prévia: registros do GBIF do trinta-réis-ártico por mês num mapa H3, ao lado da latitude mediana dos seus registros ao longo do ano."
+    },
+    "writing-systems": {
+      "title": "Quantos sistemas de escrita existem, de que tipo, quantas pessoas leem cada um e quando cada um chegou ao Unicode?",
+      "summary": "As 175 escritas do Unicode 18.0 e 14 escritas históricas não codificadas: tipo, situação e origem segundo o Wikidata e o UAX #31, caracteres e a versão que as codificou segundo a Unicode Character Database, e estimativas baseadas no CLDR de quantas pessoas leem cada uma, da cuneiforme ao braile.",
+      "topic": "Idiomas",
+      "previewAlt": "Prévia: número acumulado de escritas no Unicode por ano de versão, 1993–2026, ao lado do número de escritas codificadas de cada tipo."
     }
   },
   "lab": {

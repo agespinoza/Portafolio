@@ -1,22 +1,21 @@
 // Cross-day insight: how the newest Daily Data Lab day connects with the earlier ones.
 // Rewrite it with every new day (see daily-data-lab/CLAUDE.md). Shown on the lab home and the portfolio.
 //
-// Where the numbers come from (computed 2026-11-29):
-// - Birds (Day 012, data/day-012-birds/day-012.json; GBIF occurrence facets and map tiles, CC0/CC BY, 2000–2025): 25
-//   species, 37,088,607 records; 1,909,353,478 bird records of all species as the effort baseline. Dividing by them changes
-//   the peak month of 19 of 25 species. Sonora holds 589,651 and Arizona 31,697,462 bird records (Sonora 1.83%; Arizona
-//   53.8 times Sonora). The eBird Observation Dataset contributes 30,909,745 of the 25 species' records (83.3%; GBIF
-//   dataset facet, top ten per species). 4 of the 25 species are threatened and 5 near threatened (IUCN via GBIF).
-// - Day 010 (data/day-010-dark-skies/day-010.json): Globe at Night counted 7,354 sky observations in Arizona and 190 in
-//   northern Sonora (38.7 times); 87 of 135 certified dark-sky places in Wikidata are in the United States, none in
-//   Mexico; 58.3% of Mexicans cannot see the Milky Way from home.
-// - Day 011 and earlier, from the previous insight (2026-11-28): India grows 78.9% of seed spices and Indonesia 74.4% of
-//   cloves; 34.2% of 2024 spice tonnes are FAO estimates or imputations; Mexico grew 7.2% of world vanilla in 2024 and
-//   reported 11.8 t of exports (Day 011); 13 international centres deposited 55% of Svalbard's samples (Day 008);
-//   glowworm counts changed after dividing by iNaturalist effort (Day 002).
+// Where the numbers come from (computed 2026-11-30):
+// - Writing systems (Day 013, data/day-013-scripts/day-013.json; Unicode Character Database 18.0, CLDR 49, Wikidata):
+//   175 encoded scripts; Latin, Han and Arabic hold 80.2% of 8.21 billion CLDR-estimated language-readers (one script
+//   per language); 52 scripts have any CLDR population, 123 have none. CLDR territoryInfo gives populations for 755
+//   distinct languages (raw/day-013-scripts/csv/language_populations.csv), 9 of them in Mexico, all written in Latin
+//   (en, es, maz, nch, nhe, nhw, sei, vec, yua). Mayan hieroglyphs (Wikidata origin c. 300 BCE) are one of the 14
+//   unencoded scripts.
+// - Day 005 (src/days/day-005-endangered-languages/snapshot.json, Glottolog 5.4): 7,685 languages, 4,082 of them
+//   threatened, shifting, moribund or nearly extinct (AES 2–5); 308 languages list Mexico, 225 of them AES 2–5.
+// - Day 012 and earlier, from the previous insight (2026-11-29): eBird contributes 83.3% of the 25 bird species' GBIF
+//   records; dividing by all bird records changes the peak month of 19 of 25 species; Sonora holds 1.83% of Sonora +
+//   Arizona bird records (Day 012); 13 international centres deposited 55% of Svalbard's samples (Day 008).
 export const LAB_INSIGHT = {
-  throughDay: 12,
-  days: { holders: [8, 11, 12], counting: [2, 10, 12], mexico: [10, 11, 12] },
+  throughDay: 13,
+  days: { holders: [8, 12, 13], counting: [5, 12, 13], mexico: [5, 12, 13] },
   threads: [
     { id: "holders", tags: ["data"] },
     { id: "counting", tags: ["data"] },
@@ -25,93 +24,93 @@ export const LAB_INSIGHT = {
   text: {
     en: {
       eyebrow: "Connecting the days · through Day {day}",
-      title: "What we count depends on who is counting",
-      conclusion: "Day 012 maps 25 migratory birds from 37 million GBIF records. Divided by all bird records of the same month, the peak month of 19 species changes: the raw counts follow birdwatchers as much as birds. Across the lab, the clearest pattern is not in nature but in the records: a few places and a few sources hold most of what we know, and the same border looks bright on one side and almost blank on the other.",
-      holdersTitle: "A few sources hold most of the record",
-      holders: "One dataset, eBird's, contributes 83.3% of the 25 bird species' GBIF records (Day 012); 13 international centres deposited 55% of Svalbard's seed samples (Day 008); India grows 78.9% of seed spices and Indonesia 74.4% of cloves (Day 011).",
-      countingTitle: "Correcting for effort",
-      counting: "Dividing by all bird records changes the peak month of 19 of 25 migratory species (Day 012), as dividing by iNaturalist effort changed the glowworms' top region and season (Day 002). Arizona has 53.8 times as many GBIF bird records as Sonora, and 38.7 times as many Globe at Night sky observations (Day 010).",
-      mexicoTitle: "Sonora, the quiet side of the border",
-      mexico: "Sonora holds 1.83% of the bird records of Sonora and Arizona together (Day 012), has no certified dark-sky place in Wikidata (Day 010), and Mexico reported only 11.8 t of vanilla exports in 2024 (Day 011). Whether the gap reflects fewer observers and reports or real differences is a hypothesis to test, not a finding.",
-      caveat: "Each day uses different places, years, and sources; counts of records say how much was observed, not how much exists, so these links are patterns worth exploring, not proof.",
+      title: "A few hold most; the rest go uncounted",
+      conclusion: "Day 013 counts 175 scripts in Unicode, yet Latin, Han and Arabic hold 80.2% of the language-readers CLDR estimates, and 123 scripts have no population figure at all. It is the lab's recurring pattern: a few scripts, sources or centres hold most of what is written and recorded, and what sits outside them is often not counted rather than absent.",
+      holdersTitle: "Concentration everywhere",
+      holders: "Three scripts cover 80.2% of estimated language-readers (Day 013); one dataset, eBird's, contributes 83.3% of the 25 bird species' GBIF records (Day 012); 13 international centres deposited 55% of Svalbard's seed samples (Day 008).",
+      countingTitle: "What gets a number",
+      counting: "CLDR gives reader populations for 755 languages and 52 scripts (Day 013); Glottolog lists 7,685 languages, 4,082 of them threatened to nearly extinct (Day 005). As with birds, where dividing by effort changed the peak month of 19 of 25 species (Day 012), the denominator decides what looks big.",
+      mexicoTitle: "Mexico in the record",
+      mexico: "Glottolog lists 308 languages used in Mexico, 225 of them endangered (Day 005), while CLDR gives populations for 9 languages in Mexico, all written in Latin, and Mayan hieroglyphs are still not in Unicode (Day 013); Sonora holds 1.83% of the Sonora–Arizona bird records (Day 012). That these gaps reflect who documents rather than what exists is a hypothesis, not a finding.",
+      caveat: "Each day uses different sources, years and units (scripts, records, samples); reader numbers are CLDR estimates, so these links are patterns worth exploring, not proof.",
       dataTag: "From the data", hypTag: "Hypothesis", day: "Day {n}", readMore: "See the connections in the lab",
     },
     es: {
       eyebrow: "Conectando los días · hasta el Día {day}",
-      title: "Lo que contamos depende de quién cuenta",
-      conclusion: "El Día 012 mapea 25 aves migratorias con 37 millones de registros de GBIF. Al dividir entre todos los registros de aves del mismo mes, cambia el mes pico de 19 especies: los conteos brutos siguen tanto a los observadores como a las aves. En todo el Lab, el patrón más claro no está en la naturaleza sino en los registros: pocos lugares y pocas fuentes reúnen casi todo lo que sabemos, y la misma frontera se ve brillante de un lado y casi vacía del otro.",
-      holdersTitle: "Pocas fuentes reúnen casi todo el registro",
-      holders: "Un solo conjunto de datos, el de eBird, aporta el 83.3% de los registros de GBIF de las 25 especies de aves (Día 012); 13 centros internacionales depositaron el 55% de las muestras de semillas de Svalbard (Día 008); India cultiva el 78.9% de las especias de semilla e Indonesia el 74.4% del clavo (Día 011).",
-      countingTitle: "Corregir por esfuerzo",
-      counting: "Dividir entre todos los registros de aves cambia el mes pico de 19 de 25 especies migratorias (Día 012), como dividir entre el esfuerzo de iNaturalist cambió la región y la temporada principales de las luciérnagas (Día 002). Arizona tiene 53.8 veces más registros de aves en GBIF que Sonora, y 38.7 veces más observaciones del cielo de Globe at Night (Día 010).",
-      mexicoTitle: "Sonora, el lado callado de la frontera",
-      mexico: "Sonora reúne el 1.83% de los registros de aves de Sonora y Arizona juntos (Día 012), no tiene ningún lugar de cielo oscuro certificado en Wikidata (Día 010) y México reportó solo 11.8 t de exportaciones de vainilla en 2024 (Día 011). Si la brecha refleja menos observadores y reportes o diferencias reales es una hipótesis por probar, no un hallazgo.",
-      caveat: "Cada día usa lugares, años y fuentes distintos; los conteos de registros dicen cuánto se observó, no cuánto existe, así que estas conexiones son patrones para explorar, no pruebas.",
+      title: "Pocos reúnen casi todo; lo demás no se cuenta",
+      conclusion: "El Día 013 cuenta 175 escrituras en Unicode, pero el latín, el han y el árabe reúnen el 80.2% de los lectores por lengua que estima CLDR, y 123 escrituras no tienen ninguna cifra de población. Es el patrón que se repite en el Lab: unas pocas escrituras, fuentes o centros concentran casi todo lo que se escribe y se registra, y lo que queda fuera muchas veces no está contado, no ausente.",
+      holdersTitle: "Concentración en todas partes",
+      holders: "Tres escrituras cubren el 80.2% de los lectores por lengua estimados (Día 013); un solo conjunto de datos, el de eBird, aporta el 83.3% de los registros de GBIF de las 25 especies de aves (Día 012); 13 centros internacionales depositaron el 55% de las muestras de semillas de Svalbard (Día 008).",
+      countingTitle: "Qué recibe un número",
+      counting: "CLDR da poblaciones de lectores para 755 lenguas y 52 escrituras (Día 013); Glottolog registra 7,685 lenguas, 4,082 de ellas amenazadas o casi extintas (Día 005). Como con las aves, donde dividir entre el esfuerzo cambió el mes pico de 19 de 25 especies (Día 012), el denominador decide qué parece grande.",
+      mexicoTitle: "México en el registro",
+      mexico: "Glottolog registra 308 lenguas usadas en México, 225 de ellas en peligro (Día 005), mientras que CLDR da poblaciones para 9 lenguas en México, todas escritas en latín, y los jeroglíficos mayas aún no están en Unicode (Día 013); Sonora reúne el 1.83% de los registros de aves de Sonora y Arizona (Día 012). Que estas brechas reflejen quién documenta y no lo que existe es una hipótesis, no un hallazgo.",
+      caveat: "Cada día usa fuentes, años y unidades distintas (escrituras, registros, muestras); los lectores son estimaciones de CLDR, así que estas conexiones son patrones para explorar, no pruebas.",
       dataTag: "De los datos", hypTag: "Hipótesis", day: "Día {n}", readMore: "Ver las conexiones en el Lab",
     },
     fr: {
       eyebrow: "Relier les jours · jusqu'au jour {day}",
-      title: "Ce que l'on compte dépend de qui compte",
-      conclusion: "Le jour 012 cartographie 25 oiseaux migrateurs à partir de 37 millions d'observations GBIF. Divisé par toutes les observations d'oiseaux du même mois, le mois de pic change pour 19 espèces : les comptes bruts suivent autant les observateurs que les oiseaux. Dans tout le lab, le motif le plus net n'est pas dans la nature mais dans les données : quelques lieux et quelques sources détiennent l'essentiel de ce que nous savons, et une même frontière paraît lumineuse d'un côté et presque vide de l'autre.",
-      holdersTitle: "Quelques sources détiennent l'essentiel",
-      holders: "Un seul jeu de données, celui d'eBird, apporte 83,3 % des observations GBIF des 25 espèces d'oiseaux (jour 012) ; 13 centres internationaux ont déposé 55 % des échantillons de semences de Svalbard (jour 008) ; l'Inde cultive 78,9 % des épices en graines et l'Indonésie 74,4 % du girofle (jour 011).",
-      countingTitle: "Corriger l'effort",
-      counting: "Diviser par toutes les observations d'oiseaux change le mois de pic de 19 des 25 espèces migratrices (jour 012), comme diviser par l'effort iNaturalist avait changé la région et la saison principales des vers luisants (jour 002). L'Arizona compte 53,8 fois plus d'observations d'oiseaux GBIF que le Sonora, et 38,7 fois plus d'observations du ciel Globe at Night (jour 010).",
-      mexicoTitle: "Le Sonora, côté silencieux de la frontière",
-      mexico: "Le Sonora réunit 1,83 % des observations d'oiseaux du Sonora et de l'Arizona réunis (jour 012), n'a aucun lieu de ciel étoilé certifié dans Wikidata (jour 010), et le Mexique n'a déclaré que 11,8 t d'exportations de vanille en 2024 (jour 011). Que l'écart reflète moins d'observateurs et de déclarations ou des différences réelles est une hypothèse à tester, pas un résultat.",
-      caveat: "Chaque jour utilise des lieux, des années et des sources différents ; les comptes d'observations disent combien a été observé, pas combien existe : ces liens sont des pistes à explorer, pas des preuves.",
+      title: "Quelques-uns détiennent l'essentiel ; le reste n'est pas compté",
+      conclusion: "Le jour 013 compte 175 écritures dans Unicode, mais le latin, le han et l'arabe réunissent 80,2 % des lecteurs par langue estimés par le CLDR, et 123 écritures n'ont aucun chiffre de population. C'est le motif récurrent du lab : quelques écritures, sources ou centres détiennent l'essentiel de ce qui est écrit et enregistré, et ce qui reste en dehors est souvent non compté plutôt qu'absent.",
+      holdersTitle: "La concentration partout",
+      holders: "Trois écritures couvrent 80,2 % des lecteurs par langue estimés (jour 013) ; un seul jeu de données, celui d'eBird, apporte 83,3 % des observations GBIF des 25 espèces d'oiseaux (jour 012) ; 13 centres internationaux ont déposé 55 % des échantillons de semences de Svalbard (jour 008).",
+      countingTitle: "Ce qui reçoit un chiffre",
+      counting: "Le CLDR donne des populations de lecteurs pour 755 langues et 52 écritures (jour 013) ; Glottolog recense 7 685 langues, dont 4 082 menacées à presque éteintes (jour 005). Comme pour les oiseaux, où diviser par l'effort a changé le mois de pic de 19 des 25 espèces (jour 012), le dénominateur décide de ce qui paraît grand.",
+      mexicoTitle: "Le Mexique dans les données",
+      mexico: "Glottolog recense 308 langues utilisées au Mexique, dont 225 en danger (jour 005), tandis que le CLDR donne des populations pour 9 langues au Mexique, toutes écrites en latin, et que les hiéroglyphes mayas ne sont toujours pas dans Unicode (jour 013) ; le Sonora réunit 1,83 % des observations d'oiseaux du Sonora et de l'Arizona (jour 012). Que ces écarts reflètent qui documente plutôt que ce qui existe est une hypothèse, pas un résultat.",
+      caveat: "Chaque jour utilise des sources, des années et des unités différentes (écritures, observations, échantillons) ; les lecteurs sont des estimations du CLDR : ces liens sont des pistes à explorer, pas des preuves.",
       dataTag: "Données", hypTag: "Hypothèse", day: "Jour {n}", readMore: "Voir les liens dans le lab",
     },
     it: {
       eyebrow: "Collegare i giorni · fino al giorno {day}",
-      title: "Ciò che contiamo dipende da chi conta",
-      conclusion: "Il giorno 012 mappa 25 uccelli migratori da 37 milioni di segnalazioni GBIF. Dividendo per tutte le segnalazioni di uccelli dello stesso mese, il mese di picco cambia per 19 specie: i conteggi grezzi seguono gli osservatori quanto gli uccelli. In tutto il lab, lo schema più chiaro non è nella natura ma nei dati: pochi luoghi e poche fonti contengono quasi tutto ciò che sappiamo, e lo stesso confine appare luminoso da un lato e quasi vuoto dall'altro.",
-      holdersTitle: "Poche fonti contengono quasi tutto",
-      holders: "Un solo dataset, quello di eBird, fornisce l'83,3% delle segnalazioni GBIF delle 25 specie di uccelli (giorno 012); 13 centri internazionali hanno depositato il 55% dei campioni di semi di Svalbard (giorno 008); l'India coltiva il 78,9% delle spezie in semi e l'Indonesia il 74,4% dei chiodi di garofano (giorno 011).",
-      countingTitle: "Correggere per lo sforzo",
-      counting: "Dividere per tutte le segnalazioni di uccelli cambia il mese di picco di 19 delle 25 specie migratrici (giorno 012), come dividere per lo sforzo di iNaturalist aveva cambiato la regione e la stagione principali delle lucciole (giorno 002). L'Arizona ha 53,8 volte più segnalazioni di uccelli in GBIF della Sonora e 38,7 volte più osservazioni del cielo di Globe at Night (giorno 010).",
-      mexicoTitle: "La Sonora, il lato silenzioso del confine",
-      mexico: "La Sonora raccoglie l'1,83% delle segnalazioni di uccelli di Sonora e Arizona insieme (giorno 012), non ha alcun luogo di cielo buio certificato in Wikidata (giorno 010) e il Messico ha dichiarato solo 11,8 t di esportazioni di vaniglia nel 2024 (giorno 011). Se il divario rifletta meno osservatori e segnalazioni o differenze reali è un'ipotesi da verificare, non un risultato.",
-      caveat: "Ogni giorno usa luoghi, anni e fonti diversi; i conteggi di segnalazioni dicono quanto è stato osservato, non quanto esiste: questi collegamenti sono schemi da esplorare, non prove.",
+      title: "Pochi contengono quasi tutto; il resto non viene contato",
+      conclusion: "Il giorno 013 conta 175 scritture in Unicode, ma latino, han e arabo raccolgono l'80,2% dei lettori per lingua stimati dal CLDR, e 123 scritture non hanno alcun dato di popolazione. È lo schema ricorrente del lab: poche scritture, fonti o centri contengono quasi tutto ciò che è scritto e registrato, e ciò che resta fuori spesso non è contato, più che assente.",
+      holdersTitle: "Concentrazione ovunque",
+      holders: "Tre scritture coprono l'80,2% dei lettori per lingua stimati (giorno 013); un solo dataset, quello di eBird, fornisce l'83,3% delle segnalazioni GBIF delle 25 specie di uccelli (giorno 012); 13 centri internazionali hanno depositato il 55% dei campioni di semi di Svalbard (giorno 008).",
+      countingTitle: "Che cosa riceve un numero",
+      counting: "Il CLDR dà popolazioni di lettori per 755 lingue e 52 scritture (giorno 013); Glottolog elenca 7.685 lingue, 4.082 delle quali minacciate o quasi estinte (giorno 005). Come per gli uccelli, dove dividere per lo sforzo ha cambiato il mese di picco di 19 specie su 25 (giorno 012), il denominatore decide che cosa sembra grande.",
+      mexicoTitle: "Il Messico nei dati",
+      mexico: "Glottolog elenca 308 lingue usate in Messico, 225 in pericolo (giorno 005), mentre il CLDR dà popolazioni per 9 lingue in Messico, tutte scritte in latino, e i geroglifici maya non sono ancora in Unicode (giorno 013); la Sonora raccoglie l'1,83% delle segnalazioni di uccelli di Sonora e Arizona (giorno 012). Che questi divari riflettano chi documenta più che ciò che esiste è un'ipotesi, non un risultato.",
+      caveat: "Ogni giorno usa fonti, anni e unità diverse (scritture, segnalazioni, campioni); i lettori sono stime del CLDR, quindi questi collegamenti sono schemi da esplorare, non prove.",
       dataTag: "Dai dati", hypTag: "Ipotesi", day: "Giorno {n}", readMore: "Vedi i collegamenti nel lab",
     },
     pt: {
       eyebrow: "Conectando os dias · até o Dia {day}",
-      title: "O que contamos depende de quem conta",
-      conclusion: "O Dia 012 mapeia 25 aves migratórias a partir de 37 milhões de registros do GBIF. Divididos por todos os registros de aves do mesmo mês, o mês de pico muda para 19 espécies: as contagens brutas seguem tanto os observadores quanto as aves. Em todo o lab, o padrão mais claro não está na natureza, mas nos registros: poucos lugares e poucas fontes reúnem quase tudo o que sabemos, e a mesma fronteira parece clara de um lado e quase vazia do outro.",
-      holdersTitle: "Poucas fontes reúnem quase todo o registro",
-      holders: "Um único conjunto de dados, o do eBird, fornece 83,3% dos registros do GBIF das 25 espécies de aves (Dia 012); 13 centros internacionais depositaram 55% das amostras de sementes de Svalbard (Dia 008); a Índia cultiva 78,9% das especiarias em sementes e a Indonésia 74,4% do cravo (Dia 011).",
-      countingTitle: "Corrigir pelo esforço",
-      counting: "Dividir por todos os registros de aves muda o mês de pico de 19 das 25 espécies migratórias (Dia 012), como dividir pelo esforço do iNaturalist mudou a região e a estação principais dos vaga-lumes (Dia 002). O Arizona tem 53,8 vezes mais registros de aves no GBIF que Sonora e 38,7 vezes mais observações do céu do Globe at Night (Dia 010).",
-      mexicoTitle: "Sonora, o lado silencioso da fronteira",
-      mexico: "Sonora reúne 1,83% dos registros de aves de Sonora e Arizona juntos (Dia 012), não tem nenhum lugar de céu escuro certificado na Wikidata (Dia 010) e o México declarou só 11,8 t de exportações de baunilha em 2024 (Dia 011). Se a diferença reflete menos observadores e registros ou diferenças reais é uma hipótese a testar, não uma conclusão.",
-      caveat: "Cada dia usa lugares, anos e fontes diferentes; contagens de registros dizem quanto foi observado, não quanto existe, então essas conexões são padrões a explorar, não provas.",
+      title: "Poucos reúnem quase tudo; o resto não é contado",
+      conclusion: "O Dia 013 conta 175 escritas no Unicode, mas latim, han e árabe reúnem 80,2% dos leitores por língua estimados pelo CLDR, e 123 escritas não têm nenhum número de população. É o padrão que se repete no lab: poucas escritas, fontes ou centros concentram quase tudo o que é escrito e registrado, e o que fica de fora muitas vezes não foi contado, e não está ausente.",
+      holdersTitle: "Concentração em toda parte",
+      holders: "Três escritas cobrem 80,2% dos leitores por língua estimados (Dia 013); um único conjunto de dados, o do eBird, fornece 83,3% dos registros do GBIF das 25 espécies de aves (Dia 012); 13 centros internacionais depositaram 55% das amostras de sementes de Svalbard (Dia 008).",
+      countingTitle: "O que recebe um número",
+      counting: "O CLDR dá populações de leitores para 755 línguas e 52 escritas (Dia 013); o Glottolog lista 7.685 línguas, 4.082 delas ameaçadas ou quase extintas (Dia 005). Como com as aves, em que dividir pelo esforço mudou o mês de pico de 19 das 25 espécies (Dia 012), o denominador decide o que parece grande.",
+      mexicoTitle: "O México no registro",
+      mexico: "O Glottolog lista 308 línguas usadas no México, 225 delas ameaçadas (Dia 005), enquanto o CLDR dá populações para 9 línguas no México, todas escritas em latim, e os hieróglifos maias ainda não estão no Unicode (Dia 013); Sonora reúne 1,83% dos registros de aves de Sonora e Arizona (Dia 012). Que essas lacunas reflitam quem documenta e não o que existe é uma hipótese, não uma conclusão.",
+      caveat: "Cada dia usa fontes, anos e unidades diferentes (escritas, registros, amostras); os leitores são estimativas do CLDR, então essas conexões são padrões a explorar, não provas.",
       dataTag: "Dos dados", hypTag: "Hipótese", day: "Dia {n}", readMore: "Ver as conexões no lab",
     },
     ja: {
       eyebrow: "日をつなぐ · Day {day}まで",
-      title: "何を数えるかは、誰が数えるかで決まる",
-      conclusion: "Day 012はGBIFの3,700万件の記録から渡り鳥25種を地図にします。同じ月のすべての鳥の記録で割ると、19種のピーク月が変わります。生の件数は鳥と同じくらい観察者を追っているのです。ラボ全体で最もはっきりしたパターンは自然ではなく記録の中にあります。少数の場所と少数の出典が知識の大半を握り、同じ国境が一方では明るく、もう一方ではほとんど空白に見えます。",
-      holdersTitle: "少数の出典が記録の大半を握る",
-      holders: "eBirdという1つのデータセットが、鳥25種のGBIF記録の83.3%を占めます（Day 012）。スバールバルの種子サンプルの55%は13の国際センターが預け（Day 008）、インドは種子系スパイスの78.9%、インドネシアはクローブの74.4%を生産しています（Day 011）。",
-      countingTitle: "観察努力で補正する",
-      counting: "すべての鳥の記録で割ると、渡り鳥25種中19種のピーク月が変わります（Day 012）。iNaturalistの観察努力で割るとツチボタルの主な地域と季節が変わったのと同じです（Day 002）。GBIFの鳥の記録はアリゾナがソノラの53.8倍、Globe at Nightの夜空の観測は38.7倍です（Day 010）。",
-      mexicoTitle: "国境の静かな側、ソノラ",
-      mexico: "ソノラはソノラとアリゾナを合わせた鳥の記録の1.83%にすぎず（Day 012）、Wikidataに認定ダークスカイ地域は1か所もなく（Day 010）、メキシコの2024年のバニラ輸出の報告は11.8 tだけでした（Day 011）。この差が観察者や報告の少なさによるのか、実際の違いによるのかは検証すべき仮説で、結論ではありません。",
-      caveat: "日ごとに場所、年、出典が異なります。記録の件数はどれだけ観察されたかを示すもので、どれだけ存在するかではありません。これらのつながりは探る価値のあるパターンであって証拠ではありません。",
+      title: "少数がほとんどを占め、残りは数えられない",
+      conclusion: "Day 013ではUnicodeに175の文字体系がありますが、CLDRが推計する言語別読み手の80.2%をラテン文字・漢字・アラビア文字が占め、123の文字体系には人口の数値がまったくありません。これはラボで繰り返し現れるパターンです。少数の文字、出典、機関が書かれ記録されたもののほとんどを持ち、その外側にあるものは、存在しないのではなく数えられていないことが多いのです。",
+      holdersTitle: "どこでも集中",
+      holders: "三つの文字体系が推計言語別読み手の80.2%を占めます（Day 013）。eBirdという1つのデータセットが鳥25種のGBIF記録の83.3%を占め（Day 012）、スバールバルの種子サンプルの55%は13の国際センターが預けました（Day 008）。",
+      countingTitle: "何に数字が付くか",
+      counting: "CLDRが読み手の人口を示すのは755言語、52文字体系です（Day 013）。Glottologには7,685の言語があり、そのうち4,082が危機から消滅寸前の状態です（Day 005）。観察努力で割ると渡り鳥25種中19種のピーク月が変わったように（Day 012）、分母が何を大きく見せるかを決めます。",
+      mexicoTitle: "記録の中のメキシコ",
+      mexico: "Glottologはメキシコで使われる308の言語を挙げ、そのうち225が危機言語です（Day 005）。一方、CLDRが人口を示すメキシコの言語は9つで、すべてラテン文字で書かれ、マヤ文字はまだUnicodeにありません（Day 013）。ソノラはソノラとアリゾナの鳥の記録の1.83%です（Day 012）。この差が存在の違いではなく記録する側の違いを反映しているというのは仮説であり、結論ではありません。",
+      caveat: "日ごとに出典、年、単位（文字体系、記録、サンプル）が異なり、読み手はCLDRの推計です。これらのつながりは探る価値のあるパターンであって証拠ではありません。",
       dataTag: "データから", hypTag: "仮説", day: "Day {n}", readMore: "ラボでつながりを見る",
     },
     zh: {
       eyebrow: "连接各天 · 截至第 {day} 天",
-      title: "我们数到什么，取决于谁在数",
-      conclusion: "第 012 天用3,700万条GBIF记录绘制了25种候鸟。除以同月全部鸟类记录后，19个物种的高峰月份发生变化：原始计数追随观鸟者的程度不亚于追随鸟类。纵观整个实验室，最清晰的规律不在自然中，而在记录里：少数地方和少数来源掌握着我们所知的大部分，同一条边界一侧明亮，另一侧几乎空白。",
-      holdersTitle: "少数来源掌握大部分记录",
-      holders: "仅eBird一个数据集就提供了25种鸟类GBIF记录的83.3%（第 012 天）；斯瓦尔巴种子样本的55%由13个国际中心存入（第 008 天）；印度种植了78.9%的籽类香料，印度尼西亚种植了74.4%的丁香（第 011 天）。",
-      countingTitle: "按观察努力校正",
-      counting: "除以全部鸟类记录后，25种候鸟中有19种的高峰月份发生变化（第 012 天），正如除以iNaturalist观察努力改变了萤火虫的主要地区和季节（第 002 天）。亚利桑那的GBIF鸟类记录是索诺拉的53.8倍，Globe at Night夜空观测是38.7倍（第 010 天）。",
-      mexicoTitle: "索诺拉，边界安静的一侧",
-      mexico: "索诺拉只占索诺拉和亚利桑那鸟类记录总和的1.83%（第 012 天），在Wikidata中没有一处认证暗夜地（第 010 天），墨西哥2024年仅报告了11.8吨香草出口（第 011 天）。这一差距反映的是观察者和报告较少还是真实差异，是有待检验的假设，而不是结论。",
-      caveat: "每天使用的地点、年份和来源都不同；记录数量说明的是观察了多少，而不是存在多少，因此这些联系是值得探索的模式，而不是证据。",
+      title: "少数掌握大部分，其余未被计数",
+      conclusion: "第 013 天统计了 Unicode 中的 175 种文字，但拉丁字母、汉字和阿拉伯字母占 CLDR 估计的语言读者的 80.2%，另有 123 种文字完全没有人口数字。这是实验室中反复出现的规律：少数文字、来源或机构掌握了大部分被书写和记录的内容，而它们之外的东西往往是没有被统计，而不是不存在。",
+      holdersTitle: "处处集中",
+      holders: "三种文字覆盖了估计语言读者的 80.2%（第 013 天）；仅 eBird 一个数据集就提供了 25 种鸟类 GBIF 记录的 83.3%（第 012 天）；斯瓦尔巴种子样本的 55% 由 13 个国际中心存入（第 008 天）。",
+      countingTitle: "什么会得到一个数字",
+      counting: "CLDR 为 755 种语言和 52 种文字给出读者人口（第 013 天）；Glottolog 列出 7,685 种语言，其中 4,082 种处于受威胁到濒临灭绝的状态（第 005 天）。正如除以观察努力改变了 25 种候鸟中 19 种的高峰月份（第 012 天），分母决定了什么看起来大。",
+      mexicoTitle: "记录中的墨西哥",
+      mexico: "Glottolog 列出墨西哥使用的 308 种语言，其中 225 种濒危（第 005 天）；而 CLDR 只为墨西哥的 9 种语言给出人口，全部用拉丁字母书写，玛雅文字至今仍未进入 Unicode（第 013 天）；索诺拉只占索诺拉和亚利桑那鸟类记录的 1.83%（第 012 天）。这些差距反映的是谁在记录而非实际存在什么，这是一个假设，而不是结论。",
+      caveat: "每天使用的来源、年份和单位（文字、记录、样本）都不同；读者人数是 CLDR 的估计，因此这些联系是值得探索的模式，而不是证据。",
       dataTag: "来自数据", hypTag: "假设", day: "第 {n} 天", readMore: "在实验室查看这些联系",
     },
   },

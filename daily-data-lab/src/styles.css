@@ -1401,3 +1401,56 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .bd-datasets summary { cursor: pointer; font-weight: 600; }
 .bd .stats .stat__note { overflow-wrap: anywhere; }
 @media (max-width: 900px) { .bd-track { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Day 013 · World writing systems ---------- */
+:root {
+  --ws-alphabet: #1f6f8b; --ws-abjad: #4f8f4a; --ws-abugida: #b4632a; --ws-syllabary: #8a5aa6; --ws-logo: #a8322a;
+  --ws-featural: #c49a1c; --ws-undec: #8c8f96; --ws-dim: #d9d4c8;
+  --ws-living: #2a7f7a; --ws-historic: #b9a98a; --ws-bar: #3f7d86;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ws-alphabet: #6cb8d6; --ws-abjad: #8fcf7a; --ws-abugida: #f0a060; --ws-syllabary: #c29ae0; --ws-logo: #f07a6e;
+    --ws-featural: #f0cf5a; --ws-undec: #9aa1ab; --ws-dim: #2c3648;
+    --ws-living: #5cc2c0; --ws-historic: #8a7f6a; --ws-bar: #6fc4cc;
+  }
+}
+:root[data-theme="dark"] {
+  --ws-alphabet: #6cb8d6; --ws-abjad: #8fcf7a; --ws-abugida: #f0a060; --ws-syllabary: #c29ae0; --ws-logo: #f07a6e;
+  --ws-featural: #f0cf5a; --ws-undec: #9aa1ab; --ws-dim: #2c3648;
+  --ws-living: #5cc2c0; --ws-historic: #8a7f6a; --ws-bar: #6fc4cc;
+}
+/* Day 013 uses the night page of Day 003 (.lp) too, so its colours follow it unless the visitor picks light. */
+:root:not([data-theme="light"]):has(.ws) {
+  --ws-alphabet: #6cb8d6; --ws-abjad: #8fcf7a; --ws-abugida: #f0a060; --ws-syllabary: #c29ae0; --ws-logo: #f07a6e;
+  --ws-featural: #f0cf5a; --ws-undec: #9aa1ab; --ws-dim: #2c3648;
+  --ws-living: #5cc2c0; --ws-historic: #8a7f6a; --ws-bar: #6fc4cc;
+}
+.ws-types .seg__opts { flex-wrap: wrap; }
+.ws-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.ws .stats .stat__note { overflow-wrap: anywhere; }
+.ws-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .ws-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ws-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ws-glyphs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 980px) { .ws-glyphs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ws-glyphs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ws-glyph { min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; transition: opacity .2s, border-color .2s; }
+.ws-glyph:hover, .ws-glyph:focus-visible { border-color: var(--accent); outline: none; }
+.ws-glyph--dim { opacity: .35; }
+.ws-glyph__g { font-size: 64px; line-height: 1.1; min-height: 76px; color: var(--copper); }
+.ws-glyph__name { font: 400 20px/1.15 var(--serif); }
+.ws-glyph__meta { font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.ws-step { fill: none; stroke: var(--ws-bar); stroke-width: 2.2; }
+.ws-step__pt { fill: var(--copper); }
+.ws-hit { fill: transparent; }
+.fw-pt:hover .ws-hit, .fw-pt:focus .ws-hit { fill: var(--line); opacity: .5; }
+.ws-faint { opacity: .6; }
+.ws-search { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; max-width: 320px; }
+.ws-search input { padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.ws-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
+.ws-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ws-table tbody tr { cursor: pointer; }
+.ws-row--on td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.ws-more { background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; color: var(--ink); font: inherit; cursor: pointer; }
+@media (max-width: 700px) { .ws-scroll { overflow-x: auto; } .ws-scroll svg { min-width: 620px; } }

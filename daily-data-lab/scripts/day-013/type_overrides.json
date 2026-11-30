@@ -1,0 +1,7 @@
+{
+  "_note": "Editorial types for encoded scripts that Wikidata leaves without one (no P31/P279 path to a writing-system type on 2026-11-30). Typology after Daniels & Bright (1996). Shown on the page as 'editorial'.",
+  "Armn": { "type": "alphabet", "why": "Wikidata types the separate item 'Armenian alphabet' (Q12818510 links to it), not the script item." },
+  "Cyrl": { "type": "alphabet", "why": "Wikidata types 'Cyrillic-script alphabet', not the script item Q8209." },
+  "Brai": { "type": "alphabet", "why": "Braille cells mostly spell the letters of an alphabet; Wikidata also lists tactile abjads and semi-syllabaries, so this is the majority use." },
+  "Seal": { "type": "logographic", "why": "Small Seal is a style of the Chinese script (Wikidata: part of 'seal script', a Chinese script style)." }
+}

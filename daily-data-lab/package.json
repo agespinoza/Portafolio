@@ -25,7 +25,9 @@
     "raster:darksky": "python -I scripts/day-010/raster.py",
     "data:spices": "python3 -I scripts/day-011/m49.py && duckdb < scripts/day-011/extract.sql && node scripts/day-011/snapshot.mjs && node scripts/day-011/preview.mjs",
     "data:birds": "node scripts/day-012/snapshot.mjs && node scripts/day-012/preview.mjs",
-    "fetch:birds": "sh scripts/day-012/fetch_flyways.sh && python3 -I scripts/day-012/fetch_gbif.py"
+    "fetch:birds": "sh scripts/day-012/fetch_flyways.sh && python3 -I scripts/day-012/fetch_gbif.py",
+    "data:scripts": "python3 -I scripts/day-013/parse.py && node scripts/day-013/snapshot.mjs && node scripts/day-013/preview.mjs",
+    "fetch:scripts": "sh scripts/day-013/fetch.sh"
   },
   "dependencies": {
     "react": "18.3.1",
