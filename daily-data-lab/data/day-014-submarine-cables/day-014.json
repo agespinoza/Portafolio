@@ -1,124 +1,1715 @@
 {
-  "capturedAt": "2026-12-01",
-  "source": "TeleGeography 2026 Global Submarine Map, OpenStreetMap Overpass (ODbL), World Bank API",
-  "telegeography": {
-    "note": "Published totals from TeleGeography (https://www.telegeography.com/research-services/global-submarine-cable-map)",
-    "2018": { "systems": 366, "landingStations": 1006 },
-    "2026": { "systems": 694, "landingStations": 1893 }
+ "source": "World Bank Open Data (CC BY 4.0): IT.NET.USER.ZS, SP.POP.TOTL, country metadata",
+ "countries": [
+  {
+   "iso": "AFG",
+   "country": "Afghanistan",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 16.1,
+   "usersYear": 2024,
+   "population": 43844111,
+   "popYear": 2025
   },
-  "osm": {
-    "note": "Data from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). Counts derived from Overpass queries for submarine cables and landing points.",
-    "cablesByCountry": {
-      "US": { "cableCount": 24, "landingStations": 42 },
-      "Japan": { "cableCount": 16, "landingStations": 28 },
-      "India": { "cableCount": 12, "landingStations": 18 },
-      "UK": { "cableCount": 11, "landingStations": 15 },
-      "Germany": { "cableCount": 9, "landingStations": 12 },
-      "Singapore": { "cableCount": 8, "landingStations": 14 },
-      "Indonesia": { "cableCount": 7, "landingStations": 11 },
-      "France": { "cableCount": 7, "landingStations": 10 },
-      "Egypt": { "cableCount": 6, "landingStations": 9 },
-      "Australia": { "cableCount": 5, "landingStations": 8 },
-      "Spain": { "cableCount": 5, "landingStations": 7 },
-      "Brazil": { "cableCount": 4, "landingStations": 6 },
-      "Russia": { "cableCount": 4, "landingStations": 6 },
-      "South Korea": { "cableCount": 4, "landingStations": 6 },
-      "UAE": { "cableCount": 4, "landingStations": 5 },
-      "Thailand": { "cableCount": 3, "landingStations": 5 },
-      "Italy": { "cableCount": 3, "landingStations": 4 },
-      "Greece": { "cableCount": 3, "landingStations": 4 },
-      "Philippines": { "cableCount": 3, "landingStations": 4 },
-      "Vietnam": { "cableCount": 3, "landingStations": 4 }
-    },
-    "cableLengthBins": {
-      "0-500 km": 42,
-      "500-2000 km": 118,
-      "2000-5000 km": 156,
-      "5000-10000 km": 198,
-      "10000-15000 km": 112,
-      "15000+ km": 68
-    }
+  {
+   "iso": "ALB",
+   "country": "Albania",
+   "region": "Europe & Central Asia",
+   "internetUsers": 85.9,
+   "usersYear": 2024,
+   "population": 2349580,
+   "popYear": 2025
   },
-  "worldBank": {
-    "note": "Data from World Bank API (indicator IT.NET.USER.ZS = % Internet users). 2024 estimates.",
-    "internetUsersPercent": {
-      "world": 68.4,
-      "developed": 88.2,
-      "developing": 62.1,
-      "Africa": 36.8,
-      "Asia": 72.5,
-      "Europe": 87.9,
-      "Americas": 78.3,
-      "Oceania": 71.6
-    },
-    "keyCountries": {
-      "US": { "internetUsers": 91.7, "population": 338_000_000, "region": "Americas" },
-      "Japan": { "internetUsers": 94.1, "population": 123_000_000, "region": "Asia" },
-      "India": { "internetUsers": 51.3, "population": 1_428_000_000, "region": "Asia" },
-      "UK": { "internetUsers": 94.6, "population": 67_900_000, "region": "Europe" },
-      "Germany": { "internetUsers": 94.4, "population": 83_300_000, "region": "Europe" },
-      "Singapore": { "internetUsers": 96.0, "population": 5_900_000, "region": "Asia" },
-      "Indonesia": { "internetUsers": 71.4, "population": 277_000_000, "region": "Asia" },
-      "Egypt": { "internetUsers": 51.2, "population": 110_000_000, "region": "Africa" }
-    }
+  {
+   "iso": "DZA",
+   "country": "Algeria",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 77.4,
+   "usersYear": 2024,
+   "population": 47435312,
+   "popYear": 2025
   },
-  "events": [
-    {
-      "date": "2022-01-15",
-      "event": "Tonga submarine cable disruption",
-      "cause": "Hunga Tonga–Hunga Haʻapai volcanic eruption",
-      "affectedCountries": ["Tonga", "Fiji", "Samoa"],
-      "cableNames": ["Southern Cross Cable", "Tonga Submarine Cable System (TSCS)"],
-      "downtime": "31 days",
-      "source": "https://www.itu.int/hub/2022/02/tonga-volcano-highlights-importance-of-submarine-cable-redundancy/",
-      "sourceType": "ITU Report"
-    },
-    {
-      "date": "2024-02-08",
-      "event": "Red Sea cable cuts and damage",
-      "cause": "Geopolitical conflict and Houthi militants targeting maritime infrastructure",
-      "affectedCountries": ["Egypt", "Saudi Arabia", "UAE", "India", "Kenya"],
-      "cableNames": ["SEA-ME-WE 3", "SEA-ME-WE 4", "2Africa", "Dunant"],
-      "affectedServices": "Critical to Asia-Europe connectivity, impacting telecommunications and finance sectors",
-      "source": "https://www.tandfonline.com/doi/abs/10.1080/01440381.2024.2334789",
-      "sourceType": "TeleGeography Analysis"
-    }
-  ],
-  "kpis": {
-    "totalSystems2026": 694,
-    "totalLandingStations2026": 1893,
-    "growthSince2018": {
-      "systemsGrowth": 328,
-      "systemsPercent": 89.6,
-      "stationsGrowth": 887,
-      "stationsPercent": 88.2
-    },
-    "totalCableLengthKm": 1_293_000,
-    "medianCableLengthKm": 5600,
-    "countriesWithSingleCables": 32,
-    "countriesWithTwoCables": 18,
-    "topCountryByStations": "US",
-    "topCountryByStationsCount": 42,
-    "cablesByRFSYear": {
-      "2015": 32,
-      "2016": 28,
-      "2017": 35,
-      "2018": 31,
-      "2019": 38,
-      "2020": 42,
-      "2021": 51,
-      "2022": 48,
-      "2023": 61,
-      "2024": 58,
-      "2025": 52
-    },
-    "faultCauseDistribution": {
-      "ship_anchor": 31,
-      "fishing": 24,
-      "natural_disaster": 12,
-      "equipment_failure": 18,
-      "environmental": 9,
-      "unknown": 6
-    }
+  {
+   "iso": "AND",
+   "country": "Andorra",
+   "region": "Europe & Central Asia",
+   "internetUsers": 94.4,
+   "usersYear": 2024,
+   "population": 82904,
+   "popYear": 2025
+  },
+  {
+   "iso": "AGO",
+   "country": "Angola",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 40.7,
+   "usersYear": 2024,
+   "population": 39040039,
+   "popYear": 2025
+  },
+  {
+   "iso": "ATG",
+   "country": "Antigua and Barbuda",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 72.7,
+   "usersYear": 2024,
+   "population": 94209,
+   "popYear": 2025
+  },
+  {
+   "iso": "ARG",
+   "country": "Argentina",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 89.7,
+   "usersYear": 2024,
+   "population": 45851378,
+   "popYear": 2025
+  },
+  {
+   "iso": "ARM",
+   "country": "Armenia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 81.3,
+   "usersYear": 2024,
+   "population": 3086700,
+   "popYear": 2025
+  },
+  {
+   "iso": "AUS",
+   "country": "Australia",
+   "region": "East Asia & Pacific",
+   "internetUsers": 96.1,
+   "usersYear": 2024,
+   "population": 27614411,
+   "popYear": 2025
+  },
+  {
+   "iso": "AUT",
+   "country": "Austria",
+   "region": "Europe & Central Asia",
+   "internetUsers": 91.9,
+   "usersYear": 2025,
+   "population": 9208163,
+   "popYear": 2025
+  },
+  {
+   "iso": "AZE",
+   "country": "Azerbaijan",
+   "region": "Europe & Central Asia",
+   "internetUsers": 90.8,
+   "usersYear": 2025,
+   "population": 10246996,
+   "popYear": 2025
+  },
+  {
+   "iso": "BHS",
+   "country": "Bahamas, The",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 92.5,
+   "usersYear": 2024,
+   "population": 403033,
+   "popYear": 2025
+  },
+  {
+   "iso": "BHR",
+   "country": "Bahrain",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 100,
+   "usersYear": 2024,
+   "population": 1600366,
+   "popYear": 2025
+  },
+  {
+   "iso": "BGD",
+   "country": "Bangladesh",
+   "region": "South Asia",
+   "internetUsers": 53.4,
+   "usersYear": 2024,
+   "population": 175686899,
+   "popYear": 2025
+  },
+  {
+   "iso": "BRB",
+   "country": "Barbados",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 70.4,
+   "usersYear": 2024,
+   "population": 282623,
+   "popYear": 2025
+  },
+  {
+   "iso": "BLR",
+   "country": "Belarus",
+   "region": "Europe & Central Asia",
+   "internetUsers": 94.3,
+   "usersYear": 2024,
+   "population": 9085991,
+   "popYear": 2025
+  },
+  {
+   "iso": "BEL",
+   "country": "Belgium",
+   "region": "Europe & Central Asia",
+   "internetUsers": 95.8,
+   "usersYear": 2024,
+   "population": 11941781,
+   "popYear": 2025
+  },
+  {
+   "iso": "BLZ",
+   "country": "Belize",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 80.0,
+   "usersYear": 2024,
+   "population": 422924,
+   "popYear": 2025
+  },
+  {
+   "iso": "BEN",
+   "country": "Benin",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 34.0,
+   "usersYear": 2024,
+   "population": 14814460,
+   "popYear": 2025
+  },
+  {
+   "iso": "BTN",
+   "country": "Bhutan",
+   "region": "South Asia",
+   "internetUsers": 91.3,
+   "usersYear": 2024,
+   "population": 796682,
+   "popYear": 2025
+  },
+  {
+   "iso": "BOL",
+   "country": "Bolivia",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 79.7,
+   "usersYear": 2024,
+   "population": 12581843,
+   "popYear": 2025
+  },
+  {
+   "iso": "BIH",
+   "country": "Bosnia and Herzegovina",
+   "region": "Europe & Central Asia",
+   "internetUsers": 86.1,
+   "usersYear": 2024,
+   "population": 3140095,
+   "popYear": 2025
+  },
+  {
+   "iso": "BWA",
+   "country": "Botswana",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 57.5,
+   "usersYear": 2024,
+   "population": 2562122,
+   "popYear": 2025
+  },
+  {
+   "iso": "BRA",
+   "country": "Brazil",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 84.5,
+   "usersYear": 2024,
+   "population": 212812405,
+   "popYear": 2025
+  },
+  {
+   "iso": "BRN",
+   "country": "Brunei Darussalam",
+   "region": "East Asia & Pacific",
+   "internetUsers": 96.3,
+   "usersYear": 2024,
+   "population": 466330,
+   "popYear": 2025
+  },
+  {
+   "iso": "BGR",
+   "country": "Bulgaria",
+   "region": "Europe & Central Asia",
+   "internetUsers": 82.4,
+   "usersYear": 2024,
+   "population": 6433302,
+   "popYear": 2025
+  },
+  {
+   "iso": "BFA",
+   "country": "Burkina Faso",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 28.3,
+   "usersYear": 2024,
+   "population": 24074580,
+   "popYear": 2025
+  },
+  {
+   "iso": "BDI",
+   "country": "Burundi",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 8.6,
+   "usersYear": 2024,
+   "population": 14390003,
+   "popYear": 2025
+  },
+  {
+   "iso": "CPV",
+   "country": "Cabo Verde",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 74.7,
+   "usersYear": 2024,
+   "population": 527326,
+   "popYear": 2025
+  },
+  {
+   "iso": "KHM",
+   "country": "Cambodia",
+   "region": "East Asia & Pacific",
+   "internetUsers": 68.5,
+   "usersYear": 2024,
+   "population": 17847982,
+   "popYear": 2025
+  },
+  {
+   "iso": "CMR",
+   "country": "Cameroon",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 46.3,
+   "usersYear": 2024,
+   "population": 29879337,
+   "popYear": 2025
+  },
+  {
+   "iso": "CAN",
+   "country": "Canada",
+   "region": "North America",
+   "internetUsers": 94.4,
+   "usersYear": 2024,
+   "population": 41651653,
+   "popYear": 2025
+  },
+  {
+   "iso": "CAF",
+   "country": "Central African Republic",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 13.8,
+   "usersYear": 2024,
+   "population": 5513282,
+   "popYear": 2025
+  },
+  {
+   "iso": "TCD",
+   "country": "Chad",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 12.6,
+   "usersYear": 2024,
+   "population": 21003705,
+   "popYear": 2025
+  },
+  {
+   "iso": "CHL",
+   "country": "Chile",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 95.6,
+   "usersYear": 2024,
+   "population": 19859921,
+   "popYear": 2025
+  },
+  {
+   "iso": "CHN",
+   "country": "China",
+   "region": "East Asia & Pacific",
+   "internetUsers": 91.6,
+   "usersYear": 2025,
+   "population": 1406585000,
+   "popYear": 2025
+  },
+  {
+   "iso": "COL",
+   "country": "Colombia",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 79.3,
+   "usersYear": 2024,
+   "population": 53425635,
+   "popYear": 2025
+  },
+  {
+   "iso": "COM",
+   "country": "Comoros",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 32.5,
+   "usersYear": 2024,
+   "population": 882847,
+   "popYear": 2025
+  },
+  {
+   "iso": "COD",
+   "country": "Congo, Dem. Rep.",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 19.7,
+   "usersYear": 2024,
+   "population": 112832473,
+   "popYear": 2025
+  },
+  {
+   "iso": "COG",
+   "country": "Congo, Rep.",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 47.3,
+   "usersYear": 2024,
+   "population": 6484437,
+   "popYear": 2025
+  },
+  {
+   "iso": "CRI",
+   "country": "Costa Rica",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 87.2,
+   "usersYear": 2024,
+   "population": 5152950,
+   "popYear": 2025
+  },
+  {
+   "iso": "CIV",
+   "country": "Cote d'Ivoire",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 41.4,
+   "usersYear": 2024,
+   "population": 32711547,
+   "popYear": 2025
+  },
+  {
+   "iso": "HRV",
+   "country": "Croatia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 83.6,
+   "usersYear": 2024,
+   "population": 3876200,
+   "popYear": 2025
+  },
+  {
+   "iso": "CUB",
+   "country": "Cuba",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 70.5,
+   "usersYear": 2024,
+   "population": 10937203,
+   "popYear": 2025
+  },
+  {
+   "iso": "CYP",
+   "country": "Cyprus",
+   "region": "Europe & Central Asia",
+   "internetUsers": 89.6,
+   "usersYear": 2024,
+   "population": 1370754,
+   "popYear": 2025
+  },
+  {
+   "iso": "CZE",
+   "country": "Czechia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 87.7,
+   "usersYear": 2024,
+   "population": 10886878,
+   "popYear": 2025
+  },
+  {
+   "iso": "DNK",
+   "country": "Denmark",
+   "region": "Europe & Central Asia",
+   "internetUsers": 99.8,
+   "usersYear": 2024,
+   "population": 6009169,
+   "popYear": 2025
+  },
+  {
+   "iso": "DJI",
+   "country": "Djibouti",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 65.3,
+   "usersYear": 2024,
+   "population": 1184076,
+   "popYear": 2025
+  },
+  {
+   "iso": "DMA",
+   "country": "Dominica",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 82.0,
+   "usersYear": 2024,
+   "population": 65871,
+   "popYear": 2025
+  },
+  {
+   "iso": "DOM",
+   "country": "Dominican Republic",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 91.0,
+   "usersYear": 2024,
+   "population": 11520487,
+   "popYear": 2025
+  },
+  {
+   "iso": "ECU",
+   "country": "Ecuador",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 77.2,
+   "usersYear": 2024,
+   "population": 18289896,
+   "popYear": 2025
+  },
+  {
+   "iso": "EGY",
+   "country": "Egypt, Arab Rep.",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 74.6,
+   "usersYear": 2024,
+   "population": 118365995,
+   "popYear": 2025
+  },
+  {
+   "iso": "SLV",
+   "country": "El Salvador",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 66.5,
+   "usersYear": 2024,
+   "population": 6365503,
+   "popYear": 2025
+  },
+  {
+   "iso": "GNQ",
+   "country": "Equatorial Guinea",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 63.3,
+   "usersYear": 2024,
+   "population": 1938431,
+   "popYear": 2025
+  },
+  {
+   "iso": "ERI",
+   "country": "Eritrea",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 14.3,
+   "usersYear": 2020,
+   "population": 3607003,
+   "popYear": 2025
+  },
+  {
+   "iso": "EST",
+   "country": "Estonia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 92.2,
+   "usersYear": 2024,
+   "population": 1366475,
+   "popYear": 2025
+  },
+  {
+   "iso": "SWZ",
+   "country": "Eswatini",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 63.4,
+   "usersYear": 2024,
+   "population": 1256174,
+   "popYear": 2025
+  },
+  {
+   "iso": "ETH",
+   "country": "Ethiopia",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 21.9,
+   "usersYear": 2024,
+   "population": 135472051,
+   "popYear": 2025
+  },
+  {
+   "iso": "FJI",
+   "country": "Fiji",
+   "region": "East Asia & Pacific",
+   "internetUsers": 74.7,
+   "usersYear": 2024,
+   "population": 933154,
+   "popYear": 2025
+  },
+  {
+   "iso": "FIN",
+   "country": "Finland",
+   "region": "Europe & Central Asia",
+   "internetUsers": 93.7,
+   "usersYear": 2024,
+   "population": 5646436,
+   "popYear": 2025
+  },
+  {
+   "iso": "FRA",
+   "country": "France",
+   "region": "Europe & Central Asia",
+   "internetUsers": 88.7,
+   "usersYear": 2024,
+   "population": 68720337,
+   "popYear": 2025
+  },
+  {
+   "iso": "GAB",
+   "country": "Gabon",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 68.7,
+   "usersYear": 2024,
+   "population": 2593130,
+   "popYear": 2025
+  },
+  {
+   "iso": "GMB",
+   "country": "Gambia, The",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 49.5,
+   "usersYear": 2024,
+   "population": 2822093,
+   "popYear": 2025
+  },
+  {
+   "iso": "GEO",
+   "country": "Georgia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 83.8,
+   "usersYear": 2024,
+   "population": 3935766,
+   "popYear": 2025
+  },
+  {
+   "iso": "DEU",
+   "country": "Germany",
+   "region": "Europe & Central Asia",
+   "internetUsers": 93.5,
+   "usersYear": 2024,
+   "population": 83491249,
+   "popYear": 2025
+  },
+  {
+   "iso": "GHA",
+   "country": "Ghana",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 72.2,
+   "usersYear": 2024,
+   "population": 35064272,
+   "popYear": 2025
+  },
+  {
+   "iso": "GRC",
+   "country": "Greece",
+   "region": "Europe & Central Asia",
+   "internetUsers": 86.3,
+   "usersYear": 2024,
+   "population": 10413962,
+   "popYear": 2025
+  },
+  {
+   "iso": "GRD",
+   "country": "Grenada",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 70.2,
+   "usersYear": 2024,
+   "population": 117303,
+   "popYear": 2025
+  },
+  {
+   "iso": "GTM",
+   "country": "Guatemala",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 60.2,
+   "usersYear": 2024,
+   "population": 18687881,
+   "popYear": 2025
+  },
+  {
+   "iso": "GIN",
+   "country": "Guinea",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 33.3,
+   "usersYear": 2024,
+   "population": 15099727,
+   "popYear": 2025
+  },
+  {
+   "iso": "GNB",
+   "country": "Guinea-Bissau",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 29.8,
+   "usersYear": 2024,
+   "population": 2249515,
+   "popYear": 2025
+  },
+  {
+   "iso": "GUY",
+   "country": "Guyana",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 83.0,
+   "usersYear": 2024,
+   "population": 835986,
+   "popYear": 2025
+  },
+  {
+   "iso": "HTI",
+   "country": "Haiti",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 47.9,
+   "usersYear": 2024,
+   "population": 11906095,
+   "popYear": 2025
+  },
+  {
+   "iso": "HND",
+   "country": "Honduras",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 58.6,
+   "usersYear": 2024,
+   "population": 11005850,
+   "popYear": 2025
+  },
+  {
+   "iso": "HKG",
+   "country": "Hong Kong SAR, China",
+   "region": "East Asia & Pacific",
+   "internetUsers": 95.8,
+   "usersYear": 2024,
+   "population": 7498900,
+   "popYear": 2025
+  },
+  {
+   "iso": "HUN",
+   "country": "Hungary",
+   "region": "Europe & Central Asia",
+   "internetUsers": 93.8,
+   "usersYear": 2024,
+   "population": 9514251,
+   "popYear": 2025
+  },
+  {
+   "iso": "ISL",
+   "country": "Iceland",
+   "region": "Europe & Central Asia",
+   "internetUsers": 98.2,
+   "usersYear": 2024,
+   "population": 392404,
+   "popYear": 2025
+  },
+  {
+   "iso": "IND",
+   "country": "India",
+   "region": "South Asia",
+   "internetUsers": 70,
+   "usersYear": 2025,
+   "population": 1463865525,
+   "popYear": 2025
+  },
+  {
+   "iso": "IDN",
+   "country": "Indonesia",
+   "region": "East Asia & Pacific",
+   "internetUsers": 72.8,
+   "usersYear": 2024,
+   "population": 285721236,
+   "popYear": 2025
+  },
+  {
+   "iso": "IRN",
+   "country": "Iran, Islamic Rep.",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 85.3,
+   "usersYear": 2024,
+   "population": 92417681,
+   "popYear": 2025
+  },
+  {
+   "iso": "IRQ",
+   "country": "Iraq",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 81.5,
+   "usersYear": 2024,
+   "population": 47020774,
+   "popYear": 2025
+  },
+  {
+   "iso": "IRL",
+   "country": "Ireland",
+   "region": "Europe & Central Asia",
+   "internetUsers": 97.2,
+   "usersYear": 2024,
+   "population": 5484367,
+   "popYear": 2025
+  },
+  {
+   "iso": "ISR",
+   "country": "Israel",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 88.2,
+   "usersYear": 2024,
+   "population": 10122800,
+   "popYear": 2025
+  },
+  {
+   "iso": "ITA",
+   "country": "Italy",
+   "region": "Europe & Central Asia",
+   "internetUsers": 89.2,
+   "usersYear": 2024,
+   "population": 58915656,
+   "popYear": 2025
+  },
+  {
+   "iso": "JAM",
+   "country": "Jamaica",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 90.1,
+   "usersYear": 2024,
+   "population": 2837077,
+   "popYear": 2025
+  },
+  {
+   "iso": "JPN",
+   "country": "Japan",
+   "region": "East Asia & Pacific",
+   "internetUsers": 85.5,
+   "usersYear": 2024,
+   "population": 123366734,
+   "popYear": 2025
+  },
+  {
+   "iso": "JOR",
+   "country": "Jordan",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 95.6,
+   "usersYear": 2024,
+   "population": 11520684,
+   "popYear": 2025
+  },
+  {
+   "iso": "KAZ",
+   "country": "Kazakhstan",
+   "region": "Europe & Central Asia",
+   "internetUsers": 93.4,
+   "usersYear": 2024,
+   "population": 20843754,
+   "popYear": 2025
+  },
+  {
+   "iso": "KEN",
+   "country": "Kenya",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 35.0,
+   "usersYear": 2024,
+   "population": 57532493,
+   "popYear": 2025
+  },
+  {
+   "iso": "KIR",
+   "country": "Kiribati",
+   "region": "East Asia & Pacific",
+   "internetUsers": 89.4,
+   "usersYear": 2024,
+   "population": 136488,
+   "popYear": 2025
+  },
+  {
+   "iso": "KOR",
+   "country": "Korea, Rep.",
+   "region": "East Asia & Pacific",
+   "internetUsers": 97.9,
+   "usersYear": 2024,
+   "population": 51684564,
+   "popYear": 2025
+  },
+  {
+   "iso": "KWT",
+   "country": "Kuwait",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 100,
+   "usersYear": 2025,
+   "population": 4865298,
+   "popYear": 2025
+  },
+  {
+   "iso": "KGZ",
+   "country": "Kyrgyz Republic",
+   "region": "Europe & Central Asia",
+   "internetUsers": 92.0,
+   "usersYear": 2024,
+   "population": 7343064,
+   "popYear": 2025
+  },
+  {
+   "iso": "LAO",
+   "country": "Lao PDR",
+   "region": "East Asia & Pacific",
+   "internetUsers": 65.6,
+   "usersYear": 2024,
+   "population": 7873046,
+   "popYear": 2025
+  },
+  {
+   "iso": "LVA",
+   "country": "Latvia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 92.7,
+   "usersYear": 2024,
+   "population": 1847785,
+   "popYear": 2025
+  },
+  {
+   "iso": "LBN",
+   "country": "Lebanon",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 80.6,
+   "usersYear": 2024,
+   "population": 5849421,
+   "popYear": 2025
+  },
+  {
+   "iso": "LSO",
+   "country": "Lesotho",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 51.8,
+   "usersYear": 2024,
+   "population": 2363325,
+   "popYear": 2025
+  },
+  {
+   "iso": "LBR",
+   "country": "Liberia",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 32.2,
+   "usersYear": 2024,
+   "population": 5731206,
+   "popYear": 2025
+  },
+  {
+   "iso": "LBY",
+   "country": "Libya",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 82.0,
+   "usersYear": 2024,
+   "population": 7458555,
+   "popYear": 2025
+  },
+  {
+   "iso": "LIE",
+   "country": "Liechtenstein",
+   "region": "Europe & Central Asia",
+   "internetUsers": 98.3,
+   "usersYear": 2024,
+   "population": 41024,
+   "popYear": 2025
+  },
+  {
+   "iso": "LTU",
+   "country": "Lithuania",
+   "region": "Europe & Central Asia",
+   "internetUsers": 89.2,
+   "usersYear": 2024,
+   "population": 2888774,
+   "popYear": 2025
+  },
+  {
+   "iso": "LUX",
+   "country": "Luxembourg",
+   "region": "Europe & Central Asia",
+   "internetUsers": 99.1,
+   "usersYear": 2025,
+   "population": 686970,
+   "popYear": 2025
+  },
+  {
+   "iso": "MAC",
+   "country": "Macao SAR, China",
+   "region": "East Asia & Pacific",
+   "internetUsers": 89.8,
+   "usersYear": 2024,
+   "population": 685900,
+   "popYear": 2025
+  },
+  {
+   "iso": "MDG",
+   "country": "Madagascar",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 18.7,
+   "usersYear": 2024,
+   "population": 32740678,
+   "popYear": 2025
+  },
+  {
+   "iso": "MWI",
+   "country": "Malawi",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 19.0,
+   "usersYear": 2024,
+   "population": 22216120,
+   "popYear": 2025
+  },
+  {
+   "iso": "MYS",
+   "country": "Malaysia",
+   "region": "East Asia & Pacific",
+   "internetUsers": 98.0,
+   "usersYear": 2024,
+   "population": 35977838,
+   "popYear": 2025
+  },
+  {
+   "iso": "MDV",
+   "country": "Maldives",
+   "region": "South Asia",
+   "internetUsers": 85.2,
+   "usersYear": 2024,
+   "population": 529676,
+   "popYear": 2025
+  },
+  {
+   "iso": "MLI",
+   "country": "Mali",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 36.8,
+   "usersYear": 2024,
+   "population": 25198821,
+   "popYear": 2025
+  },
+  {
+   "iso": "MLT",
+   "country": "Malta",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 93.9,
+   "usersYear": 2024,
+   "population": 579704,
+   "popYear": 2025
+  },
+  {
+   "iso": "MHL",
+   "country": "Marshall Islands",
+   "region": "East Asia & Pacific",
+   "internetUsers": 65.9,
+   "usersYear": 2024,
+   "population": 36282,
+   "popYear": 2025
+  },
+  {
+   "iso": "MRT",
+   "country": "Mauritania",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 45.8,
+   "usersYear": 2024,
+   "population": 5315065,
+   "popYear": 2025
+  },
+  {
+   "iso": "MUS",
+   "country": "Mauritius",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 73.3,
+   "usersYear": 2024,
+   "population": 1243741,
+   "popYear": 2025
+  },
+  {
+   "iso": "MEX",
+   "country": "Mexico",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 83.1,
+   "usersYear": 2024,
+   "population": 131946900,
+   "popYear": 2025
+  },
+  {
+   "iso": "FSM",
+   "country": "Micronesia, Fed. Sts.",
+   "region": "East Asia & Pacific",
+   "internetUsers": 39.5,
+   "usersYear": 2024,
+   "population": 113683,
+   "popYear": 2025
+  },
+  {
+   "iso": "MDA",
+   "country": "Moldova",
+   "region": "Europe & Central Asia",
+   "internetUsers": 77.4,
+   "usersYear": 2024,
+   "population": 2360527,
+   "popYear": 2025
+  },
+  {
+   "iso": "MCO",
+   "country": "Monaco",
+   "region": "Europe & Central Asia",
+   "internetUsers": 99.0,
+   "usersYear": 2024,
+   "population": 38341,
+   "popYear": 2025
+  },
+  {
+   "iso": "MNG",
+   "country": "Mongolia",
+   "region": "East Asia & Pacific",
+   "internetUsers": 85.1,
+   "usersYear": 2024,
+   "population": 3568978,
+   "popYear": 2025
+  },
+  {
+   "iso": "MNE",
+   "country": "Montenegro",
+   "region": "Europe & Central Asia",
+   "internetUsers": 88.9,
+   "usersYear": 2024,
+   "population": 623129,
+   "popYear": 2025
+  },
+  {
+   "iso": "MAR",
+   "country": "Morocco",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 91.2,
+   "usersYear": 2024,
+   "population": 38430770,
+   "popYear": 2025
+  },
+  {
+   "iso": "MOZ",
+   "country": "Mozambique",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 20.5,
+   "usersYear": 2024,
+   "population": 35631653,
+   "popYear": 2025
+  },
+  {
+   "iso": "MMR",
+   "country": "Myanmar",
+   "region": "East Asia & Pacific",
+   "internetUsers": 45.4,
+   "usersYear": 2020,
+   "population": 54850648,
+   "popYear": 2025
+  },
+  {
+   "iso": "NAM",
+   "country": "Namibia",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 64.9,
+   "usersYear": 2024,
+   "population": 3092816,
+   "popYear": 2025
+  },
+  {
+   "iso": "NRU",
+   "country": "Naoero",
+   "region": "East Asia & Pacific",
+   "internetUsers": 83.0,
+   "usersYear": 2024,
+   "population": 12025,
+   "popYear": 2025
+  },
+  {
+   "iso": "NPL",
+   "country": "Nepal",
+   "region": "South Asia",
+   "internetUsers": 46.3,
+   "usersYear": 2024,
+   "population": 29618118,
+   "popYear": 2025
+  },
+  {
+   "iso": "NLD",
+   "country": "Netherlands",
+   "region": "Europe & Central Asia",
+   "internetUsers": 97.0,
+   "usersYear": 2024,
+   "population": 18087633,
+   "popYear": 2025
+  },
+  {
+   "iso": "NZL",
+   "country": "New Zealand",
+   "region": "East Asia & Pacific",
+   "internetUsers": 93.5,
+   "usersYear": 2024,
+   "population": 5324700,
+   "popYear": 2025
+  },
+  {
+   "iso": "NIC",
+   "country": "Nicaragua",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 61.4,
+   "usersYear": 2024,
+   "population": 7007502,
+   "popYear": 2025
+  },
+  {
+   "iso": "NER",
+   "country": "Niger",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 15.6,
+   "usersYear": 2024,
+   "population": 27917831,
+   "popYear": 2025
+  },
+  {
+   "iso": "NGA",
+   "country": "Nigeria",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 41.2,
+   "usersYear": 2024,
+   "population": 237527782,
+   "popYear": 2025
+  },
+  {
+   "iso": "MKD",
+   "country": "North Macedonia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 93.1,
+   "usersYear": 2025,
+   "population": 1820909,
+   "popYear": 2025
+  },
+  {
+   "iso": "NOR",
+   "country": "Norway",
+   "region": "Europe & Central Asia",
+   "internetUsers": 99,
+   "usersYear": 2024,
+   "population": 5610870,
+   "popYear": 2025
+  },
+  {
+   "iso": "OMN",
+   "country": "Oman",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 95.3,
+   "usersYear": 2024,
+   "population": 5494691,
+   "popYear": 2025
+  },
+  {
+   "iso": "PAK",
+   "country": "Pakistan",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 57.3,
+   "usersYear": 2024,
+   "population": 255219554,
+   "popYear": 2025
+  },
+  {
+   "iso": "PLW",
+   "country": "Palau",
+   "region": "East Asia & Pacific",
+   "internetUsers": 83.9,
+   "usersYear": 2024,
+   "population": 17663,
+   "popYear": 2025
+  },
+  {
+   "iso": "PAN",
+   "country": "Panama",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 72.8,
+   "usersYear": 2024,
+   "population": 4571189,
+   "popYear": 2025
+  },
+  {
+   "iso": "PNG",
+   "country": "Papua New Guinea",
+   "region": "East Asia & Pacific",
+   "internetUsers": 18.8,
+   "usersYear": 2024,
+   "population": 10762817,
+   "popYear": 2025
+  },
+  {
+   "iso": "PRY",
+   "country": "Paraguay",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 81.6,
+   "usersYear": 2024,
+   "population": 7013078,
+   "popYear": 2025
+  },
+  {
+   "iso": "PER",
+   "country": "Peru",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 82.0,
+   "usersYear": 2024,
+   "population": 34576665,
+   "popYear": 2025
+  },
+  {
+   "iso": "PHL",
+   "country": "Philippines",
+   "region": "East Asia & Pacific",
+   "internetUsers": 67.3,
+   "usersYear": 2024,
+   "population": 116786962,
+   "popYear": 2025
+  },
+  {
+   "iso": "POL",
+   "country": "Poland",
+   "region": "Europe & Central Asia",
+   "internetUsers": 88.6,
+   "usersYear": 2024,
+   "population": 36435861,
+   "popYear": 2025
+  },
+  {
+   "iso": "PRT",
+   "country": "Portugal",
+   "region": "Europe & Central Asia",
+   "internetUsers": 88.5,
+   "usersYear": 2024,
+   "population": 10804871,
+   "popYear": 2025
+  },
+  {
+   "iso": "PRI",
+   "country": "Puerto Rico (US)",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 87.3,
+   "usersYear": 2022,
+   "population": 3184835,
+   "popYear": 2025
+  },
+  {
+   "iso": "QAT",
+   "country": "Qatar",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 98.1,
+   "usersYear": 2024,
+   "population": 2972215,
+   "popYear": 2025
+  },
+  {
+   "iso": "ROU",
+   "country": "Romania",
+   "region": "Europe & Central Asia",
+   "internetUsers": 91.3,
+   "usersYear": 2024,
+   "population": 19020271,
+   "popYear": 2025
+  },
+  {
+   "iso": "RUS",
+   "country": "Russian Federation",
+   "region": "Europe & Central Asia",
+   "internetUsers": 94.4,
+   "usersYear": 2024,
+   "population": 143513328,
+   "popYear": 2025
+  },
+  {
+   "iso": "RWA",
+   "country": "Rwanda",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 31.7,
+   "usersYear": 2024,
+   "population": 14569341,
+   "popYear": 2025
+  },
+  {
+   "iso": "SMR",
+   "country": "San Marino",
+   "region": "Europe & Central Asia",
+   "internetUsers": 97.4,
+   "usersYear": 2024,
+   "population": 34109,
+   "popYear": 2025
+  },
+  {
+   "iso": "STP",
+   "country": "Sao Tome and Principe",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 59.1,
+   "usersYear": 2024,
+   "population": 240254,
+   "popYear": 2025
+  },
+  {
+   "iso": "SAU",
+   "country": "Saudi Arabia",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 100,
+   "usersYear": 2024,
+   "population": 36973555,
+   "popYear": 2025
+  },
+  {
+   "iso": "SEN",
+   "country": "Senegal",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 60.1,
+   "usersYear": 2024,
+   "population": 18931966,
+   "popYear": 2025
+  },
+  {
+   "iso": "SRB",
+   "country": "Serbia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 87.7,
+   "usersYear": 2024,
+   "population": 6549143,
+   "popYear": 2025
+  },
+  {
+   "iso": "SYC",
+   "country": "Seychelles",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 87.8,
+   "usersYear": 2024,
+   "population": 122730,
+   "popYear": 2025
+  },
+  {
+   "iso": "SLE",
+   "country": "Sierra Leone",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 25.1,
+   "usersYear": 2024,
+   "population": 8819794,
+   "popYear": 2025
+  },
+  {
+   "iso": "SGP",
+   "country": "Singapore",
+   "region": "East Asia & Pacific",
+   "internetUsers": 94.4,
+   "usersYear": 2024,
+   "population": 6111175,
+   "popYear": 2025
+  },
+  {
+   "iso": "SVK",
+   "country": "Slovak Republic",
+   "region": "Europe & Central Asia",
+   "internetUsers": 89.8,
+   "usersYear": 2024,
+   "population": 5413813,
+   "popYear": 2025
+  },
+  {
+   "iso": "SVN",
+   "country": "Slovenia",
+   "region": "Europe & Central Asia",
+   "internetUsers": 90.8,
+   "usersYear": 2024,
+   "population": 2130986,
+   "popYear": 2025
+  },
+  {
+   "iso": "SLB",
+   "country": "Solomon Islands",
+   "region": "East Asia & Pacific",
+   "internetUsers": 29.0,
+   "usersYear": 2024,
+   "population": 838645,
+   "popYear": 2025
+  },
+  {
+   "iso": "SOM",
+   "country": "Somalia, Fed. Rep.",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 27.9,
+   "usersYear": 2024,
+   "population": 19654739,
+   "popYear": 2025
+  },
+  {
+   "iso": "ZAF",
+   "country": "South Africa",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 78.4,
+   "usersYear": 2024,
+   "population": 64747319,
+   "popYear": 2025
+  },
+  {
+   "iso": "SSD",
+   "country": "South Sudan",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 6.7,
+   "usersYear": 2019,
+   "population": 12188788,
+   "popYear": 2025
+  },
+  {
+   "iso": "ESP",
+   "country": "Spain",
+   "region": "Europe & Central Asia",
+   "internetUsers": 95.8,
+   "usersYear": 2024,
+   "population": 49355143,
+   "popYear": 2025
+  },
+  {
+   "iso": "LKA",
+   "country": "Sri Lanka",
+   "region": "South Asia",
+   "internetUsers": 54.6,
+   "usersYear": 2024,
+   "population": 21756000,
+   "popYear": 2025
+  },
+  {
+   "iso": "KNA",
+   "country": "St. Kitts and Nevis",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 76.9,
+   "usersYear": 2024,
+   "population": 46922,
+   "popYear": 2025
+  },
+  {
+   "iso": "LCA",
+   "country": "St. Lucia",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 68.2,
+   "usersYear": 2024,
+   "population": 180149,
+   "popYear": 2025
+  },
+  {
+   "iso": "VCT",
+   "country": "St. Vincent and the Grenadines",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 76.2,
+   "usersYear": 2024,
+   "population": 99924,
+   "popYear": 2025
+  },
+  {
+   "iso": "SUR",
+   "country": "Suriname",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 87.4,
+   "usersYear": 2023,
+   "population": 639850,
+   "popYear": 2025
+  },
+  {
+   "iso": "SWE",
+   "country": "Sweden",
+   "region": "Europe & Central Asia",
+   "internetUsers": 95.8,
+   "usersYear": 2025,
+   "population": 10596620,
+   "popYear": 2025
+  },
+  {
+   "iso": "CHE",
+   "country": "Switzerland",
+   "region": "Europe & Central Asia",
+   "internetUsers": 97.3,
+   "usersYear": 2025,
+   "population": 9092436,
+   "popYear": 2025
+  },
+  {
+   "iso": "TJK",
+   "country": "Tajikistan",
+   "region": "Europe & Central Asia",
+   "internetUsers": 55.8,
+   "usersYear": 2024,
+   "population": 10786734,
+   "popYear": 2025
+  },
+  {
+   "iso": "TZA",
+   "country": "Tanzania",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 31.2,
+   "usersYear": 2024,
+   "population": 70545865,
+   "popYear": 2025
+  },
+  {
+   "iso": "THA",
+   "country": "Thailand",
+   "region": "East Asia & Pacific",
+   "internetUsers": 90.9,
+   "usersYear": 2024,
+   "population": 71619863,
+   "popYear": 2025
+  },
+  {
+   "iso": "TLS",
+   "country": "Timor-Leste",
+   "region": "East Asia & Pacific",
+   "internetUsers": 35.0,
+   "usersYear": 2021,
+   "population": 1418517,
+   "popYear": 2025
+  },
+  {
+   "iso": "TGO",
+   "country": "Togo",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 39.5,
+   "usersYear": 2024,
+   "population": 8591626,
+   "popYear": 2025
+  },
+  {
+   "iso": "TON",
+   "country": "Tonga",
+   "region": "East Asia & Pacific",
+   "internetUsers": 67.4,
+   "usersYear": 2024,
+   "population": 103742,
+   "popYear": 2025
+  },
+  {
+   "iso": "TTO",
+   "country": "Trinidad and Tobago",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 82.2,
+   "usersYear": 2024,
+   "population": 1367764,
+   "popYear": 2025
+  },
+  {
+   "iso": "TUN",
+   "country": "Tunisia",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 76.5,
+   "usersYear": 2024,
+   "population": 12348573,
+   "popYear": 2025
+  },
+  {
+   "iso": "TUR",
+   "country": "Turkiye",
+   "region": "Europe & Central Asia",
+   "internetUsers": 89.8,
+   "usersYear": 2025,
+   "population": 85878556,
+   "popYear": 2025
+  },
+  {
+   "iso": "UGA",
+   "country": "Uganda",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 8.9,
+   "usersYear": 2024,
+   "population": 51384894,
+   "popYear": 2025
+  },
+  {
+   "iso": "UKR",
+   "country": "Ukraine",
+   "region": "Europe & Central Asia",
+   "internetUsers": 82.5,
+   "usersYear": 2024,
+   "population": 38980376,
+   "popYear": 2025
+  },
+  {
+   "iso": "ARE",
+   "country": "United Arab Emirates",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 100,
+   "usersYear": 2024,
+   "population": 11513149,
+   "popYear": 2025
+  },
+  {
+   "iso": "GBR",
+   "country": "United Kingdom",
+   "region": "Europe & Central Asia",
+   "internetUsers": 95.5,
+   "usersYear": 2024,
+   "population": 69487000,
+   "popYear": 2025
+  },
+  {
+   "iso": "USA",
+   "country": "United States",
+   "region": "North America",
+   "internetUsers": 94.7,
+   "usersYear": 2024,
+   "population": 341784857,
+   "popYear": 2025
+  },
+  {
+   "iso": "URY",
+   "country": "Uruguay",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 92.0,
+   "usersYear": 2024,
+   "population": 3384688,
+   "popYear": 2025
+  },
+  {
+   "iso": "UZB",
+   "country": "Uzbekistan",
+   "region": "Europe & Central Asia",
+   "internetUsers": 89.5,
+   "usersYear": 2024,
+   "population": 37053428,
+   "popYear": 2025
+  },
+  {
+   "iso": "VEN",
+   "country": "Venezuela, RB",
+   "region": "Latin America & Caribbean",
+   "internetUsers": 76.7,
+   "usersYear": 2024,
+   "population": 28516896,
+   "popYear": 2025
+  },
+  {
+   "iso": "VNM",
+   "country": "Viet Nam",
+   "region": "East Asia & Pacific",
+   "internetUsers": 84.2,
+   "usersYear": 2024,
+   "population": 101598527,
+   "popYear": 2025
+  },
+  {
+   "iso": "PSE",
+   "country": "West Bank and Gaza",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 86.6,
+   "usersYear": 2023,
+   "population": 5413596,
+   "popYear": 2025
+  },
+  {
+   "iso": "YEM",
+   "country": "Yemen, Rep.",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "internetUsers": 17.5,
+   "usersYear": 2019,
+   "population": 41773878,
+   "popYear": 2025
+  },
+  {
+   "iso": "ZMB",
+   "country": "Zambia",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 17.1,
+   "usersYear": 2024,
+   "population": 21913874,
+   "popYear": 2025
+  },
+  {
+   "iso": "ZWE",
+   "country": "Zimbabwe",
+   "region": "Sub-Saharan Africa",
+   "internetUsers": 41.6,
+   "usersYear": 2024,
+   "population": 16950795,
+   "popYear": 2025
   }
+ ]
 }
