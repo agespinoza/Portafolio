@@ -51,8 +51,4 @@ export const ES = {
   region: "Región",
   hover: "Pasa el ratón sobre una barra o punto para ver detalles",
   noData: "No hay datos disponibles",
-  funFactsTitle: "⚡ ¿Sabías que? Tres datos curiosos sobre cables submarinos",
-  funFact1: "El cable submarino más largo mide 20,000 km, ¡la mitad del planeta! Conecta España con Australia.",
-  funFact2: "Las anclas de barcos dañan cables submarinos más que cualquier otra causa. El equipo de pesca viene en segundo lugar. ¿Piratas? Ni siquiera.",
-  funFact3: "Un solo corte puede desconectar países enteros: Tonga se quedó sin comunicación durante 31 días cuando un volcán cortó sus cables en 2022.",
 };

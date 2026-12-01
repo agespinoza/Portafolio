@@ -1454,3 +1454,11 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .ws-row--on td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .ws-more { background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; color: var(--ink); font: inherit; cursor: pointer; }
 @media (max-width: 700px) { .ws-scroll { overflow-x: auto; } .ws-scroll svg { min-width: 620px; } }
+
+/* ---------- Day 014 · Submarine cables ---------- */
+.sc-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.sc-events li { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--paper-2); }
+.sc-events h3 { margin: 6px 0; font: 400 20px/1.2 var(--serif); }
+.sc-events p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.sc-events a, .sc-sources a { color: var(--accent); }
+.sc-sources { margin: 0 0 8px; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: grid; gap: 6px; }

@@ -1,12 +1,14 @@
-export function tr(messages: Record<string, string>, key: string, fallback: string): string {
-  return messages?.[key] ?? fallback;
-}
+import { localeFor } from "../../../../assets/i18n.js";
+import { makeTr } from "../tr.js";
+import { MESSAGES } from "./messages";
 
-export function fmt(value: number): string {
-  return value.toLocaleString();
-}
+type Values = Record<string, string | number>;
+const translate = makeTr("cables", MESSAGES) as (language: string, key: string, fallback: string, values?: Values) => string;
 
-export function pct(value: number): string {
-  const percent = (value * 100).toFixed(1);
-  return `${percent}%`;
-}
+/** Day 014 strings: English fallback written at each call, translations in messages.ts. */
+export const tr = (language: string, key: string, fallback: string, values?: Values): string =>
+  translate(language, key, fallback, values);
+
+export const num = (v: number, language: string, digits = 0) =>
+  v.toLocaleString(localeFor(language), { maximumFractionDigits: digits, minimumFractionDigits: digits });
+export const pc = (v: number, language: string, digits = 0) => `${num(v, language, digits)}%`;

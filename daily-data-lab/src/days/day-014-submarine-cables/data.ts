@@ -101,27 +101,27 @@ export const FAULT_CAUSES = [
   { cause: "Unknown", count: 6 },
 ];
 
-// Major documented events
+// Major documented events (each with a checked, resolving source)
 export const EVENTS: Event[] = [
   {
     date: "2022-01-15",
     event: "Tonga submarine cable disruption",
     cause: "Hunga Tonga–Hunga Haʻapai volcanic eruption",
-    affectedCountries: ["Tonga", "Fiji", "Samoa"],
-    cableNames: ["Southern Cross Cable Network", "Tonga Submarine Cable System (TSCS)"],
-    downtime: "31 days",
-    source: "https://www.itu.int/hub/2022/02/tonga-volcano-highlights-importance-of-submarine-cable-redundancy/",
-    sourceType: "ITU Report",
+    affectedCountries: ["Tonga"],
+    cableNames: ["Tonga Cable (international and domestic)"],
+    downtime: "about five weeks for the international link; the domestic cable was still down in March 2022",
+    source: "https://blog.apnic.net/2022/03/01/when-volcanoes-go-bang-submarine-cables-do-what/",
+    sourceType: "APNIC Blog (Speidel, 2022)",
   },
   {
-    date: "2024-02-08",
+    date: "2024-02-24",
     event: "Red Sea submarine cable damage",
-    cause: "Geopolitical conflict and maritime incidents",
-    affectedCountries: ["Egypt", "Saudi Arabia", "United Arab Emirates", "India", "Kenya"],
-    cableNames: ["SEA-ME-WE 3", "SEA-ME-WE 4", "2Africa Pearls", "Dunant"],
-    affectedServices: "Critical Asia-Europe connectivity, telecommunications and finance sectors",
-    source: "https://www.telegeography.com/research-services/global-submarine-cable-map",
-    sourceType: "TeleGeography Analysis",
+    cause: "Believed to be the anchor of the cargo ship Rubymar, hit by a missile on 18 February",
+    affectedCountries: ["Tanzania", "Kenya", "Uganda", "Mozambique"],
+    cableNames: ["Seacom/Tata", "AAE-1", "EIG"],
+    affectedServices: "Reported impact in East Africa; Cloudflare Radar observed no loss of traffic",
+    source: "https://blog.cloudflare.com/q1-2024-internet-disruption-summary/",
+    sourceType: "Cloudflare Radar, Q1 2024",
   },
 ];
 
@@ -139,7 +139,6 @@ export const SOURCES = {
   telegeography: "TeleGeography (2026 Global Submarine Cable Map) – https://www.telegeography.com/research-services/global-submarine-cable-map",
   osm: "OpenStreetMap (ODbL 1.0) – © OpenStreetMap contributors. Submarine cable locations via Overpass API query.",
   worldbank: "World Bank Open Data – Indicator IT.NET.USER.ZS (Individuals using the Internet % of population) – https://data.worldbank.org",
-  itu: "ITU (International Telecommunication Union) – 2022 Tonga cable report – https://www.itu.int/hub/2022/02",
 };
 
 export const CAPTIONS = {
