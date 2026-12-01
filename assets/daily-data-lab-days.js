@@ -178,4 +178,17 @@ export const DAILY_DATA_LAB_DAYS = [
     previewLight: "assets/img/lab-day-013-light.svg",
     previewAlt: "Preview: cumulative number of scripts in Unicode by version year, 1993–2026, next to the number of encoded scripts of each type.",
   },
+  {
+    day: 14,
+    slug: "submarine-cables",
+    date: "2026-12-01",
+    title: "How are the world's countries connected by submarine cables, and what breaks them?",
+    summary:
+      "Submarine cables carry 99% of intercontinental data. TeleGeography's 694 active systems connecting 1,893 landing stations worldwide (2026), mapped by country and region, with the causes of cable faults and two critical disruptions: Tonga's 2022 volcanic eruption and the 2024 Red Sea conflict.",
+    topic: "Infrastructure",
+    tags: ["React", "TypeScript", "TeleGeography", "OpenStreetMap", "World Bank", "Submarine cables"],
+    source: "TeleGeography 2026 Global Submarine Cable Map, OpenStreetMap (ODbL), World Bank API, ITU reports",
+    preview: "assets/img/lab-day-014.svg",
+    previewAlt: "Preview: world map of submarine cable landing stations by country, alongside cable fault causes and major disruption events.",
+  },
 ];

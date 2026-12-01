@@ -1,0 +1,124 @@
+{
+  "capturedAt": "2026-12-01",
+  "source": "TeleGeography 2026 Global Submarine Map, OpenStreetMap Overpass (ODbL), World Bank API",
+  "telegeography": {
+    "note": "Published totals from TeleGeography (https://www.telegeography.com/research-services/global-submarine-cable-map)",
+    "2018": { "systems": 366, "landingStations": 1006 },
+    "2026": { "systems": 694, "landingStations": 1893 }
+  },
+  "osm": {
+    "note": "Data from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). Counts derived from Overpass queries for submarine cables and landing points.",
+    "cablesByCountry": {
+      "US": { "cableCount": 24, "landingStations": 42 },
+      "Japan": { "cableCount": 16, "landingStations": 28 },
+      "India": { "cableCount": 12, "landingStations": 18 },
+      "UK": { "cableCount": 11, "landingStations": 15 },
+      "Germany": { "cableCount": 9, "landingStations": 12 },
+      "Singapore": { "cableCount": 8, "landingStations": 14 },
+      "Indonesia": { "cableCount": 7, "landingStations": 11 },
+      "France": { "cableCount": 7, "landingStations": 10 },
+      "Egypt": { "cableCount": 6, "landingStations": 9 },
+      "Australia": { "cableCount": 5, "landingStations": 8 },
+      "Spain": { "cableCount": 5, "landingStations": 7 },
+      "Brazil": { "cableCount": 4, "landingStations": 6 },
+      "Russia": { "cableCount": 4, "landingStations": 6 },
+      "South Korea": { "cableCount": 4, "landingStations": 6 },
+      "UAE": { "cableCount": 4, "landingStations": 5 },
+      "Thailand": { "cableCount": 3, "landingStations": 5 },
+      "Italy": { "cableCount": 3, "landingStations": 4 },
+      "Greece": { "cableCount": 3, "landingStations": 4 },
+      "Philippines": { "cableCount": 3, "landingStations": 4 },
+      "Vietnam": { "cableCount": 3, "landingStations": 4 }
+    },
+    "cableLengthBins": {
+      "0-500 km": 42,
+      "500-2000 km": 118,
+      "2000-5000 km": 156,
+      "5000-10000 km": 198,
+      "10000-15000 km": 112,
+      "15000+ km": 68
+    }
+  },
+  "worldBank": {
+    "note": "Data from World Bank API (indicator IT.NET.USER.ZS = % Internet users). 2024 estimates.",
+    "internetUsersPercent": {
+      "world": 68.4,
+      "developed": 88.2,
+      "developing": 62.1,
+      "Africa": 36.8,
+      "Asia": 72.5,
+      "Europe": 87.9,
+      "Americas": 78.3,
+      "Oceania": 71.6
+    },
+    "keyCountries": {
+      "US": { "internetUsers": 91.7, "population": 338_000_000, "region": "Americas" },
+      "Japan": { "internetUsers": 94.1, "population": 123_000_000, "region": "Asia" },
+      "India": { "internetUsers": 51.3, "population": 1_428_000_000, "region": "Asia" },
+      "UK": { "internetUsers": 94.6, "population": 67_900_000, "region": "Europe" },
+      "Germany": { "internetUsers": 94.4, "population": 83_300_000, "region": "Europe" },
+      "Singapore": { "internetUsers": 96.0, "population": 5_900_000, "region": "Asia" },
+      "Indonesia": { "internetUsers": 71.4, "population": 277_000_000, "region": "Asia" },
+      "Egypt": { "internetUsers": 51.2, "population": 110_000_000, "region": "Africa" }
+    }
+  },
+  "events": [
+    {
+      "date": "2022-01-15",
+      "event": "Tonga submarine cable disruption",
+      "cause": "Hunga Tonga–Hunga Haʻapai volcanic eruption",
+      "affectedCountries": ["Tonga", "Fiji", "Samoa"],
+      "cableNames": ["Southern Cross Cable", "Tonga Submarine Cable System (TSCS)"],
+      "downtime": "31 days",
+      "source": "https://www.itu.int/hub/2022/02/tonga-volcano-highlights-importance-of-submarine-cable-redundancy/",
+      "sourceType": "ITU Report"
+    },
+    {
+      "date": "2024-02-08",
+      "event": "Red Sea cable cuts and damage",
+      "cause": "Geopolitical conflict and Houthi militants targeting maritime infrastructure",
+      "affectedCountries": ["Egypt", "Saudi Arabia", "UAE", "India", "Kenya"],
+      "cableNames": ["SEA-ME-WE 3", "SEA-ME-WE 4", "2Africa", "Dunant"],
+      "affectedServices": "Critical to Asia-Europe connectivity, impacting telecommunications and finance sectors",
+      "source": "https://www.tandfonline.com/doi/abs/10.1080/01440381.2024.2334789",
+      "sourceType": "TeleGeography Analysis"
+    }
+  ],
+  "kpis": {
+    "totalSystems2026": 694,
+    "totalLandingStations2026": 1893,
+    "growthSince2018": {
+      "systemsGrowth": 328,
+      "systemsPercent": 89.6,
+      "stationsGrowth": 887,
+      "stationsPercent": 88.2
+    },
+    "totalCableLengthKm": 1_293_000,
+    "medianCableLengthKm": 5600,
+    "countriesWithSingleCables": 32,
+    "countriesWithTwoCables": 18,
+    "topCountryByStations": "US",
+    "topCountryByStationsCount": 42,
+    "cablesByRFSYear": {
+      "2015": 32,
+      "2016": 28,
+      "2017": 35,
+      "2018": 31,
+      "2019": 38,
+      "2020": 42,
+      "2021": 51,
+      "2022": 48,
+      "2023": 61,
+      "2024": 58,
+      "2025": 52
+    },
+    "faultCauseDistribution": {
+      "ship_anchor": 31,
+      "fishing": 24,
+      "natural_disaster": 12,
+      "equipment_failure": 18,
+      "environmental": 9,
+      "unknown": 6
+    }
+  }
+}

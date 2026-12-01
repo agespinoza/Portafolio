@@ -1,0 +1,320 @@
+/* Submarine Cables Day (day-014) styles */
+
+.sc-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.sc-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sc-controls select,
+.sc-controls button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: white;
+}
+
+.sc-controls button {
+  background: #f0f0f0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sc-controls button:hover {
+  background: #e0e0e0;
+}
+
+.sc-controls button.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.sc-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.kpi-card {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.kpi-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.sc-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.sc-chart-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sc-chart-item h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.sc-chart-item svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sc-fault-chart {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sc-fault-chart svg {
+  flex: 0 0 150px;
+  height: 150px;
+}
+
+.sc-fault-legend {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.sc-fault-legend li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sc-events {
+  margin-bottom: 3rem;
+}
+
+.sc-events h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.sc-events-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sc-event-card {
+  background: #fafafa;
+  padding: 1.5rem;
+  border-left: 4px solid #667eea;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid #667eea;
+}
+
+.sc-event-date {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.sc-event-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.sc-event-details {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.sc-event-details > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sc-event-details dt {
+  font-weight: bold;
+  color: #666;
+  min-width: 100px;
+}
+
+.sc-event-details dd {
+  margin: 0;
+  flex: 1;
+  color: #333;
+}
+
+.sc-event-source {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.sc-event-source a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.sc-event-source a:hover {
+  text-decoration: underline;
+}
+
+.sc-sources {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-top: 3rem;
+  border: 1px solid #e0e0e0;
+}
+
+.sc-sources h2 {
+  font-size: 1.3rem;
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.sc-sources ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.sc-sources li {
+  color: #555;
+}
+
+.sc-build-note {
+  margin: 1rem 0 0 0;
+  font-size: 0.85rem;
+  color: #888;
+  font-style: italic;
+}
+
+.sc-family-mode {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.sc-family-mode h2 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.sc-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sc-fact-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sc-fact-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.sc-fact-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.sc-facts-cta {
+  margin-top: 2rem;
+}
+
+.cta-button {
+  padding: 0.75rem 1.5rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cta-button:hover {
+  background: #764ba2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sc-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-controls {
+    flex-direction: column;
+  }
+
+  .sc-controls label,
+  .sc-controls button {
+    width: 100%;
+  }
+
+  .kpi-card {
+    padding: 1rem;
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+  }
+
+  .sc-facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
