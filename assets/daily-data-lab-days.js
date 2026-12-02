@@ -192,4 +192,18 @@ export const DAILY_DATA_LAB_DAYS = [
     previewLight: "assets/img/lab-day-014-light.svg",
     previewAlt: "Preview: world map shaded by OpenStreetMap landing points of international cables, next to TeleGeography's totals of cable systems, 285 in 2014 to 694 in 2026, and landing stations, 1,006 in 2018 to 1,893 in 2026.",
   },
+  {
+    day: 15,
+    slug: "water-footprint",
+    date: "2026-12-02",
+    title: "How much water is hidden in what we eat and wear, and how much does each country consume?",
+    summary:
+      "The water footprint of 46 everyday products, from roasted coffee (18,925 litres per kilo) to tomatoes (214), split into rain, river and polluted water, and the footprint per person of 174 countries: 1,385 m³ a year on average, 1,978 in Mexico and 2,842 in the United States, with Sonora and Arizona cotton running on irrigation water.",
+    topic: "Water",
+    tags: ["React", "TypeScript", "DuckDB", "Water footprint", "World Bank"],
+    source: "Mekonnen & Hoekstra (4TU.ResearchData, 1996–2005), World Bank WDI, Hoekstra & Mekonnen 2012 (PNAS)",
+    preview: "assets/img/lab-day-015.svg",
+    previewLight: "assets/img/lab-day-015-light.svg",
+    previewAlt: "Preview: litres of water per kilo of everyday products, from roasted coffee to tomatoes, split into green, blue and grey water, next to the water footprint per person of the world, Mexico and the United States.",
+  },
 ];

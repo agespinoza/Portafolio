@@ -20,7 +20,7 @@ const FAULT_COLOR: Record<string, string> = {
 const NATURAL = ["Abrasion", "Geological", "Iceberg"];
 
 /** Spearman rank correlation (average ranks for ties). */
-function spearman(xs: number[], ys: number[]): number {
+export function spearman(xs: number[], ys: number[]): number {
   const rank = (a: number[]) => {
     const idx = a.map((v, i) => [v, i] as const).sort((p, q) => p[0] - q[0]);
     const r = new Array<number>(a.length);

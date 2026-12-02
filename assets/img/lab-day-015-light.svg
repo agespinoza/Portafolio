@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 346" role="img" aria-label="Water footprint per kilo of everyday products and per person: world 1,385 cubic metres a year">
+<defs><radialGradient id="bg" cx="25%" cy="0%" r="95%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3f4"/></radialGradient></defs>
+<rect width="792" height="346" fill="url(#bg)"/>
+<text x="28" y="40" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2" fill="#95551e">DAY 015 · MEKONNEN &amp; HOEKSTRA · WORLD BANK · WATER FOOTPRINT</text>
+<text x="28" y="68" font-family="Instrument Serif, Georgia, serif" font-size="24" fill="#0b1424">The water hidden in a kilo of coffee, jeans and beef</text>
+<text x="28" y="88" font-family="Inter, sans-serif" font-size="11" fill="#3d4a5f">Litres per kilo, global averages 1996–2005 · green = rain, blue = rivers and aquifers, grey = pollution</text>
+<line x1="150.0" x2="150.0" y1="100" y2="306" stroke="rgba(11,20,36,.1)"/><text x="150.0" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">0k</text>
+<line x1="230.0" x2="230.0" y1="100" y2="306" stroke="rgba(11,20,36,.1)"/><text x="230.0" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">5k</text>
+<line x1="310.0" x2="310.0" y1="100" y2="306" stroke="rgba(11,20,36,.1)"/><text x="310.0" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">10k</text>
+<line x1="390.0" x2="390.0" y1="100" y2="306" stroke="rgba(11,20,36,.1)"/><text x="390.0" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">15k</text>
+<line x1="470.0" x2="470.0" y1="100" y2="306" stroke="rgba(11,20,36,.1)"/><text x="470.0" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">20k</text>
+<text x="142" y="117" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Cocoa beans</text>
+<rect x="150.0" y="108" width="315.9" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="465.9" y="108" width="0.1" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="466.0" y="108" width="2.9" height="14" rx="2" fill="#9a968c"/>
+<text x="473.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">19,928</text>
+<text x="142" y="137" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Coffee, roasted</text>
+<rect x="150.0" y="128" width="290.4" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="440.4" y="128" width="2.2" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="442.7" y="128" width="10.1" height="14" rx="2" fill="#9a968c"/>
+<text x="457.8" y="137" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">18,925</text>
+<text x="142" y="157" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Bovine leather</text>
+<rect x="150.0" y="148" width="254.7" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="404.7" y="148" width="10.9" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="415.5" y="148" width="8.0" height="14" rx="2" fill="#9a968c"/>
+<text x="428.5" y="157" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">17,093</text>
+<text x="142" y="177" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Beef, boneless</text>
+<rect x="150.0" y="168" width="230.6" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="380.6" y="168" width="8.8" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="389.4" y="168" width="7.2" height="14" rx="2" fill="#9a968c"/>
+<text x="401.6" y="177" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">15,414</text>
+<text x="142" y="197" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Cotton fabric</text>
+<rect x="150.0" y="188" width="86.2" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="236.2" y="188" width="52.1" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="288.2" y="188" width="21.5" height="14" rx="2" fill="#9a968c"/>
+<text x="314.7" y="197" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">9,982</text>
+<text x="142" y="217" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Cheese</text>
+<rect x="150.0" y="208" width="68.2" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="218.2" y="208" width="7.0" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="225.2" y="208" width="5.7" height="14" rx="2" fill="#9a968c"/>
+<text x="236.0" y="217" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">5,060</text>
+<text x="142" y="237" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Rice, milled</text>
+<rect x="150.0" y="228" width="26.4" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="176.4" y="228" width="7.9" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="184.3" y="228" width="4.3" height="14" rx="2" fill="#9a968c"/>
+<text x="193.6" y="237" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">2,414</text>
+<text x="142" y="257" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Wheat bread</text>
+<rect x="150.0" y="248" width="18.0" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="168.0" y="248" width="4.8" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="172.8" y="248" width="2.9" height="14" rx="2" fill="#9a968c"/>
+<text x="180.7" y="257" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">1,608</text>
+<text x="142" y="277" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Avocados</text>
+<rect x="150.0" y="268" width="13.6" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="163.6" y="268" width="3.8" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="167.4" y="268" width="1.4" height="14" rx="2" fill="#9a968c"/>
+<text x="173.8" y="277" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">1,174</text>
+<text x="142" y="297" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#3d4a5f">Tomatoes</text>
+<rect x="150.0" y="288" width="1.7" height="14" rx="2" fill="#4f8f4a"/>
+<rect x="151.7" y="288" width="1.0" height="14" rx="2" fill="#1f6f8b"/>
+<rect x="152.7" y="288" width="0.7" height="14" rx="2" fill="#9a968c"/>
+<text x="158.4" y="297" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">214</text>
+<text x="530" y="102" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">M³ PER PERSON A YEAR</text>
+<text x="592" y="139" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="#0b1424">World</text>
+<rect x="600.0" y="126" width="54.2" height="18" rx="2" fill="#4f8f4a"/>
+<rect x="654.2" y="126" width="8.2" height="18" rx="2" fill="#1f6f8b"/>
+<rect x="662.3" y="126" width="11.5" height="18" rx="2" fill="#9a968c"/>
+<text x="600" y="158" font-family="JetBrains Mono, monospace" font-size="9" fill="#6f7a8c">1,385.2 m³ · 3,795 L/day</text>
+<text x="592" y="187" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="#0b1424">Mexico</text>
+<rect x="600.0" y="174" width="80.1" height="18" rx="2" fill="#4f8f4a"/>
+<rect x="680.1" y="174" width="10.1" height="18" rx="2" fill="#1f6f8b"/>
+<rect x="690.2" y="174" width="15.3" height="18" rx="2" fill="#9a968c"/>
+<text x="600" y="206" font-family="JetBrains Mono, monospace" font-size="9" fill="#6f7a8c">1,978.0 m³ · 5,419 L/day</text>
+<text x="592" y="235" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="#0b1424">United States</text>
+<rect x="600.0" y="222" width="105.0" height="18" rx="2" fill="#4f8f4a"/>
+<rect x="705.0" y="222" width="12.7" height="18" rx="2" fill="#1f6f8b"/>
+<rect x="717.7" y="222" width="33.9" height="18" rx="2" fill="#9a968c"/>
+<text x="600" y="254" font-family="JetBrains Mono, monospace" font-size="9" fill="#6f7a8c">2,842.5 m³ · 7,788 L/day</text>
+<rect x="150" y="328" width="10" height="10" rx="2" fill="#4f8f4a"/><text x="164" y="336" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">Green (rain)</text>
+<rect x="300" y="328" width="10" height="10" rx="2" fill="#1f6f8b"/><text x="314" y="336" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">Blue (rivers, aquifers)</text>
+<rect x="450" y="328" width="10" height="10" rx="2" fill="#9a968c"/><text x="464" y="336" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6f7a8c">Grey (pollution)</text>
+</svg>

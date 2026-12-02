@@ -1485,3 +1485,12 @@ path.sc-c0 { fill: var(--sc-0); } path.sc-c1 { fill: var(--sc-1); } path.sc-c2 {
 .sc-tl { width: 100%; height: auto; display: block; margin-bottom: 12px; }
 .sc-tl__pt { fill: var(--copper); }
 .sc .sc-events p + p { margin-top: 4px; }
+
+/* ---------- Day 015 · Water footprint ---------- */
+:root { --wf-green: #4f8f4a; --wf-blue: #1f6f8b; --wf-grey: #9a968c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --wf-green: #8fcf7a; --wf-blue: #6cb8d6; --wf-grey: #a7a29a; }
+}
+:root[data-theme="dark"] { --wf-green: #8fcf7a; --wf-blue: #6cb8d6; --wf-grey: #a7a29a; }
+/* Like Days 013–014, Day 015 sits on the night page of Day 003 (.lp) unless the visitor picks light. */
+:root:not([data-theme="light"]):has(.wf) { --wf-green: #8fcf7a; --wf-blue: #6cb8d6; --wf-grey: #a7a29a; }

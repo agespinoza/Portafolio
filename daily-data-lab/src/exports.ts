@@ -16,6 +16,7 @@ import { COUNTRIES as SKY_COUNTRIES, GAN, PLACES as SKY_PLACES, WORLD as SKY_WOR
 import { BY_ISO as SP_ISO, CHECKS as SP_CHECKS, COUNTRIES as SP_COUNTRIES, EVENTS as SP_EVENTS, FLOWS as SP_FLOWS, FLOW_YEARS as SP_FLOW_YEARS, PROD as SP_PROD, PROD_FLAG as SP_FLAG, SPICES as SP_SPICES, TRADE as SP_TRADE, WORLD as SP_WORLD, YEARS as SP_YEARS, yi as spYi } from "./days/day-011-spices/data";
 import { CELL_FLYWAY as BD_CELL_FW, DATASETS as BD_DATASETS, EFFORT as BD_EFFORT, LIT as BD_LIT, SPECIES as BD_SPECIES, cellCentre as bdCentre, cellsFor as bdCellsFor } from "./days/day-012-birds/data";
 import { CABLES as SC_CABLES, CHECKS as SC_CHECKS, COUNTRIES as SC_COUNTRIES, EVENTS as SC_EVENTS, FAULTS as SC_FAULTS, OSM_BASE as SC_OSM, TG as SC_TG, TG_ROWS as SC_TG_ROWS } from "./days/day-014-submarine-cables/data";
+import { CHECKS as WF_CHECKS, COUNTRIES as WF_COUNTRIES, PNAS as WF_PNAS, PRODUCTS as WF_PRODUCTS, SYSTEMS as WF_SYSTEMS, WORLD as WF_WORLD } from "./days/day-015-water-footprint/data";
 import { BY_VERSION as WS_VERSIONS, CHECKS as WS_CHECKS, CLDR_TOP as WS_CLDR, SCRIPTS as WS_SCRIPTS, VERSIONS as WS_V } from "./days/day-013-scripts/data";
 import { CENTRES, COUNTRIES as SEED_COUNTRIES, CROPS_BY_CONTINENT, CUMULATIVE, DEPOSITORS, EVENTS, GENERA, ORIGIN, TREND as SEED_TREND, WIEWS_CENTRES, backupShare } from "./days/day-008-seed-banks/data";
 
@@ -236,4 +237,19 @@ export const EXPORTS: Record<string, () => Sheet[]> = {
       SC_EVENTS.map((e) => [e.date, e.event, e.cause, e.countries.join(" "), e.cables.join("; "), e.detail, e.source])),
     sheet("Checks", ["Check", "Value"], [["OSM extract", SC_OSM], ...Object.entries(SC_CHECKS).map(([k, v]) => [k, v])]),
   ],
+  "water-footprint": () => {
+    const places = ["World", "Mexico", "USA", "Sonora", "Arizona"] as const;
+    return [
+      sheet("Products (L per kg)", ["Id", "Product", "Category", "Source sheet", "HS code", "Source description", "Place", "Green", "Blue", "Grey", "Total"],
+        WF_PRODUCTS.flatMap((p) => places.filter((pl) => p.byPlace[pl]).map((pl) => { const v = p.byPlace[pl]!; return [p.id, p.label, p.category, p.sheet, p.code, p.sourceName, pl, v[0], v[1], v[2], v[0] + v[1] + v[2]]; }))),
+      sheet("Animal systems (L per kg)", ["Product", "System", "Green", "Blue", "Grey", "Total"], WF_SYSTEMS.map((s) => [s.product, s.system, s.wf[0], s.wf[1], s.wf[2], s.wf[0] + s.wf[1] + s.wf[2]])),
+      sheet("Countries (m3 per person per year)", ["ISO3", "Country", "Name in Report 50", "World Bank region", "Income group", "Population 1996-2005", "Green", "Blue", "Grey", "Total",
+        "Agricultural products", "Industrial products", "Domestic water", "External share (%)", "Water stress (%)", "Water stress year", "Agricultural share of withdrawals (%)",
+        "Freshwater withdrawals (bn m3)", "Renewable internal freshwater per person (m3)", "Population (latest)"],
+        WF_COUNTRIES.map((c) => [c.iso, c.name, c.sourceName, c.region ?? "", c.income ?? "", c.pop9605, c.green, c.blue, c.grey, c.total, c.agri, c.industrial, c.domestic, c.externalPct,
+          c.waterStress, c.waterStressYear, c.agriWithdrawalPct, c.withdrawalBm3, c.renewablePerCap, c.population])),
+      sheet("World", ["Measure", "Value"], [...Object.entries(WF_WORLD).map(([k, v]) => [k, v]), ...Object.entries(WF_PNAS).map(([k, v]) => [`PNAS abstract: ${k}`, v])]),
+      sheet("Checks", ["Check", "Value"], Object.entries(WF_CHECKS).map(([k, v]) => [k, v])),
+    ];
+  },
 };

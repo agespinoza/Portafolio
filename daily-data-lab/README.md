@@ -18,6 +18,7 @@ One small, interactive data visualization a day, each on a different everyday to
 | 012 | Ecology | [Where and when do migratory birds travel, which are declining and why, and how protected are the places they stop?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/12) | [GBIF.org](https://www.gbif.org/) occurrence aggregates (CC0/CC BY datasets, eBird and others), [IUCN Red List via GBIF](https://doi.org/10.15468/0qnb58), [USFWS flyways](https://www.arcgis.com/home/item.html?id=857fe0c9f3fc4e848e905fb24c487d36) and cited studies |
 | 013 | Languages | [How many writing systems exist, of what type, how many people read each, and when did each reach Unicode?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/13) | [Unicode Character Database 18.0](https://www.unicode.org/ucd/), [UAX #31](https://www.unicode.org/reports/tr31/), [CLDR 49](https://cldr.unicode.org/downloads/cldr-49), [ISO 15924](https://www.unicode.org/iso15924/) and [Wikidata](https://www.wikidata.org/wiki/Property:P506) (CC0) |
 | 014 | Infrastructure | [How are the world's countries connected by submarine cables, and what breaks them?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/14) | [TeleGeography](https://resources.telegeography.com/submarine-cables-over-time-through-the-years) (published totals only), [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass (ODbL), [World Bank](https://data.worldbank.org/indicator/IT.NET.USER.ZS) (CC BY 4.0), [Natural Earth](https://github.com/nvkelso/natural-earth-vector), [Wikidata](https://www.wikidata.org/) (CC0), [Carter et al. 2009](https://digitallibrary.un.org/record/681380) |
+| 015 | Water | [How much water is hidden in what we eat and wear, and how much does each country consume?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/15) | Mekonnen & Hoekstra on [4TU.ResearchData](https://doi.org/10.4121/uuid:dc22b665-8c86-4ab4-b3ed-d4eb084b4c6e) (Reports 47, 48, 50; attribution, non-commercial), [World Bank WDI](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) (CC BY 4.0) |
 
 ## Data downloads
 
@@ -322,6 +323,29 @@ TeleGeography's published map totals (285 systems in 2014 to 694 in 2026; 1,893 
 - Describe resilience with landing-station capacity and independent routes instead of cable counts.
 - A dated public fault record after 2006 to see whether causes have shifted.
 
+## Day 015: How much water is hidden in what we eat and wear, and how much does each country consume?
+
+The water footprint of 46 everyday products (litres per kilo, green / blue / grey) and of national consumption per person in 174 countries, from Mekonnen & Hoekstra's open accounts for 1996–2005, with Mexico, the United States, Sonora and Arizona highlighted and World Bank water stress for comparison. Mode: SIMPLE (Wednesday). Brief and data model in Spanish: [`src/days/day-015-water-footprint/SPEC.md`](src/days/day-015-water-footprint/SPEC.md).
+
+- **Data pipeline (`scripts/day-015/`):** `fetch.sh` downloads Report 47 Appendix II (crops, ≈ 32 MB), Report 48 Appendix V (animal products) and Report 50 Appendix VIII–IX (consumption per capita) from 4TU.ResearchData, and five World Bank indicators; `parse.py` (openpyxl, xlrd, run from a virtual environment) writes flat CSVs; `build.py` joins and aggregates them in DuckDB (`duckdb -json`) into `data/day-015-water-footprint/day-015.json` (≈ 83 KB); `preview.py` draws the previews. Rebuild with `npm run fetch:water`, the parse step, then `npm run data:water`.
+- **Checks:** the world row of Report 50 is 1,385.2 m³ per person a year and the USA 2,842.5, China 1,071.1 and India 1,088.8, matching the PNAS abstract (1,385; 2,842; 1,071; 1,089). Roasted coffee (18,925 L/kg), beef (15,414) and cotton fabric (9,982) match the reports. The population-weighted mean of the 174 country rows is 1,399 m³ (the world row also covers places without a row).
+- **Finding:** cocoa beans, roasted coffee, chocolate, leather and almonds carry the most water per kilo (16,095–19,928 L), tomatoes the least (214). Mexico consumes 1,978 m³ per person, 42.5% from water used abroad; the United States 2,842.5, 20.2%. Blue water is 71% of cotton lint's footprint in Sonora and 78% in Arizona against 32% worldwide. The rank correlation between footprint per person and water stress is weak (ρ = 0.15, 164 countries).
+- **Brief deviations:** the brief asked for Recharts and `public/data/`; the lab draws hand-built SVG and keeps data in `data/day-015-water-footprint/`. The footprints are 1996–2005, the most recent open product-level global accounts. Only per-kilo values are shown (a per-serving view needs cited conversion weights).
+- **Local model delegation:** the local Ollama model (small profile) located the 92% agricultural share in the PNAS abstract (first try failed verification on a wrapped line; the retry on one sentence per line returned line 7, checked by hand). The histogram binning function from Day 014 is reused. Translations and the article were written by hand.
+- **Downloads** go to `daily-data-lab/raw/day-015-water-footprint/` (not versioned). 4TU's terms ask users to send the bibliographic details of publications that use the data: pending.
+
+### Sprint 1
+
+- [x] Water footprint data pipeline: 4TU + World Bank → parse.py → DuckDB → day-015.json (#54)
+- [x] Dashboard: category and region filters, 5 KPIs, 9 charts, sortable table, family mode (#55)
+- [x] Research blocks, translations, research article, Excel export, previews, cross-day insight (#56)
+
+### Follow-up ideas
+
+- A per-serving view (a cup of coffee, a pair of jeans) with cited product weights.
+- Monthly blue water scarcity by river basin, to show where a blue footprint hurts.
+- Newer national footprints from a comparable model, to see the change since 2005.
+
 ## Languages and publication calendar
 
 The portfolio and Daily Data Lab can be switched manually between English, Spanish, Japanese, Italian, French, Brazilian Portuguese, and Simplified Chinese. English is the default; the selected language is shared through the `lang` URL parameter. The contribution-style calendar shows published days from the last 12 months and links each marked date to its visualization. Publication metadata is maintained once in [`../assets/daily-data-lab-days.js`](../assets/daily-data-lab-days.js) and used by both the portfolio and this app.
@@ -337,6 +361,7 @@ npm run build      # builds into ../lab for GitHub Pages
 npm run snapshot   # refreshes the saved CBP data (Day 001)
 npm run snapshot:glowworms   # refreshes GBIF records, climate, and the NZ outline (Day 002)
 npm run snapshot:pillars     # rebuilds the Commons catalog, ERA5 weather, and world outline (Day 003)
+npm run data:water           # 4TU water footprint CSVs (parse.py) + World Bank → DuckDB → day-015.json and previews (Day 015; run npm run fetch:water first)
 npm run data:cables          # World Bank + OSM Overpass + Natural Earth + Wikidata → day-014.json and previews (Day 014; run npm run fetch:cables first)
 npm run data:scripts         # UCD 18.0 + CLDR 49 + Wikidata → DuckDB → day-013.json and previews (Day 013; run npm run fetch:scripts first)
 npm run data:birds           # GBIF aggregates → DuckDB/H3 → day-012.json and previews (Day 012; run npm run fetch:birds first)

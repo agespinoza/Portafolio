@@ -441,6 +441,12 @@ export const MESSAGES = {
         topic: "Infraestructura",
         previewAlt: "Vista previa: mapa mundial coloreado por los puntos de aterrizaje de cables internacionales en OpenStreetMap, junto a los totales de TeleGeography: de 285 sistemas de cable en 2014 a 694 en 2026, y de 1,006 estaciones de aterrizaje en 2018 a 1,893 en 2026.",
       },
+      "water-footprint": {
+        title: "¿Cuánta agua hay escondida en lo que comemos y vestimos, y cuánta consume cada país?",
+        summary: "La huella hídrica de 46 productos cotidianos, del café tostado (18,925 litros por kilo) al jitomate (214), dividida en agua de lluvia, de ríos y contaminada, y la huella por persona de 174 países: 1,385 m³ al año en promedio, 1,978 en México y 2,842 en Estados Unidos, con el algodón de Sonora y Arizona regado con agua de ríos y acuíferos.",
+        topic: "Agua",
+        previewAlt: "Vista previa: litros de agua por kilo de productos cotidianos, del café tostado al jitomate, divididos en agua verde, azul y gris, junto a la huella hídrica por persona del mundo, México y Estados Unidos.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -884,6 +890,12 @@ export const MESSAGES = {
         summary: "TeleGeography の公表合計では、2026 年のケーブルシステムは 694、陸揚げ局は 1,893 で、2018 年の 366 と 1,006 から増えました。OpenStreetMap が地図化した国際ケーブルは 95 本で、その約 14% です。上陸地点の静的な地図、ケーブルが 1–2 本の国、長さと運用開始年、世界銀行のインターネット利用、記録された 2,162 件の故障の原因、記録された 2 つの障害を示します。",
         topic: "インフラ",
         previewAlt: "プレビュー：OpenStreetMap の国際ケーブル陸揚げ地点で塗り分けた世界地図と、TeleGeography の合計（ケーブルシステムは 2014 年の 285 から 2026 年の 694、陸揚げ局は 2018 年の 1,006 から 2026 年の 1,893）。",
+      },
+      "water-footprint": {
+        title: "私たちが食べ、着るものにはどれだけの水が隠れ、各国はどれだけ消費しているのか？",
+        summary: "身近な 46 製品のウォーターフットプリント（焙煎コーヒー 1 kg 18,925 リットルからトマト 214 リットルまで）を雨水・河川水・汚染の水に分け、174 か国の 1 人あたりフットプリントを比較：世界平均は年 1,385 m³、メキシコ 1,978、米国 2,842。ソノラとアリゾナの綿は灌漑水に頼っています。",
+        topic: "水",
+        previewAlt: "プレビュー：焙煎コーヒーからトマトまで、身近な製品 1 kg あたりの水をグリーン・ブルー・グレーに分けたグラフと、世界・メキシコ・米国の 1 人あたりウォーターフットプリント。",
       },
     },
     lab: {
@@ -1329,6 +1341,12 @@ export const MESSAGES = {
         topic: "Infrastrutture",
         previewAlt: "Anteprima: mappa del mondo colorata in base ai punti di approdo dei cavi internazionali in OpenStreetMap, accanto ai totali di TeleGeography: da 285 sistemi di cavi nel 2014 a 694 nel 2026, e da 1.006 stazioni di approdo nel 2018 a 1.893 nel 2026.",
       },
+      "water-footprint": {
+        title: "Quanta acqua è nascosta in ciò che mangiamo e indossiamo, e quanta ne consuma ogni paese?",
+        summary: "L'impronta idrica di 46 prodotti quotidiani, dal caffè tostato (18.925 litri per chilo) al pomodoro (214), divisa in acqua piovana, di fiume e inquinata, e l'impronta a persona di 174 paesi: 1.385 m³ all'anno in media, 1.978 in Messico e 2.842 negli Stati Uniti, con il cotone di Sonora e Arizona irrigato da fiumi e falde.",
+        topic: "Acqua",
+        previewAlt: "Anteprima: litri d'acqua per chilo di prodotti quotidiani, dal caffè tostato al pomodoro, divisi in acqua verde, blu e grigia, accanto all'impronta idrica a persona del mondo, del Messico e degli Stati Uniti.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -1772,6 +1790,12 @@ export const MESSAGES = {
         summary: "Les totaux publiés par TeleGeography indiquent 694 systèmes de câbles et 1 893 stations d'atterrissement en 2026, contre 366 et 1 006 en 2018. OpenStreetMap cartographie 95 câbles internationaux, environ 14 % de ce total : une carte statique de leurs points d'arrivée, les pays reliés par un ou deux câbles, leurs longueurs et années de mise en service, l'usage d'Internet selon la Banque mondiale, les causes de 2 162 pannes enregistrées et deux interruptions documentées.",
         topic: "Infrastructures",
         previewAlt: "Aperçu : carte du monde colorée selon les points d'atterrissement des câbles internationaux dans OpenStreetMap, à côté des totaux de TeleGeography : de 285 systèmes de câbles en 2014 à 694 en 2026, et de 1 006 stations d'atterrissement en 2018 à 1 893 en 2026.",
+      },
+      "water-footprint": {
+        title: "Combien d'eau se cache dans ce que nous mangeons et portons, et combien chaque pays consomme-t-il ?",
+        summary: "L'empreinte eau de 46 produits du quotidien, du café torréfié (18 925 litres par kilo) à la tomate (214), répartie entre eau de pluie, eau des rivières et eau polluée, et l'empreinte par personne de 174 pays : 1 385 m³ par an en moyenne, 1 978 au Mexique et 2 842 aux États-Unis, avec le coton du Sonora et de l'Arizona irrigué par les rivières et les nappes.",
+        topic: "Eau",
+        previewAlt: "Aperçu : litres d'eau par kilo de produits du quotidien, du café torréfié à la tomate, répartis en eau verte, bleue et grise, à côté de l'empreinte eau par personne du monde, du Mexique et des États-Unis.",
       },
     },
     lab: {

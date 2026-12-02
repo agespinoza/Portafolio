@@ -493,6 +493,12 @@ export const PT = {
       "summary": "Os totais publicados pela TeleGeography mostram 694 sistemas de cabos e 1.893 estações de aterrissagem em 2026, contra 366 e 1.006 em 2018. O OpenStreetMap mapeia 95 cabos internacionais, cerca de 14% desse total: um mapa estático de onde eles chegam, os países com um ou dois cabos, seus comprimentos e anos de entrada em serviço, o uso de internet segundo o Banco Mundial, as causas de 2.162 falhas registradas e duas interrupções documentadas.",
       "topic": "Infraestrutura",
       "previewAlt": "Prévia: mapa-múndi colorido pelos pontos de aterrissagem de cabos internacionais no OpenStreetMap, ao lado dos totais da TeleGeography: de 285 sistemas de cabos em 2014 a 694 em 2026, e de 1.006 estações de aterrissagem em 2018 a 1.893 em 2026."
+    },
+    "water-footprint": {
+      "title": "Quanta água está escondida no que comemos e vestimos, e quanto cada país consome?",
+      "summary": "A pegada hídrica de 46 produtos do dia a dia, do café torrado (18.925 litros por quilo) ao tomate (214), dividida em água da chuva, de rios e poluída, e a pegada por pessoa de 174 países: 1.385 m³ por ano em média, 1.978 no México e 2.842 nos Estados Unidos, com o algodão de Sonora e do Arizona irrigado por rios e aquíferos.",
+      "topic": "Água",
+      "previewAlt": "Prévia: litros de água por quilo de produtos do dia a dia, do café torrado ao tomate, divididos em água verde, azul e cinza, ao lado da pegada hídrica por pessoa do mundo, do México e dos Estados Unidos."
     }
   },
   "lab": {
