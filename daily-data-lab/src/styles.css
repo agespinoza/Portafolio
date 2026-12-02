@@ -1462,3 +1462,26 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .sc-events p { margin: 0; color: var(--ink-2); font-size: 14px; }
 .sc-events a, .sc-sources a { color: var(--accent); }
 .sc-sources { margin: 0 0 8px; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: grid; gap: 6px; }
+/* Day 015 · map classes, family-mode button, timeline */
+:root { --sc-0: #e6e1d6; --sc-1: #b9d6d3; --sc-2: #7fb5b4; --sc-3: #3f8f92; --sc-4: #1d5f6b; --sc-sea: #f3efe6; --sc-edge: #fbf9f4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sc-0: #283244; --sc-1: #2f5d63; --sc-2: #3f8a8f; --sc-3: #5cb8b8; --sc-4: #a6e3dc; --sc-sea: #121a28; --sc-edge: #0b111c; }
+}
+:root[data-theme="dark"] { --sc-0: #283244; --sc-1: #2f5d63; --sc-2: #3f8a8f; --sc-3: #5cb8b8; --sc-4: #a6e3dc; --sc-sea: #121a28; --sc-edge: #0b111c; }
+/* Day 015 sits on the night page of Day 003 (.lp) like Day 013, so it follows it unless the visitor picks light. */
+:root:not([data-theme="light"]):has(.sc) { --sc-0: #283244; --sc-1: #2f5d63; --sc-2: #3f8a8f; --sc-3: #5cb8b8; --sc-4: #a6e3dc; --sc-sea: #121a28; --sc-edge: #0b111c; }
+.sc-map svg { width: 100%; height: auto; display: block; }
+.sc-map__sea { fill: var(--sc-sea); stroke: var(--line); stroke-width: .6; }
+.sc-map__c { stroke: var(--sc-edge); stroke-width: .35; transition: opacity .2s; }
+.sc-map__c:focus { outline: none; stroke: var(--copper); stroke-width: 1.2; }
+.sc-map__c:hover { stroke: var(--copper); stroke-width: 1; }
+.sc-map__c--off { opacity: .25; }
+path.sc-c0 { fill: var(--sc-0); } path.sc-c1 { fill: var(--sc-1); } path.sc-c2 { fill: var(--sc-2); } path.sc-c3 { fill: var(--sc-3); } path.sc-c4 { fill: var(--sc-4); }
+.sc-map .legend i.sc-c0 { background: var(--sc-0); } .sc-map .legend i.sc-c1 { background: var(--sc-1); } .sc-map .legend i.sc-c2 { background: var(--sc-2); }
+.sc-map .legend i.sc-c3 { background: var(--sc-3); } .sc-map .legend i.sc-c4 { background: var(--sc-4); }
+.sc-family { border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 14px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.sc-family.on, .sc-family:hover { border-color: var(--accent); color: var(--accent); }
+.sc-family:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-tl { width: 100%; height: auto; display: block; margin-bottom: 12px; }
+.sc-tl__pt { fill: var(--copper); }
+.sc .sc-events p + p { margin-top: 4px; }

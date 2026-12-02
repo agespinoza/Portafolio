@@ -5,8 +5,17 @@
   <link href="https://agespinoza.github.io/Portafolio/lab/"/>
   <link rel="self" type="application/atom+xml" href="https://agespinoza.github.io/Portafolio/lab/feed.xml"/>
   <id>https://agespinoza.github.io/Portafolio/lab/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Alicia Espinoza</name></author>
+  <entry>
+    <title>Day 015: Where do submarine cables land, which countries hang on one or two, and what breaks them?</title>
+    <link href="https://agespinoza.github.io/Portafolio/lab/studies/submarine-cables-osm.html"/>
+    <id>https://agespinoza.github.io/Portafolio/lab/studies/submarine-cables-osm.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <category term="Infrastructure"/>
+    <summary>TeleGeography&#39;s published totals show 694 cable systems and 1,893 landing stations in 2026, up from 366 and 1,006 in 2018. OpenStreetMap maps 95 international cables, about 14% of that count: a static map of where they land, the countries on one or two cables, their lengths and years in service, World Bank internet use, the causes of 2,162 recorded faults and two documented disruptions.</summary>
+  </entry>
   <entry>
     <title>Day 014: How are the world&#39;s countries connected by submarine cables, and what breaks them?</title>
     <link href="https://agespinoza.github.io/Portafolio/lab/studies/submarine-cables.html"/>
