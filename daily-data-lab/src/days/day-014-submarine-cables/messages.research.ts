@@ -1,4 +1,4 @@
-// Day 015 research-block translations (questions, quality panel, sources); English in Research.tsx.
+// Day 014 research-block translations (questions, quality panel, sources); English in Research.tsx.
 import { ES_R } from "./messages.es";
 import { FR_R } from "./messages.fr";
 import { IT_R } from "./messages.it";

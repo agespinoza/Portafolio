@@ -1,4 +1,4 @@
-"""Day 015 · prints a SPARQL query for the Wikidata items linked from OSM cables (wikidata=* tag)."""
+"""Day 014 · prints a SPARQL query for the Wikidata items linked from OSM cables (wikidata=* tag)."""
 import json, re, sys
 
 els = json.load(open(sys.argv[1]))["elements"]

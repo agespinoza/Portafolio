@@ -488,8 +488,8 @@ export const PT = {
       "topic": "Idiomas",
       "previewAlt": "Prévia: número acumulado de escritas no Unicode por ano de versão, 1993–2026, ao lado do número de escritas codificadas de cada tipo."
     },
-    "submarine-cables-osm": {
-      "title": "Onde chegam os cabos submarinos, quais países dependem de um ou dois, e o que os rompe?",
+    "submarine-cables": {
+      "title": "Como os países do mundo estão conectados por cabos submarinos, e o que os rompe?",
       "summary": "Os totais publicados pela TeleGeography mostram 694 sistemas de cabos e 1.893 estações de aterrissagem em 2026, contra 366 e 1.006 em 2018. O OpenStreetMap mapeia 95 cabos internacionais, cerca de 14% desse total: um mapa estático de onde eles chegam, os países com um ou dois cabos, seus comprimentos e anos de entrada em serviço, o uso de internet segundo o Banco Mundial, as causas de 2.162 falhas registradas e duas interrupções documentadas.",
       "topic": "Infraestrutura",
       "previewAlt": "Prévia: mapa-múndi colorido pelos pontos de aterrissagem de cabos internacionais no OpenStreetMap, ao lado dos totais da TeleGeography: de 285 sistemas de cabos em 2014 a 694 em 2026, e de 1.006 estações de aterrissagem em 2018 a 1.893 em 2026."

@@ -1,4 +1,4 @@
-// Day 015 panels: static choropleth (Equal Earth, from Day 003), events timeline and the sortable country table.
+// Day 014 panels: static choropleth (Equal Earth, from Day 003), events timeline and the sortable country table.
 // Charts that already exist (bars, donut, scatter, lines, KPI cards) are reused from Days 005–006.
 import { useMemo, useState } from "react";
 import { project } from "../day-003-light-pillars/WorldMap";

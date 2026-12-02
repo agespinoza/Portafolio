@@ -435,8 +435,8 @@ export const MESSAGES = {
         topic: "Lenguas",
         previewAlt: "Vista previa: número acumulado de escrituras en Unicode por año de versión, 1993–2026, junto al número de escrituras codificadas de cada tipo.",
       },
-      "submarine-cables-osm": {
-        title: "¿Dónde llegan los cables submarinos, qué países dependen de uno o dos y qué los rompe?",
+      "submarine-cables": {
+        title: "¿Cómo están conectados los países del mundo por cables submarinos y qué los rompe?",
         summary: "Los totales publicados por TeleGeography muestran 694 sistemas de cable y 1,893 estaciones de aterrizaje en 2026, frente a 366 y 1,006 en 2018. OpenStreetMap mapea 95 cables internacionales, cerca del 14% de esa cifra: un mapa estático de dónde llegan, los países con uno o dos cables, sus longitudes y años de entrada en servicio, el uso de internet según el Banco Mundial, las causas de 2,162 fallas registradas y dos interrupciones documentadas.",
         topic: "Infraestructura",
         previewAlt: "Vista previa: mapa mundial coloreado por los puntos de aterrizaje de cables internacionales en OpenStreetMap, junto a los totales de TeleGeography: de 285 sistemas de cable en 2014 a 694 en 2026, y de 1,006 estaciones de aterrizaje en 2018 a 1,893 en 2026.",
@@ -879,8 +879,8 @@ export const MESSAGES = {
         topic: "言語",
         previewAlt: "プレビュー：版の年ごとのUnicodeの累積文字体系数（1993〜2026年）と、類型別の符号化済み文字体系数。",
       },
-      "submarine-cables-osm": {
-        title: "海底ケーブルはどこに上陸し、どの国が 1–2 本に頼り、何がそれを切るのか？",
+      "submarine-cables": {
+        title: "世界の国々は海底ケーブルでどうつながり、何がそれを切るのか？",
         summary: "TeleGeography の公表合計では、2026 年のケーブルシステムは 694、陸揚げ局は 1,893 で、2018 年の 366 と 1,006 から増えました。OpenStreetMap が地図化した国際ケーブルは 95 本で、その約 14% です。上陸地点の静的な地図、ケーブルが 1–2 本の国、長さと運用開始年、世界銀行のインターネット利用、記録された 2,162 件の故障の原因、記録された 2 つの障害を示します。",
         topic: "インフラ",
         previewAlt: "プレビュー：OpenStreetMap の国際ケーブル陸揚げ地点で塗り分けた世界地図と、TeleGeography の合計（ケーブルシステムは 2014 年の 285 から 2026 年の 694、陸揚げ局は 2018 年の 1,006 から 2026 年の 1,893）。",
@@ -1323,8 +1323,8 @@ export const MESSAGES = {
         topic: "Lingue",
         previewAlt: "Anteprima: numero cumulativo di scritture in Unicode per anno di versione, 1993–2026, accanto al numero di scritture codificate di ciascun tipo.",
       },
-      "submarine-cables-osm": {
-        title: "Dove approdano i cavi sottomarini, quali paesi dipendono da uno o due, e cosa li rompe?",
+      "submarine-cables": {
+        title: "Come sono collegati i paesi del mondo dai cavi sottomarini, e cosa li rompe?",
         summary: "I totali pubblicati da TeleGeography indicano 694 sistemi di cavi e 1.893 stazioni di approdo nel 2026, contro 366 e 1.006 nel 2018. OpenStreetMap mappa 95 cavi internazionali, circa il 14% di quel numero: una mappa statica di dove approdano, i paesi con uno o due cavi, lunghezze e anni di entrata in servizio, l'uso di Internet secondo la Banca Mondiale, le cause di 2.162 guasti registrati e due interruzioni documentate.",
         topic: "Infrastrutture",
         previewAlt: "Anteprima: mappa del mondo colorata in base ai punti di approdo dei cavi internazionali in OpenStreetMap, accanto ai totali di TeleGeography: da 285 sistemi di cavi nel 2014 a 694 nel 2026, e da 1.006 stazioni di approdo nel 2018 a 1.893 nel 2026.",
@@ -1767,8 +1767,8 @@ export const MESSAGES = {
         topic: "Langues",
         previewAlt: "Aperçu : nombre cumulé d’écritures dans Unicode par année de version, 1993–2026, à côté du nombre d’écritures codées de chaque type.",
       },
-      "submarine-cables-osm": {
-        title: "Où arrivent les câbles sous-marins, quels pays dépendent d'un ou deux, et qu'est-ce qui les casse ?",
+      "submarine-cables": {
+        title: "Comment les pays du monde sont-ils reliés par des câbles sous-marins, et qu'est-ce qui les casse ?",
         summary: "Les totaux publiés par TeleGeography indiquent 694 systèmes de câbles et 1 893 stations d'atterrissement en 2026, contre 366 et 1 006 en 2018. OpenStreetMap cartographie 95 câbles internationaux, environ 14 % de ce total : une carte statique de leurs points d'arrivée, les pays reliés par un ou deux câbles, leurs longueurs et années de mise en service, l'usage d'Internet selon la Banque mondiale, les causes de 2 162 pannes enregistrées et deux interruptions documentées.",
         topic: "Infrastructures",
         previewAlt: "Aperçu : carte du monde colorée selon les points d'atterrissement des câbles internationaux dans OpenStreetMap, à côté des totaux de TeleGeography : de 285 systèmes de câbles en 2014 à 694 en 2026, et de 1 006 stations d'atterrissement en 2018 à 1 893 en 2026.",

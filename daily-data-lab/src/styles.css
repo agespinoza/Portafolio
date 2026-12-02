@@ -1462,13 +1462,13 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .sc-events p { margin: 0; color: var(--ink-2); font-size: 14px; }
 .sc-events a, .sc-sources a { color: var(--accent); }
 .sc-sources { margin: 0 0 8px; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: grid; gap: 6px; }
-/* Day 015 · map classes, family-mode button, timeline */
+/* Day 014 · map classes, family-mode button, timeline */
 :root { --sc-0: #e6e1d6; --sc-1: #b9d6d3; --sc-2: #7fb5b4; --sc-3: #3f8f92; --sc-4: #1d5f6b; --sc-sea: #f3efe6; --sc-edge: #fbf9f4; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --sc-0: #283244; --sc-1: #2f5d63; --sc-2: #3f8a8f; --sc-3: #5cb8b8; --sc-4: #a6e3dc; --sc-sea: #121a28; --sc-edge: #0b111c; }
 }
 :root[data-theme="dark"] { --sc-0: #283244; --sc-1: #2f5d63; --sc-2: #3f8a8f; --sc-3: #5cb8b8; --sc-4: #a6e3dc; --sc-sea: #121a28; --sc-edge: #0b111c; }
-/* Day 015 sits on the night page of Day 003 (.lp) like Day 013, so it follows it unless the visitor picks light. */
+/* Day 014 sits on the night page of Day 003 (.lp) like Day 013, so it follows it unless the visitor picks light. */
 :root:not([data-theme="light"]):has(.sc) { --sc-0: #283244; --sc-1: #2f5d63; --sc-2: #3f8a8f; --sc-3: #5cb8b8; --sc-4: #a6e3dc; --sc-sea: #121a28; --sc-edge: #0b111c; }
 .sc-map svg { width: 100%; height: auto; display: block; }
 .sc-map__sea { fill: var(--sc-sea); stroke: var(--line); stroke-width: .6; }

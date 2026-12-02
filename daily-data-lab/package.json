@@ -28,8 +28,8 @@
     "fetch:birds": "sh scripts/day-012/fetch_flyways.sh && python3 -I scripts/day-012/fetch_gbif.py",
     "data:scripts": "python3 -I scripts/day-013/parse.py && node scripts/day-013/snapshot.mjs && node scripts/day-013/preview.mjs",
     "fetch:scripts": "sh scripts/day-013/fetch.sh",
-    "data:cables": "python3 -I scripts/day-015/build.py && python3 -I scripts/day-015/preview.py",
-    "fetch:cables": "sh scripts/day-015/fetch.sh && python3 -I scripts/day-015/preview.py"
+    "data:cables": "python3 -I scripts/day-014/build.py && python3 -I scripts/day-014/preview.py",
+    "fetch:cables": "sh scripts/day-014/fetch.sh && python3 -I scripts/day-014/preview.py"
   },
   "dependencies": {
     "react": "18.3.1",

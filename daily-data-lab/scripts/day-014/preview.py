@@ -1,8 +1,8 @@
-"""Day 015 · draws ../assets/img/lab-day-015.svg (night) and lab-day-015-light.svg (light), 792 x 346, from day-014.json:
+"""Day 014 · draws ../assets/img/lab-day-014.svg (night) and lab-day-014-light.svg (light), 792 x 346, from day-014.json:
 an Equal Earth map shaded by OSM landing points of international cables, and TeleGeography's published totals."""
 import json, math, pathlib
 
-D = json.load(open("data/day-015-submarine-cables-osm/day-015.json"))
+D = json.load(open("data/day-014-submarine-cables/day-014.json"))
 OUT = pathlib.Path("../assets/img")
 A1, A2, A3, A4, M = 1.340264, -0.081106, 0.000893, 0.003796, math.sqrt(3) / 2
 
@@ -34,7 +34,7 @@ for suffix, T in THEMES.items():
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 346" role="img" aria-label="{last[1]} submarine cable systems on TeleGeography\'s {last[0]} map; OpenStreetMap maps {intl} international cables">',
          f'<defs><radialGradient id="bg" cx="25%" cy="0%" r="95%"><stop offset="0" stop-color="{T["bg0"]}"/><stop offset="1" stop-color="{T["bg1"]}"/></radialGradient></defs>',
          '<rect width="792" height="346" fill="url(#bg)"/>',
-         f'<text x="28" y="40" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2" fill="{T["eyebrow"]}">DAY 015 · OPENSTREETMAP · TELEGEOGRAPHY · SUBMARINE CABLES</text>',
+         f'<text x="28" y="40" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2" fill="{T["eyebrow"]}">DAY 014 · OPENSTREETMAP · TELEGEOGRAPHY · SUBMARINE CABLES</text>',
          f'<text x="28" y="68" font-family="Instrument Serif, Georgia, serif" font-size="24" fill="{T["ink"]}">{last[1]} cable systems, and where OSM sees them land</text>',
          f'<text x="28" y="88" font-family="Inter, sans-serif" font-size="11" fill="{T["ink2"]}">TeleGeography {last[0]}: {last[1]} systems, {last[2]:,} landing stations · OSM maps {intl} international cables (≈ {round(100 * intl / last[1])}%)</text>']
     pts = [f"{sx(ee(180, la)[0]):.1f},{sy(ee(180, la)[1]):.1f}" for la in range(-90, 91, 5)] + [f"{sx(ee(-180, la)[0]):.1f},{sy(ee(-180, la)[1]):.1f}" for la in range(90, -91, -5)]
@@ -67,5 +67,5 @@ for suffix, T in THEMES.items():
         x = 268 + i * 46
         o.append(f'<rect x="{x}" y="326" width="10" height="10" rx="2" fill="{T["c"][i]}"/><text x="{x + 14}" y="334" font-family="JetBrains Mono, monospace" font-size="8.5" fill="{T["axis"]}">{lab}</text>')
     o.append("</svg>")
-    (OUT / f"lab-day-015{suffix}.svg").write_text("\n".join(o))
-    print("wrote", OUT / f"lab-day-015{suffix}.svg")
+    (OUT / f"lab-day-014{suffix}.svg").write_text("\n".join(o))
+    print("wrote", OUT / f"lab-day-014{suffix}.svg")

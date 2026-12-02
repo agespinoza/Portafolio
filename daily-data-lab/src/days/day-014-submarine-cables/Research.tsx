@@ -1,4 +1,4 @@
-// Day 015 research questions, quality panel, sources, and references (shared layout in ../Research.tsx).
+// Day 014 research questions, quality panel, sources, and references (shared layout in ../Research.tsx).
 // Checked on 2026-12-02: DOIs 10.1215/9780822376224 (Starosielski 2015, Duke University Press) and 10.1145/3286062.3286074
 // (Bischof, Fontugne & Bustamante 2018, HotNets-XVII) resolve at doi.org and match Crossref. Bischof et al.'s abstract was
 // read: hundreds of cables over 1 million km, and a case for studying the submarine network instead of treating it as a
@@ -53,7 +53,7 @@ export const EN_RESEARCH: Record<string, string> = {
   limTg: "totals only; dataset licensed", limOsm: "volunteer-mapped, Europe-heavy", limWb: "survey and model mix; 2019–2024", limNe: "1:50m coast, disputed areas", limWd: "only linked items", limCarter: "one database, pre-2007", limEv: "secondary reports",
   useTg: "used: KPIs, growth line", useOsm: "used: map, ranks, histogram, table", useWb: "used: filter, scatter, table", useNe: "used: landing assignment, map", useWd: "used: years in service", useCarter: "used: donut, question 3", useEv: "used: timeline", useBooks: "used: questions 2 and 5",
 };
-const tr = makeTr("cablesOsmResearch", MESSAGES_RESEARCH) as (language: string, key: string, fallback: string, values?: V) => string;
+const tr = makeTr("cablesResearch", MESSAGES_RESEARCH) as (language: string, key: string, fallback: string, values?: V) => string;
 const T = (language: string, key: string, values?: V) => tr(language, key, EN_RESEARCH[key], values);
 
 export function CablesQuestions({ v, language }: { v: V; language: string }) {

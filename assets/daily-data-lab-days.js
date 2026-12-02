@@ -184,26 +184,12 @@ export const DAILY_DATA_LAB_DAYS = [
     date: "2026-12-01",
     title: "How are the world's countries connected by submarine cables, and what breaks them?",
     summary:
-      "TeleGeography's published totals show 694 submarine cable systems and 1,893 landing stations in 2026, up from 366 and 1,006 in 2018. World Bank data on people online by country and region, and two documented disruptions: Tonga's 2022 volcanic eruption and the 2024 Red Sea cable damage.",
-    topic: "Infrastructure",
-    tags: ["React", "TypeScript", "TeleGeography", "World Bank", "Submarine cables"],
-    source: "TeleGeography 2026 Global Submarine Cable Map (published totals), World Bank API, APNIC, Cloudflare",
-    preview: "assets/img/lab-day-014.svg",
-    previewLight: "assets/img/lab-day-014-light.svg",
-    previewAlt: "Preview: bar chart of TeleGeography's published totals, 366 to 694 cable systems and 1,006 to 1,893 landing stations between 2018 and 2026.",
-  },
-  {
-    day: 15,
-    slug: "submarine-cables-osm",
-    date: "2026-12-02",
-    title: "Where do submarine cables land, which countries hang on one or two, and what breaks them?",
-    summary:
       "TeleGeography's published totals show 694 cable systems and 1,893 landing stations in 2026, up from 366 and 1,006 in 2018. OpenStreetMap maps 95 international cables, about 14% of that count: a static map of where they land, the countries on one or two cables, their lengths and years in service, World Bank internet use, the causes of 2,162 recorded faults and two documented disruptions.",
     topic: "Infrastructure",
     tags: ["React", "TypeScript", "OpenStreetMap", "TeleGeography", "World Bank", "Submarine cables"],
     source: "TeleGeography (published totals), OpenStreetMap via Overpass (ODbL), World Bank API, Natural Earth, Wikidata, Carter et al. 2009, APNIC, Cloudflare",
-    preview: "assets/img/lab-day-015.svg",
-    previewLight: "assets/img/lab-day-015-light.svg",
+    preview: "assets/img/lab-day-014.svg",
+    previewLight: "assets/img/lab-day-014-light.svg",
     previewAlt: "Preview: world map shaded by OpenStreetMap landing points of international cables, next to TeleGeography's totals of cable systems, 285 in 2014 to 694 in 2026, and landing stations, 1,006 in 2018 to 1,893 in 2026.",
   },
 ];

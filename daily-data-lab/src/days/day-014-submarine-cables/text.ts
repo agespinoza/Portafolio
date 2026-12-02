@@ -12,3 +12,5 @@ export const tr = (language: string, key: string, fallback: string, values?: Val
 export const num = (v: number, language: string, digits = 0) =>
   v.toLocaleString(localeFor(language), { maximumFractionDigits: digits, minimumFractionDigits: digits });
 export const pc = (v: number, language: string, digits = 0) => `${num(v, language, digits)}%`;
+export const fmtDate = (iso: string, language: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString(localeFor(language), { dateStyle: "medium" });

@@ -15,7 +15,6 @@ import { D011 } from "./d011";
 import { D012 } from "./d012";
 import { D013 } from "./d013";
 import { D014 } from "./d014";
-import { D015 } from "./d015";
 import { REFS as R001 } from "../days/day-001-border/Research";
 import { REFS as R002 } from "../days/day-002-glowworms/Research";
 import { REFS as R003 } from "../days/day-003-light-pillars/LightPillarsDay";
@@ -30,13 +29,12 @@ import { REFS as R011 } from "../days/day-011-spices/Research";
 import { REFS as R012 } from "../days/day-012-birds/Research";
 import { REFS as R013 } from "../days/day-013-scripts/Research";
 import { REFS as R014 } from "../days/day-014-submarine-cables/SubmarineCablesDay";
-import { REFS as R015 } from "../days/day-015-submarine-cables-osm/Research";
 
 export const ARTICLES: Record<string, ArticleSet> = {
   "border-wait-times": D001, "waitomo-glowworms": D002, "light-pillars": D003, "abraham-lake": D004,
-  "endangered-languages": D005, "food-waste": D006, "space-debris": D007, "seed-banks": D008, longevity: D009, "dark-skies": D010, spices: D011, "bird-flyways": D012, "writing-systems": D013, "submarine-cables": D014, "submarine-cables-osm": D015,
+  "endangered-languages": D005, "food-waste": D006, "space-debris": D007, "seed-banks": D008, longevity: D009, "dark-skies": D010, spices: D011, "bird-flyways": D012, "writing-systems": D013, "submarine-cables": D014,
 };
 export const REFERENCES: Record<string, { text: string; doi?: string; url?: string }[]> = {
   "border-wait-times": R001, "waitomo-glowworms": R002, "light-pillars": R003, "abraham-lake": R004,
-  "endangered-languages": R005, "food-waste": R006, "space-debris": R007, "seed-banks": R008, longevity: R009, "dark-skies": R010, spices: R011, "bird-flyways": R012, "writing-systems": R013, "submarine-cables": R014, "submarine-cables-osm": R015,
+  "endangered-languages": R005, "food-waste": R006, "space-debris": R007, "seed-banks": R008, longevity: R009, "dark-skies": R010, spices: R011, "bird-flyways": R012, "writing-systems": R013, "submarine-cables": R014,
 };

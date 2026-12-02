@@ -15,7 +15,7 @@ import { BLUE_ZONES, COUNTRIES as LONG_COUNTRIES, RECORD, REGIONS as LONG_REGION
 import { COUNTRIES as SKY_COUNTRIES, GAN, PLACES as SKY_PLACES, WORLD as SKY_WORLD, bands as skyBands, people as skyPeople } from "./days/day-010-dark-skies/data";
 import { BY_ISO as SP_ISO, CHECKS as SP_CHECKS, COUNTRIES as SP_COUNTRIES, EVENTS as SP_EVENTS, FLOWS as SP_FLOWS, FLOW_YEARS as SP_FLOW_YEARS, PROD as SP_PROD, PROD_FLAG as SP_FLAG, SPICES as SP_SPICES, TRADE as SP_TRADE, WORLD as SP_WORLD, YEARS as SP_YEARS, yi as spYi } from "./days/day-011-spices/data";
 import { CELL_FLYWAY as BD_CELL_FW, DATASETS as BD_DATASETS, EFFORT as BD_EFFORT, LIT as BD_LIT, SPECIES as BD_SPECIES, cellCentre as bdCentre, cellsFor as bdCellsFor } from "./days/day-012-birds/data";
-import { CABLES as SC_CABLES, CHECKS as SC_CHECKS, COUNTRIES as SC_COUNTRIES, EVENTS as SC_EVENTS, FAULTS as SC_FAULTS, OSM_BASE as SC_OSM, TG as SC_TG, TG_ROWS as SC_TG_ROWS } from "./days/day-015-submarine-cables-osm/data";
+import { CABLES as SC_CABLES, CHECKS as SC_CHECKS, COUNTRIES as SC_COUNTRIES, EVENTS as SC_EVENTS, FAULTS as SC_FAULTS, OSM_BASE as SC_OSM, TG as SC_TG, TG_ROWS as SC_TG_ROWS } from "./days/day-014-submarine-cables/data";
 import { BY_VERSION as WS_VERSIONS, CHECKS as WS_CHECKS, CLDR_TOP as WS_CLDR, SCRIPTS as WS_SCRIPTS, VERSIONS as WS_V } from "./days/day-013-scripts/data";
 import { CENTRES, COUNTRIES as SEED_COUNTRIES, CROPS_BY_CONTINENT, CUMULATIVE, DEPOSITORS, EVENTS, GENERA, ORIGIN, TREND as SEED_TREND, WIEWS_CENTRES, backupShare } from "./days/day-008-seed-banks/data";
 
@@ -222,7 +222,7 @@ export const EXPORTS: Record<string, () => Sheet[]> = {
     sheet("CLDR top languages", ["Language", "Script (ISO 15924)", "Readers (CLDR estimate)"], WS_CLDR.map((r) => [r[0], r[1], r[2]])),
     sheet("Checks", ["Check", "Value"], [["Unicode version", WS_V.unicode], ["CLDR version", WS_V.cldr], ...Object.entries(WS_CHECKS).map(([k, v]) => [k, v])]),
   ],
-  "submarine-cables-osm": () => [
+  "submarine-cables": () => [
     sheet("Countries", ["ISO3", "Country", "World Bank region", "International cables (OSM)", "Their landing points (OSM)", "Cables (OSM, all)", "Landing points (OSM, all)",
       "Individuals using the Internet (%)", "Internet year", "Population", "Population year"],
       SC_COUNTRIES.map((c) => [c.iso, c.country, c.region ?? "", c.osmCablesIntl, c.osmLandingsIntl, c.osmCables, c.osmLandings, c.internetUsers, c.usersYear, c.population, c.popYear])),
