@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { DAILY_DATA_LAB_DAYS } from "../assets/daily-data-lab-days.js";
-import { articleUrl, studyUrl } from "./share-url.js";
+import { studyUrl } from "./share-url.js";
 
 // Logo card (1200 × 630) used when an article is shared on LinkedIn, and as the fallback for studies.
 const SHARE_CARD = "assets/img/share-card.png";
@@ -95,14 +95,6 @@ export const socialPages = {
         canonical: studyUrl(day.slug), title: day.title, summary: day.summary,
         image: hasPreview ? socialImage : SHARE_CARD, imageAlt: hasPreview ? day.previewAlt : SHARE_CARD_ALT,
         destination: `../index.html#/day/${day.day}`, link: "Open the interactive study in Daily Data Lab",
-      }) });
-
-      const article = `./src/articles/d${String(day.day).padStart(3, "0")}.ts`;
-      if (!existsSync(new URL(article, import.meta.url))) continue;
-      this.emitFile({ type: "asset", fileName: `studies/${day.slug}-article.html`, source: sharePage({
-        canonical: articleUrl(day.slug), title: `${day.title} | Research article`, summary: day.summary,
-        image: SHARE_CARD, imageAlt: SHARE_CARD_ALT, published: day.date,
-        destination: `../index.html#/day/${day.day}/article`, link: "Read the research article in Daily Data Lab",
       }) });
     }
   },

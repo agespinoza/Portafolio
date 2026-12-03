@@ -9,7 +9,6 @@ const iconPaths = {
   next: "m12 6 6 6-6 6 M5 12h13",
   share: "M12 15V3m-4 4 4-4 4 4 M7 10H5v10h14V10h-2",
   link: "m10 13 4-4 M8 15l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0 M16 9l1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0",
-  article: "M7 3h7l4 4v14H7z M14 3v4h4 M10 11h5 M10 15h5 M10 19h3",
   folder: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
 };
 

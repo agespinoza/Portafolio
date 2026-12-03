@@ -20,14 +20,6 @@ One small, interactive data visualization a day, each on a different everyday to
 | 014 | Infrastructure | [How are the world's countries connected by submarine cables, and what breaks them?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/14) | [TeleGeography](https://resources.telegeography.com/submarine-cables-over-time-through-the-years) (published totals only), [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass (ODbL), [World Bank](https://data.worldbank.org/indicator/IT.NET.USER.ZS) (CC BY 4.0), [Natural Earth](https://github.com/nvkelso/natural-earth-vector), [Wikidata](https://www.wikidata.org/) (CC0), [Carter et al. 2009](https://digitallibrary.un.org/record/681380) |
 | 015 | Water | [How much water is hidden in what we eat and wear, and how much does each country consume?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/15) | Mekonnen & Hoekstra on [4TU.ResearchData](https://doi.org/10.4121/uuid:dc22b665-8c86-4ab4-b3ed-d4eb084b4c6e) (Reports 47, 48, 50; attribution, non-commercial), [World Bank WDI](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) (CC BY 4.0) |
 
-## Data downloads
-
-Each day page has a **Data in Excel** button (in the header and at the end of the study). It builds an .xlsx in the visitor's browser from the data the page uses: one sheet per table with every row, typed columns, filters and frozen headers, plus a first sheet in the visitor's language with the study, links and sources. The tables come from [`src/exports.ts`](src/exports.ts) and the file is written by [`src/xlsx.ts`](src/xlsx.ts), a small writer with no library. Nothing is stored in the repository, so the download always matches the page and costs nothing to keep as the lab grows.
-
-## Research articles
-
-Each day also has a research article at `#/day/N/article` (linked from the day header), in all seven languages. It has an abstract, keywords, numbered sections (introduction, data and methods, results with a figure, discussion, limitations, conclusion), data and code availability, a citation with BibTeX, and the day's DOI-checked references. The text lives in [`src/articles/`](src/articles/) and the page prints cleanly to PDF.
-
 ## Day 001: When is the best time to cross from Mexicali?
 
 The page shows northbound wait times at the Calexico West and Calexico East ports of entry:
@@ -169,7 +161,7 @@ Every seed sample in the Svalbard Global Seed Vault (1,417,961 from 135 genebank
 
 - [x] Seed Portal exports and FAO WIEWS → DuckDB → day-008.json, reconciled with NordGen and seedvault.no (#31)
 - [x] Dashboard: 5 KPIs, holdings line, every opening, top 20 depositors and crops, origin donut, every country with its Svalbard backup, international centres, WIEWS trend, crop Pareto, new depositors per year, sortable country table, family mode, attribution (#32)
-- [x] Research blocks with DOI-checked references, translations, research article, Excel export, previews, cross-day insight (#33)
+- [x] Research blocks with DOI-checked references, translations, previews, cross-day insight (#33)
 
 ### Follow-up ideas
 
@@ -192,7 +184,7 @@ Life expectancy (UN WPP 2024) and healthy life expectancy (WHO GHO, with 95% unc
 
 - [x] UN WPP 2024, WHO GHO and World Bank → DuckDB → day-009.json, checked against the published world figures (#34)
 - [x] Dashboard: 5 KPIs, HALE with uncertainty, healthy vs less-healthy years, female − male gap, e0 since 1950 with the record line, centenarians, regions, Preston curve, health spending, blue zones with the debate, sortable table, family mode, attribution (#35)
-- [x] Research blocks with DOI-checked references, translations, research article, Excel export, previews, cross-day insight (#36)
+- [x] Research blocks with DOI-checked references, translations, previews, cross-day insight (#36)
 
 ### Follow-up ideas
 
@@ -215,7 +207,7 @@ The share of people and land under each of Falchi's six sky-brightness levels in
 
 - [x] Falchi Table 2, Globe at Night, Wikidata places and World Bank → DuckDB → Parquet + day-010.json, checked against the paper (#37)
 - [x] Dashboard: 8 KPIs, sky map with places and reports, people/land by brightness, star loss, simulator, satellites vs eyes, certifications, types, protected ≠ dark, Arizona–Sonora, ranking, profiles, family facts, attribution (#38)
-- [x] Research blocks with DOI-checked references, translations, research article, Excel export, previews, cross-day insight (#39)
+- [x] Research blocks with DOI-checked references, translations, previews, cross-day insight (#39)
 
 ### Sprint 2
 
@@ -248,7 +240,7 @@ Production and trade of eight FAOSTAT spice groups (pepper, dry chillies, ginger
 
 - [x] Detailed trade matrix → fact_flows (2000, 2010, 2024) → flow map with top-50 arcs and country profiles (#43)
 - [x] Historical Spice Route layer and cited timeline (#44)
-- [x] Research blocks with DOI-checked references, translations, research article, Excel export, previews, cross-day insight (#45)
+- [x] Research blocks with DOI-checked references, translations, previews, cross-day insight (#45)
 
 ### Follow-up ideas
 
@@ -271,7 +263,7 @@ Twenty-five migratory bird species mapped month by month from 37,088,607 open-li
 
 - [x] GBIF species, IUCN category, monthly occurrence → H3 res 3 with DuckDB; Sonora–Arizona matrix (#46)
 - [x] Dashboard: 8 KPIs, migration map with play/pause, track panel, IUCN donut, flyway-region and threat bars, Sonora–Arizona heatmap, ranking, profiles, Day 010 link (#47)
-- [x] Research blocks, translations, research article, Excel export, previews, cross-day insight (#48)
+- [x] Research blocks, translations, previews, cross-day insight (#48)
 
 ### Sprint 2
 
@@ -299,7 +291,7 @@ All 175 scripts of Unicode 18.0 (172,808 characters) plus 14 unencoded historic 
 
 - [x] Writing systems data pipeline with DuckDB and release-note checks (#51)
 - [x] Dashboard: type filter, 5 KPIs, glyph samples, donuts, top-20 bars, Unicode step line and per-version bars, timeline, region bars, sortable table (#52)
-- [x] Research blocks, translations, research article, Excel export, previews, cross-day insight (#53)
+- [x] Research blocks, translations, previews, cross-day insight (#53)
 
 ### Follow-up ideas
 
@@ -338,7 +330,7 @@ The water footprint of 46 everyday products (litres per kilo, green / blue / gre
 
 - [x] Water footprint data pipeline: 4TU + World Bank → parse.py → DuckDB → day-015.json (#54)
 - [x] Dashboard: category and region filters, 5 KPIs, 9 charts, sortable table, family mode (#55)
-- [x] Research blocks, translations, research article, Excel export, previews, cross-day insight (#56)
+- [x] Research blocks, translations, previews, cross-day insight (#56)
 
 ### Follow-up ideas
 

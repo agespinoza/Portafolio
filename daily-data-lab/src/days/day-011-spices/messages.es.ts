@@ -72,7 +72,7 @@ export const ES: Record<string, string> = {
   flowReadout: "{from} → {to}, {y}: {usd} · {t} (reportado por el importador)", mapAria: "Mayores flujos bilaterales de especias, del exportador al importador",
   nodeReadout: "{c}: exporta {x} e importa {m} dentro de estos {n} flujos. Haz clic para ver su perfil.",
   legendExporter: "Sobre todo exportador (tamaño: valor en estos flujos)", legendImporter: "Sobre todo importador",
-  legendArc: "Flujo, curvado a la izquierda del exportador al importador (ancho: US$)", legendRoute: "Ruta histórica (esquemática) y lugares",
+  legendArc: "Flujo del exportador al importador (ancho: US$)", legendRoute: "Ruta histórica (esquemática) y lugares",
   mapHint: "Pasa el cursor o enfoca un arco o un país; haz clic en un país para abrir su perfil.",
   h_seasia: "El clavo, la pimienta, el café y el azúcar fueron los productos del Sudeste Asiático que dominaron las exportaciones de la región a largo plazo; Bulbeck, Reid, Tan y Wu reunieron series de exportación de cada uno para mostrar un historial dinámico de auges y caídas.",
   h_zheng: "La armada del almirante Zheng He invadió Sri Lanka en 1411 e intimidó a los gobernantes de Calicut, en la costa occidental de la India; otras tres expediciones llegaron al océano Índico entre 1414 y 1422.",

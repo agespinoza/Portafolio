@@ -72,7 +72,7 @@ export const FR: Record<string, string> = {
   flowReadout: "{from} → {to}, {y} : {usd} · {t} (déclaré par l'importateur)", mapAria: "Plus grands flux bilatéraux d'épices, de l'exportateur à l'importateur",
   nodeReadout: "{c} : exporte {x} et importe {m} dans ces {n} flux. Cliquez pour son profil.",
   legendExporter: "Surtout exportateur (taille : valeur dans ces flux)", legendImporter: "Surtout importateur",
-  legendArc: "Flux, courbé vers la gauche de l'exportateur à l'importateur (largeur : US$)", legendRoute: "Route historique (schématique) et lieux",
+  legendArc: "Flux de l'exportateur vers l'importateur (largeur : US$)", legendRoute: "Route historique (schématique) et lieux",
   mapHint: "Survolez ou sélectionnez un arc ou un pays ; cliquez sur un pays pour ouvrir son profil.",
   h_seasia: "Le clou de girofle, le poivre, le café et le sucre sont les produits d'Asie du Sud-Est qui ont dominé les exportations de la région sur le long terme ; Bulbeck, Reid, Tan et Wu ont compilé des séries d'exportation pour chacun, révélant une histoire dynamique d'essors et de déclins.",
   h_zheng: "L'armada de l'amiral Zheng He envahit Sri Lanka en 1411 et intimida les souverains de Calicut, sur la côte ouest de l'Inde ; trois autres expéditions atteignirent l'océan Indien entre 1414 et 1422.",

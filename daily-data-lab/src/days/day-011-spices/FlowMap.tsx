@@ -6,6 +6,7 @@ import { project } from "../day-003-light-pillars/WorldMap";
 import { LAND_RINGS } from "../day-003-light-pillars/data";
 import { type Flow, type HistoryEvent, type SpiceId, BY_ISO, COLOR, EVENTS, FLOWS } from "./data";
 import { tr, usd, tonnes, countryName } from "./text";
+import DataGlobe, { type GArc, type GLine, type GPoint, viewOf } from "../globe/DataGlobe";
 
 export const VIEWS: { id: string; key: string; label: string; box: [number, number, number, number] }[] = [
   { id: "world", key: "viewWorld", label: "World", box: [-180, -58, 180, 80] },
@@ -76,9 +77,42 @@ export default function FlowMap({ spice, year, view, history, event, onEvent, co
   const events: HistoryEvent[] = history ? EVENTS : [];
   const readFlow = (f: Flow) => tr(language, "flowReadout", "{from} → {to}, {y}: {usd} · {t} (reported by the importer)", { from: cName(f[1], language), to: cName(f[0], language), y: year, usd: usd(f[3], language), t: tonnes(f[2], language) });
   const sorted = [...flows].sort((a, b) => (a[3] ?? 0) - (b[3] ?? 0));
+  const ll = (iso3: string): [number, number] | null => { const c = BY_ISO.get(iso3); return c && c.lat != null && c.lon != null ? [c.lon, c.lat] : null; };
+  const globe = useMemo(() => {
+    const arcs: GArc[] = [], points: GPoint[] = [], lines: GLine[] = [], text = new Map<string, string>();
+    sorted.forEach((f, i) => {
+      const a = ll(f[1]), b = ll(f[0]);
+      if (!a || !b) return;
+      const id = `f:${i}`, on = !country || f[0] === country || f[1] === country;
+      text.set(id, readFlow(f));
+      arcs.push({ id, from: a, to: b, color: COLOR[spice], width: Math.sqrt((f[3] ?? 0) / maxUsd), dim: !on });
+    });
+    for (const n of nodes) {
+      const p = ll(n.iso3)!, id = `n:${n.iso3}`;
+      text.set(id, tr(language, "nodeReadout", "{c}: exports {x} and imports {m} within these {n} flows. Click for its profile.", { c: cName(n.iso3, language), x: usd(n.exp, language), m: usd(n.imp, language), n: flows.length }));
+      points.push({ id, lon: p[0], lat: p[1], color: COLOR[spice], ring: n.exp < n.imp, size: 2.2 + 4.5 * Math.sqrt(Math.max(n.exp, n.imp) / maxNode) });
+    }
+    for (const e of events) {
+      if (e.route.length > 1) lines.push({ id: `r:${e.id}`, coords: e.route as [number, number][], color: "var(--sp-route)", dashed: true, opacity: event === e.id ? 1 : 0.7 });
+      e.places.forEach(([lon, lat, name], k) => {
+        const id = `p:${e.id}:${k}`;
+        text.set(id, `${e.when} · ${name}: ${tr(language, `h_${e.id}`, e.text)}`);
+        points.push({ id, lon, lat, color: "var(--sp-route)", size: event === e.id ? 4.5 : 3 });
+      });
+    }
+    return { arcs, points, lines, text };
+  }, [flows, spice, year, country, history, event, language]);
   return (
     <figure className="chart sp-map">
-      <svg viewBox={viewBox(box)} role="group" aria-label={tr(language, "mapAria", "Largest bilateral spice flows, exporter to importer")}>
+      <DataGlobe arcs={globe.arcs} points={globe.points} lines={globe.lines} selected={country ? `n:${country}` : null}
+        view={viewOf(box, { lon: 75, lat: 18, dist: 3.25 })} ariaLabel={tr(language, "mapAria", "Largest bilateral spice flows, exporter to importer")}
+        onHover={(h) => setHover(h ? globe.text.get(String(h.id)) ?? "" : "")}
+        onPick={(h) => {
+          const id = String(h.id);
+          if (id.startsWith("n:")) onCountry(id.slice(2));
+          else if (id.startsWith("p:")) onEvent(id.split(":")[1]);
+        }}
+        fallback={<svg viewBox={viewBox(box)} role="group" aria-label={tr(language, "mapAria", "Largest bilateral spice flows, exporter to importer")}>
         <path d={OUTLINE} className="sp-ocean" />
         <path d={LAND} className="sp-land" />
         {sorted.map((f, i) => {
@@ -117,11 +151,11 @@ export default function FlowMap({ spice, year, view, history, event, onEvent, co
             </g>
           );
         }))}
-      </svg>
+      </svg>} />
       <figcaption className="legend">
         <span><i style={{ background: COLOR[spice] }} />{tr(language, "legendExporter", "Mainly exporter (size: value in these flows)")}</span>
         <span><i className="sp-key-ring" style={{ borderColor: COLOR[spice] }} />{tr(language, "legendImporter", "Mainly importer")}</span>
-        <span><i className="sp-key-arc" style={{ background: COLOR[spice] }} />{tr(language, "legendArc", "Flow, bending left from exporter to importer (width: US$)")}</span>
+        <span><i className="sp-key-arc" style={{ background: COLOR[spice] }} />{tr(language, "legendArc", "Flow from exporter to importer (width: US$)")}</span>
         {history && <span><i className="sp-key-route" />{tr(language, "legendRoute", "Historical route (schematic) and places")}</span>}
       </figcaption>
       <p className="readout" aria-live="polite">{hover || tr(language, "mapHint", "Hover or focus an arc or a country; click a country to open its profile.")}</p>

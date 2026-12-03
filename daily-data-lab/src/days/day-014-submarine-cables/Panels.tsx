@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { project } from "../day-003-light-pillars/WorldMap";
 import { type Country, type Event, SHAPES, BY_ISO } from "./data";
 import { tr, num, pc, fmtDate } from "./text";
+import DataGlobe, { type GArea, type LonLat } from "../globe/DataGlobe";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -37,15 +38,19 @@ export function Choropleth({ value, inScope, ariaLabel, hint, legend, language }
       : tr(language, "mapNoData", "{iso}: no data", { iso });
     return { iso, d: paths[iso], cls: classOf(v), on: c ? inScope(c) : false, readout };
   }), [value, inScope, language]);
+  const areas = useMemo<GArea[]>(() => shapes.map((s) => ({
+    id: s.iso, rings: SHAPES[s.iso] as LonLat[][], color: `var(--sc-${s.cls})`, opacity: s.on ? 0.95 : 0.25, label: s.readout,
+  })), [shapes]);
   return (
     <figure className="chart sc-map">
-      <svg viewBox={`${-W} ${-H} ${2 * W} ${2 * H}`} role="group" aria-label={ariaLabel}>
+      <DataGlobe areas={areas} ariaLabel={ariaLabel} onHover={(h) => setHover(h?.label ?? "")}
+        fallback={<svg viewBox={`${-W} ${-H} ${2 * W} ${2 * H}`} role="group" aria-label={ariaLabel}>
         <path d={outline} className="sc-map__sea" />
         {shapes.map((s) => (
           <path key={s.iso} d={s.d} className={`sc-map__c sc-c${s.cls}${s.on ? "" : " sc-map__c--off"}`} tabIndex={s.cls > 0 ? 0 : -1} role="img" aria-label={s.readout}
             onMouseEnter={() => setHover(s.readout)} onMouseLeave={() => setHover("")} onFocus={() => setHover(s.readout)} onBlur={() => setHover("")} />
         ))}
-      </svg>
+      </svg>} />
       <figcaption className="legend">
         {legend.map((l, i) => <span key={l}><i className={`sc-c${i}`} />{l}</span>)}
       </figcaption>

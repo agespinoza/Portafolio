@@ -6,6 +6,7 @@ import { project, VIEWS as LP_VIEWS } from "../day-003-light-pillars/WorldMap";
 import { LAND_RINGS } from "../day-003-light-pillars/data";
 import { type Place, type PlaceType, GAN, IMG, RASTER, TYPE_COLOR, bandOf, BANDS, aboveNatural } from "./data";
 import { tr, num } from "./text";
+import DataGlobe, { type GImage, type GLabel, type GLine, type GPoint, type Hit, viewOf } from "../globe/DataGlobe";
 
 export const VIEWS = [
   ...LP_VIEWS.filter((v) => v.id !== "asia"),
@@ -54,6 +55,16 @@ const CITIES: { name: string; lon: number; lat: number; check?: string }[] = [
   { name: "Flagstaff", lon: -111.65, lat: 35.2 }, { name: "Las Vegas", lon: -115.14, lat: 36.17 }, { name: "Mexicali", lon: -115.45, lat: 32.62 },
 ];
 
+/** The atlas images on the globe: the world image is in Equal Earth and is reprojected; Arizona–Sonora is plate carrée. */
+const GLOBE_IMAGES: GImage[] = [
+  { id: "world", src: IMG.world, bbox: [-180, -90, 180, 90], reproject: (lon, lat) => {
+    const [x, y] = project(lon, lat), W0 = RASTER.world;
+    return [(x - W0.x) / W0.w, (y - W0.y) / W0.h];
+  } },
+  { id: "azson", src: IMG.azson, bbox: [AZ.west, AZ.south, AZ.east, AZ.north] },
+];
+const GLOBE_BORDER: GLine[] = [{ id: "border", coords: BORDER, color: "#e9eef5", dashed: true, opacity: 0.8 }];
+
 /** Colour of a Globe at Night cell by median limiting magnitude: bright skies warm, dark skies pale blue. */
 const lmColor = (m: number) => (m <= 2 ? "#f08a4b" : m <= 3 ? "#f4d35e" : m <= 4 ? "#6fcf97" : m <= 5 ? "#7fd3e3" : "#d9e8ff");
 
@@ -76,10 +87,33 @@ export default function SkyMap({ places, view, layers, selected, onSelect, langu
   const cellR = isAz ? 2.6 : 1.1 / zoom;
   const W0 = RASTER.world;
   const shown = places.filter((p) => p.lat != null && p.lon != null && inBox(p.lon, p.lat));
+  const byId = useMemo(() => new Map(shown.map((p) => [p.id, p])), [shown]);
+  const points = useMemo<GPoint[]>(() => [
+    ...(layers.gan ? cells.filter(([lo, la]) => inBox(lo, la)).map(([lo, la, k, m]) => ({ id: `g:${lo}:${la}:${k}:${m}`, lon: lo, lat: la, color: lmColor(m), size: isAz ? 2.6 : 1.5 })) : []),
+    ...(layers.places ? shown.map((p) => ({ id: p.id, lon: p.lon!, lat: p.lat!, color: TYPE_COLOR[p.type], size: isAz ? 5 : 3.6 })) : []),
+  ], [layers.gan, layers.places, shown, isAz]);
+  const labels = useMemo<GLabel[]>(() => (isAz ? CITIES.map((c) => {
+    const v = c.check ? RASTER.checks[c.check] : null;
+    return { lon: c.lon, lat: c.lat, text: `${c.name}${v != null ? ` · ${num(v * 1000, language, 0)} μcd/m²` : ""}` };
+  }) : []), [isAz, language]);
+  const images = useMemo(() => (layers.atlas ? GLOBE_IMAGES : []), [layers.atlas]);
+  const readHit = (h: Hit | null) => {
+    if (!h) return "";
+    const p = byId.get(String(h.id));
+    if (p) return placeText(p);
+    const [, lo, la, k, m] = String(h.id).split(":").map(Number);
+    return tr(language, "cellReadout", "Globe at Night, {lat}°, {lon}°: {k} observations, median limiting magnitude {m}", { lat: num(la, language, isAz ? 2 : 1), lon: num(lo, language, isAz ? 2 : 1), k: num(k, language), m: num(m, language, 1) });
+  };
 
   return (
     <div className="lp-map ds-map">
-      <svg viewBox={vb} role="group" preserveAspectRatio="xMidYMid meet"
+      <DataGlobe points={points} images={images} lines={GLOBE_BORDER} labels={labels} selected={selected} view={viewOf(box)} spin={!isAz}
+        ariaLabel={isAz
+          ? tr(language, "azMapAria", "Arizona–Sonora: artificial sky brightness with {n} certified dark-sky places", { n: shown.length })
+          : tr(language, "mapAria", "World map of artificial sky brightness with {n} certified dark-sky places", { n: shown.length })}
+        onHover={(h) => setHover(readHit(h))}
+        onPick={(h) => { if (byId.has(String(h.id))) onSelect(h.id === selected ? null : String(h.id)); }}
+        fallback={<svg viewBox={vb} role="group" preserveAspectRatio="xMidYMid meet"
         aria-label={isAz
           ? tr(language, "azMapAria", "Arizona–Sonora: artificial sky brightness with {n} certified dark-sky places", { n: shown.length })
           : tr(language, "mapAria", "World map of artificial sky brightness with {n} certified dark-sky places", { n: shown.length })}>
@@ -131,7 +165,7 @@ export default function SkyMap({ places, view, layers, selected, onSelect, langu
             </g>
           );
         })}
-      </svg>
+      </svg>} />
       <p className="readout lp-readout" aria-live="polite">
         {hover || tr(language, "mapHover", "Hover, focus or click a place. Colours under the dots are the 2015 atlas: dark blue barely polluted, yellow where the Milky Way is gone, white where eyes cannot adapt to the dark.")}
       </p>

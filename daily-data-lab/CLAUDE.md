@@ -10,6 +10,7 @@ This folder is Alicia's Daily Data Lab: one small, interactive React visualizati
 ## Daily modes
 - **Monday–Thursday = SIMPLE mode:** 8–12 simple charts, one precomputed JSON bundled with the day, top 50–100 entities, and 3 follow-up issues (ideas for later) listed in the day's README.
 - **Friday–Sunday = FULL mode:** in-browser queries (DuckDB-WASM when the data is large), a map, and APIs called on demand.
+- **Maps are always 3-D:** keep the day simple, but every map is the shared globe `src/days/globe/DataGlobe.tsx` (points or columns, animated arcs, lines, filled areas, raster images; regional views tilt so columns stand up). SIMPLE days may include one. Pass the flat SVG map as `fallback` for browsers without WebGL, and keep legends and the readout outside the globe. Days 002–005, 010–012 and 014 use it; Day 007 keeps its own orbital globe.
 - Public data only, with source and license attribution in the day's "Method & sources" footer.
 - Reuse existing components and patterns from earlier days before creating new ones.
 - Keep replies to Alicia short; do not explain the obvious.
@@ -20,8 +21,7 @@ This folder is Alicia's Daily Data Lab: one small, interactive React visualizati
 3. If the source API can fail, bundle a small JSON snapshot in the day folder and import it, so the page still works offline. Add a refresh script in `scripts/` when it helps. Day 001 shows the pattern in `api.js` and `scripts/snapshot.mjs`.
 4. Run `npm run build`. The build writes to `../lab/`, and both `daily-data-lab/` and `lab/` must be committed.
 5. Update the day table in `README.md`. Add preview images at `../assets/img/lab-day-NNN.svg` (night) and `lab-day-NNN-light.svg` (light), 792 × 346, made from the day's real data, and set `preview`, `previewLight`, and `previewAlt` in `../assets/daily-data-lab-days.js`, with `previewAlt`, `title`, `summary`, and `topic` translated under `labDays.<slug>` in `../assets/i18n.js`. The portfolio front page shows the newest day automatically.
-6. Add the day to `EXPORTS` in `src/exports.ts`: return every table the page uses (all rows, typed columns) from the day's data module. The "Data in Excel" button builds the .xlsx in the visitor's browser (`src/xlsx.ts`), so no files are stored in the repository and the download always matches the page. Do not commit generated spreadsheets: a year of daily files would exceed GitHub Pages' 1 GB limit.
-7. Write the day's research article: `src/articles/dNNN.ts` with all seven languages (title, abstract, keywords, numbered sections Introduction, Data and methods, Results, Discussion, Limitations, Conclusion, and a figure caption for the day's preview image). Use only numbers recomputed from the day's data and claims backed by the day's DOI-checked references. Export the day's references as `REFS` from its `Research.tsx` and register both in `src/articles/index.ts`. The article is served at `#/day/N/article` and linked from the day header.
+6. Do not add an Excel download or a research article for new days. Alicia removed both features on 2026-12-02; the day page, its research blocks, and the cross-day insight are enough.
 
 ## Analysis standards
 Treat each day as a small analysis, not only a chart:
@@ -47,7 +47,7 @@ The site has seven languages (`../assets/i18n.js`). Spanish is Mexican Spanish (
 
 ## Design
 - Match the portfolio's visual language: the tokens are in `src/styles.css`. The fonts are Instrument Serif for headings, Inter for text, and JetBrains Mono for labels. Use the paper/ink/teal/copper palette and keep both themes working. Visitors can pick light or dark with the ☀/☾ button (`assets/theme.js`, saved as `ae-theme`), so write dark styles twice: inside `@media (prefers-color-scheme: dark)` with selectors starting `:root:not([data-theme="light"])`, and again with `:root[data-theme="dark"]`. Use CSS variables, not fixed colors, so most rules need no dark copy.
-- Draw charts as hand-built SVG in React with no chart library. Make them accessible: add `role` and `aria-label`, keep cells focusable, and give a text readout on hover or focus.
+- Draw charts as hand-built SVG in React with no chart library (maps are the exception: the shared Three.js globe). Make them accessible: add `role` and `aria-label`, keep cells focusable, and give a text readout on hover or focus.
 - A day page usually includes controls, a row of key numbers, one main chart, one or two supporting charts, a "What the data says" takeaways box, and a "Method & sources" note.
 
 ## Privacy

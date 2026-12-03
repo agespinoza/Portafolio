@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { project } from "../day-003-light-pillars/WorldMap";
+import DataGlobe, { type GPoint } from "../globe/DataGlobe";
 import { LAND_RINGS } from "../day-003-light-pillars/data";
 import { type Lake, type LakeTemp, type Series, type Trend, ABRAHAM_ID, lakeName, dayToDate } from "./data";
 import { tr, fmt1, num, signed } from "./text";
@@ -62,9 +63,19 @@ export function LakeMap({ lakes, trends, ice, metric, selected, onSelect, langua
   const info = hover ?? sel ?? null;
   const t = info ? trends.get(info.id) : undefined;
   const it = info ? ice.get(info.id) : undefined;
+  const byId = useMemo(() => new Map(lakes.map((l) => [l.id, l])), [lakes]);
+  const points = useMemo<GPoint[]>(() => ordered.map((l) => {
+    const tt = trends.get(l.id), lt = ice.get(l.id);
+    const has = metric === "trend" ? !!tt : lt?.iceDays != null;
+    return { id: l.id, lon: l.lon, lat: l.lat, size: Math.min(9, r(l) * 0.85), ring: !has,
+      color: has ? (metric === "trend" ? slopeColor(tt?.slope) : iceColor(lt?.iceDays)) : "var(--ink-3)" };
+  }), [ordered, trends, ice, metric]);
   return (
     <figure className="chart al-map">
-      <svg viewBox={`${X0} ${YN} ${X1 - X0} ${YS - YN}`} role="group"
+      <DataGlobe points={points} selected={selected}
+        ariaLabel={tr(language, "mapAria", "World map of {count} large lakes colored by their winter warming trend", { count: num(lakes.length, language) })}
+        onHover={(h) => setHover(h ? byId.get(Number(h.id)) ?? null : null)} onPick={(h) => onSelect(Number(h.id))}
+        fallback={<svg viewBox={`${X0} ${YN} ${X1 - X0} ${YS - YN}`} role="group"
         aria-label={tr(language, "mapAria", "World map of {count} large lakes colored by their winter warming trend", { count: num(lakes.length, language) })}>
         <path d={LAND} className="al-land" />
         {ordered.map((l) => {
@@ -89,7 +100,7 @@ export function LakeMap({ lakes, trends, ice, metric, selected, onSelect, langua
           const [x, y] = project(sel.lon, sel.lat);
           return <circle cx={x} cy={y} r={r(sel) + 5} className="al-ring" aria-hidden="true" />;
         })()}
-      </svg>
+      </svg>} />
       <p className="readout" aria-live="polite">
         {info ? (
           <><strong>{lakeName(info)}</strong> · {info.country} · {num(Math.round(info.area), language)} km² · {t

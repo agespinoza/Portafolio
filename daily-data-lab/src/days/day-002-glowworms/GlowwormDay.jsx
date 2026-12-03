@@ -10,6 +10,7 @@ import { formatDate, monthNames } from "../locales.js";
 import { makeTr } from "../tr.js";
 import { MESSAGES } from "./messages.js";
 import { GlowQuality, GlowQuestions, GlowSources } from "./Research.tsx";
+import DataGlobe from "../globe/DataGlobe";
 
 const tr = makeTr("glow", MESSAGES);
 
@@ -490,10 +491,37 @@ const MAP_W = Math.ceil(px(178.8)) + 6, MAP_H = Math.ceil(py(-47.4)) + 6;
 const COAST = NZ_RINGS.map((ring) => `M${ring.map(([lon, lat]) => `${px(lon).toFixed(1)},${py(lat).toFixed(1)}`).join("L")}Z`).join("");
 const KM_PER_DEG = 111.32;
 
+const NZ_VIEW = { lon: 173.2, lat: -41.2, dist: 1.27 };
+const NZ_COAST = NZ_RINGS.map((ring, i) => ({ id: `c${i}`, coords: ring, color: "#7fd3e3", closed: true, opacity: 0.75 }));
+const WAITOMO_LABEL = [{ lon: WAITOMO.lon, lat: WAITOMO.lat, text: "Waitomo" }];
+
+/** A circle of `km` around a place, as a lon/lat ring. */
+function kmCircle(c, km) {
+  const out = [];
+  for (let i = 0; i < 72; i++) {
+    const a = (i / 72) * Math.PI * 2;
+    out.push([c.lon + (km / (KM_PER_DEG * Math.cos((c.lat * Math.PI) / 180))) * Math.cos(a), c.lat + (km / KM_PER_DEG) * Math.sin(a)]);
+  }
+  return out;
+}
+
 function NZMap({ bins, region, dist, onHover, language }) {
+  const byKey = useMemo(() => new Map(bins.map((b) => [b.key, b])), [bins]);
+  const points = useMemo(() => {
+    const max = Math.max(1, ...bins.map((b) => b.n));
+    return [
+      ...bins.map((b) => ({ id: b.key, lon: b.lon, lat: b.lat, color: "#5cc2d6", size: 2.2 + Math.sqrt(b.n / max) * 3,
+        height: 0.02 + 0.13 * Math.sqrt(b.n / max), dim: Boolean(region && b.region !== region) })),
+      { id: "waitomo", lon: WAITOMO.lon, lat: WAITOMO.lat, color: "#e3a35f", size: 7, ring: true },
+    ];
+  }, [bins, region]);
+  const lines = useMemo(() => (dist ? [...NZ_COAST, { id: "radius", coords: kmCircle(WAITOMO, dist), color: "#e3a35f", closed: true, dashed: true }] : NZ_COAST), [dist]);
   return (
     <div className="gw-map">
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="group"
+      <DataGlobe points={points} lines={lines} labels={WAITOMO_LABEL} view={NZ_VIEW} spin={false}
+        ariaLabel={tr(language, "mapAria", "Map of New Zealand with {count} clusters of glowworm records", { count: num(bins.length, language) })}
+        onHover={(h) => onHover(h ? byKey.get(h.id) ?? null : null)}
+        fallback={<svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="group"
         aria-label={tr(language, "mapAria", "Map of New Zealand with {count} clusters of glowworm records", { count: num(bins.length, language) })}>
         <defs>
           <filter id="gw-glow" x="-100%" y="-100%" width="300%" height="300%">
@@ -523,7 +551,7 @@ function NZMap({ bins, region, dist, onHover, language }) {
           <circle cx={px(WAITOMO.lon)} cy={py(WAITOMO.lat)} r={11} className="gw-waitomo" />
           <text x={px(WAITOMO.lon) - 16} y={py(WAITOMO.lat) + 4} className="gw-label" textAnchor="end">Waitomo</text>
         </g>
-      </svg>
+      </svg>} />
     </div>
   );
 }

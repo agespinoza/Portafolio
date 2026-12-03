@@ -6,6 +6,7 @@ import {
   AES_LABEL, AES_LEVELS, FAMILIES, GRAMBANK, MACROAREAS, MED_LABEL, aesColor, medColor, totals, wilson,
 } from "./data";
 import { tr, num, pct } from "./text";
+import DataGlobe, { type GPoint } from "../globe/DataGlobe";
 
 const aesName = (a: Aes, language: string) => tr(language, AES_LABEL[a][0], AES_LABEL[a][1]);
 const medName = (m: Med, language: string) => tr(language, MED_LABEL[m][0], MED_LABEL[m][1]);
@@ -50,9 +51,18 @@ export function LanguageMap({ list, colorBy, match, selected, onSelect, language
   const pick = (target: EventTarget) => byCode.get((target as SVGElement).dataset?.code ?? "") ?? null;
   const info = hover ?? selected;
   const sel = selected && selected.lat != null ? project(selected.lon!, selected.lat) : null;
+  const points = useMemo<GPoint[]>(() => [...list].filter((l) => l.lat != null)
+    .sort((a, b) => (colorBy === "aes" ? a.aes - b.aes : b.med - a.med))
+    .map((l) => { const on = match(l); return { id: l.code, lon: l.lon!, lat: l.lat!, size: on ? 2.1 : 1.4, dim: !on, color: colorBy === "aes" ? aesColor(l.aes) : medColor(l.med) }; }),
+  [list, colorBy, match]);
   return (
     <figure className="chart al-map el-map">
-      <svg viewBox={`${X0} ${YN} ${X1 - X0} ${YS - YN}`} role="img"
+      <DataGlobe points={points} selected={selected?.code ?? null}
+        ariaLabel={tr(language, "mapAria", "World map of {count} languages colored by {by}. Use the search box or the tables to reach a language by keyboard.", {
+          count: num(list.length, language), by: colorBy === "aes" ? tr(language, "byAes", "endangerment status") : tr(language, "byMed", "how well they are described"),
+        })}
+        onHover={(h) => setHover(h ? byCode.get(String(h.id)) ?? null : null)} onPick={(h) => onSelect(String(h.id))}
+        fallback={<svg viewBox={`${X0} ${YN} ${X1 - X0} ${YS - YN}`} role="img"
         aria-label={tr(language, "mapAria", "World map of {count} languages colored by {by}. Use the search box or the tables to reach a language by keyboard.", {
           count: num(list.length, language), by: colorBy === "aes" ? tr(language, "byAes", "endangerment status") : tr(language, "byMed", "how well they are described"),
         })}
@@ -61,7 +71,7 @@ export function LanguageMap({ list, colorBy, match, selected, onSelect, language
         <path d={LAND} className="el-land" />
         <Dots list={list} colorBy={colorBy} match={match} />
         {sel && <circle cx={sel[0]} cy={sel[1]} r={5} className="el-ring" aria-hidden="true" />}
-      </svg>
+      </svg>} />
       <figcaption className="legend el-legend">
         {colorBy === "aes"
           ? AES_LEVELS.map((a) => <span key={a}><i style={{ background: aesColor(a) }} />{aesName(a, language)}</span>)

@@ -913,15 +913,6 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .study-share { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: -12px 0 24px; }
 .study-share__status { color: var(--ink-2); font-size: .875rem; }
 
-/* Data downloads (src/exports.ts, src/xlsx.ts) */
-.study-downloads { margin: 40px 0 8px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 16px; }
-.study-downloads:focus { outline: none; }
-.study-downloads:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.study-downloads h2 { margin: 0 0 6px; }
-.study-downloads__lead { margin: 0 0 18px; color: var(--ink-2); max-width: 70ch; }
-.study-downloads__get { margin-top: 2px; }
-.study-downloads__get[disabled] { opacity: .7; cursor: progress; }
-
 @media (max-width: 760px) {
   .archive__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .archive__search { grid-column: 1 / -1; }
@@ -940,6 +931,17 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 @media (max-width: 360px) {
   .archive__filters { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Shared 3-D globe for every map (src/days/globe/DataGlobe.tsx): always a night scene, in both themes. */
+.globe3d { position: relative; height: clamp(340px, 62vw, 580px); border-radius: 12px; overflow: hidden; min-width: 0;
+  background: radial-gradient(ellipse at 50% 45%, #10213d 0%, #070d1c 70%, #04070f 100%); }
+.globe3d__canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.globe3d__canvas:active { cursor: grabbing; }
+.globe3d__canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.globe3d__labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.globe3d__label { position: absolute; left: 0; top: 0; font: 600 11px/1 var(--sans); color: #e9eef5; white-space: nowrap;
+  text-shadow: 0 0 3px #04070f, 0 0 6px #04070f; }
+@media (max-width: 530px) { .globe3d { height: 360px; } }
 
 /* ---------- Day 006 · Food waste ---------- */
 /* Sectors: teal (households) → slate-teal → sand; confidence: deep teal (high) → pale (very low), Eurostat slate.
@@ -1068,40 +1070,6 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 }
 :root[data-theme="dark"] { --sd-c0: #f08a4b; --sd-c1: #f4d35e; --sd-c2: #5cc2d6; --sd-c3: #2f8596; --sd-c4: #c9a26a; --sd-c5: #8390a5; --sd-c6: #4f5b70; --sd-c7: #2f3a4d;
   --sd-r0: #6e4a2e; --sd-r1: #b06a3a; --sd-r2: #f0a06b; --sd-r3: #2f3a4d; }
-
-/* Research articles (#/day/N/article): one readable column, printable. */
-.article { max-width: 760px; padding-bottom: 32px; }
-.article__head { padding: 8px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-.article__head .kicker { margin-top: 20px; flex-wrap: wrap; gap: 6px 10px; }
-.article h1 { font: 400 clamp(1.9rem, 4.6vw, 2.9rem)/1.12 var(--serif); letter-spacing: -.015em; text-align: left; margin: 10px 0 12px; }
-.article__byline { color: var(--ink-3); font-size: .9rem; margin: 0 0 16px; }
-.article__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.article__abstract { padding: 20px 22px; background: var(--hl-bg); border: 1px solid var(--hl-line); border-radius: 12px; margin-bottom: 28px; }
-.article__abstract h2 { font: 600 .8125rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hl-accent); margin: 0 0 8px; }
-.article__abstract p { color: var(--hl-ink); line-height: 1.65; margin: 0 0 10px; }
-.article__keywords { font-size: .875rem; color: var(--hl-ink-2) !important; margin: 0 !important; }
-.article__section { margin-bottom: 26px; }
-.article__section h2 { font: 400 1.6rem/1.2 var(--serif); margin: 0 0 10px; }
-.article__section p { line-height: 1.75; color: var(--ink-2); margin: 0 0 12px; }
-.article__figure { margin: 18px 0 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.article__figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.article__figure figcaption { margin-top: 10px; font-size: .875rem; color: var(--ink-3); line-height: 1.5; }
-.article__figure .art-light { display: none; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .article__figure .art-dark { display: none; } :root:not([data-theme="dark"]) .article__figure .art-light { display: block; } }
-:root[data-theme="light"] .article__figure .art-dark { display: none; }
-:root[data-theme="light"] .article__figure .art-light { display: block; }
-.article__links { padding-left: 1.2em; line-height: 1.8; }
-.article__cite { font-size: .9375rem; }
-.article__bib { overflow-x: auto; padding: 12px 14px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; font: 400 .8125rem/1.5 var(--mono); color: var(--ink-2); margin: 0 0 10px; }
-.article__refs { padding-left: 1.4em; line-height: 1.6; color: var(--ink-2); font-size: .9375rem; }
-.article__refs li { margin-bottom: 8px; overflow-wrap: anywhere; }
-@media print {
-  .topbar, .foot, .skip, .article__actions, .article__section button, .study-share__status { display: none !important; }
-  .article { max-width: none; }
-  .article__abstract { background: none; border: 1px solid #999; }
-  .article a { color: inherit; }
-  .article__figure { break-inside: avoid; }
-}
 
 /* ---------- Day 008 · Seed banks ---------- */
 /* Reuses the Day 006 chart tokens (--fw-*). Origin continents step from deep teal to sand; withdrawals are rust,

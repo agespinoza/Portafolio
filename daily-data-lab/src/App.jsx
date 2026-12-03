@@ -3,8 +3,6 @@ import { LANGUAGES, LANGUAGE_NAMES, dayText, getLanguage, languageFromSearch, lo
 import { DAYS } from "./days/index.js";
 import StudyArchive from "./StudyArchive.jsx";
 import { ShareStudy, StudyIcon, StudyNavigation } from "./StudyActions.jsx";
-import { DownloadButton, StudyDownloads } from "./StudyDownloads.jsx";
-import ArticlePage, { articleUi, hasArticle } from "./ArticlePage.jsx";
 import ContributionCalendar from "./ContributionCalendar.jsx";
 import { LAB_INSIGHT, insightText } from "../../assets/daily-data-lab-insights.js";
 import { LanguageContext } from "./language.jsx";
@@ -47,7 +45,6 @@ export default function App() {
   const hash = useHashRoute();
   const match = hash.match(/^#\/day\/(\d+)(\/article)?$/);
   const current = match ? DAYS.find((d) => d.day === Number(match[1])) : null;
-  const article = Boolean(match?.[2]) && current && hasArticle(current.slug);
 
   useEffect(() => {
     document.documentElement.lang = localeFor(language);
@@ -96,8 +93,7 @@ export default function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {current && article ? <ArticlePage key={`a${current.day}`} day={current} language={language} />
-          : current ? <DayPage key={current.day} day={current} language={language} /> : <Gallery language={language} />}
+        {current ? <DayPage key={current.day} day={current} language={language} /> : <Gallery language={language} />}
       </main>
       <footer className="foot">
         <div className="wrap foot__inner">
@@ -143,13 +139,9 @@ function DayPage({ day, language }) {
         </p>
         <h1 tabIndex={-1}>{title}</h1>
         <p className="lead">{dayText(language, day.slug, "summary", day.summary)}</p>
-        <ShareStudy day={day} title={title} language={language} extra={<>
-          {hasArticle(day.slug) && <a className="study-button" href={`#/day/${day.day}/article`}><StudyIcon name="article" />{articleUi(language).article}</a>}
-          <DownloadButton day={day} language={language} />
-        </>} />
+        <ShareStudy day={day} title={title} language={language} />
       </header>
       <Component />
-      <StudyDownloads day={day} language={language} />
       <div className="study-nav-footer">{navigation}</div>
     </article>
   );

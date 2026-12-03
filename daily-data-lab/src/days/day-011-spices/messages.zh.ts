@@ -72,7 +72,7 @@ export const ZH: Record<string, string> = {
   flowReadout: "{from} → {to}，{y}年：{usd} · {t}（由进口国报告）", mapAria: "最大的双边香料流，从出口国到进口国",
   nodeReadout: "{c}：在这{n}条流中出口{x}、进口{m}。点击查看概况。",
   legendExporter: "主要为出口国（大小：在这些流中的金额）", legendImporter: "主要为进口国",
-  legendArc: "贸易流，从出口国向左弯曲至进口国（粗细：美元）", legendRoute: "历史路线（示意）与地点",
+  legendArc: "贸易流，从出口国到进口国（粗细：美元）", legendRoute: "历史路线（示意）与地点",
   mapHint: "将鼠标悬停或聚焦在弧线或国家上；点击国家可打开其概况。",
   h_seasia: "丁香、胡椒、咖啡和糖是长期主导东南亚出口的产品；Bulbeck、Reid、Tan和Wu为每种产品编制了出口序列，展现出一部起伏不断的地区经济史。",
   h_zheng: "郑和的船队于1411年入侵斯里兰卡，并威慑了印度西海岸卡利卡特的统治者；1414至1422年间又有三次远航抵达印度洋。",

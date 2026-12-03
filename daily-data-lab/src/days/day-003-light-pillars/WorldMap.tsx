@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { type Obs, LAND_RINGS, PH } from "./data";
 import { tr, num } from "./text";
+import DataGlobe, { type GPoint, viewOf } from "../globe/DataGlobe";
 
 // Equal Earth projection (Šavrič, Patterson & Jenny 2018): equal-area, so dense areas are not inflated.
 const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
@@ -82,10 +83,18 @@ export default function WorldMap({ rows, selected, onSelect, view, language }: {
   // draw pillars last so the rarer class stays visible
   const ordered = useMemo(() => [...rows].sort((a, b) => Number(a.families.includes("reflection")) - Number(b.families.includes("reflection"))), [rows]);
   const active = hover ?? rows.find((r) => r.id === selected) ?? null;
+  const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
+  const points = useMemo<GPoint[]>(() => ordered.map((o) => ({
+    id: o.id, lon: o.lon!, lat: o.lat!, color: PH[primary(o)].color, size: o.families.includes("reflection") ? 3.4 : 2.5, ring: o.evidence !== "A",
+  })), [ordered]);
 
   return (
     <div className="lp-map">
-      <svg viewBox={vb} role="group" preserveAspectRatio="xMidYMid meet"
+      <DataGlobe points={points} selected={selected} view={viewOf(box)}
+        ariaLabel={tr(language, "mapAria", "World map with {n} located photographs of ice-crystal optics", { n: num(rows.length, language) })}
+        onHover={(h) => setHover(h ? byId.get(String(h.id)) ?? null : null)}
+        onPick={(h) => onSelect(h.id === selected ? null : String(h.id))}
+        fallback={<svg viewBox={vb} role="group" preserveAspectRatio="xMidYMid meet"
         aria-label={tr(language, "mapAria", "World map with {n} located photographs of ice-crystal optics", { n: num(rows.length, language) })}>
         <defs>
           <clipPath id="lp-clip"><path d={outline} /></clipPath>
@@ -120,7 +129,7 @@ export default function WorldMap({ rows, selected, onSelect, view, language }: {
             </g>
           );
         })}
-      </svg>
+      </svg>} />
       <p className="readout lp-readout" aria-live="polite">
         {active
           ? <><strong>{tr(language, PH[primary(active)].key, PH[primary(active)].label)}</strong> · {active.country ?? "—"} · {active.date}{active.time ? ` ${active.time}` : ""} · {tr(language, "evidenceShort", "evidence {ev}", { ev: active.evidence })}</>

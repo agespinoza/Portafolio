@@ -6,6 +6,7 @@ import { project } from "../day-003-light-pillars/WorldMap";
 import { LAND_RINGS } from "../day-003-light-pillars/data";
 import { type CellRow, CELLS, FLYWAYS, cellCentre, cellsFor } from "./data";
 import { tr, num } from "./text";
+import DataGlobe, { type GArea, type GLine, viewOf } from "../globe/DataGlobe";
 
 export type MapMode = "count" | "rate";
 export const VIEWS: { id: string; key: string; label: string; box: [number, number, number, number] }[] = [
@@ -45,6 +46,7 @@ export const cellPath = (idx: number) => {
   if (!pathCache.has(idx)) pathCache.set(idx, d(unwrap(pairs(CELLS[idx]))));
   return pathCache.get(idx)!;
 };
+const FLYWAY_LINES: GLine[] = FLYWAYS.flatMap((f) => f.rings.map((r, i) => ({ id: `${f.id}:${i}`, coords: pairs(r), color: "var(--bd-flyway)", dashed: true, closed: true })));
 const FLYWAY_PATHS = FLYWAYS.map((f) => ({ id: f.id, name: f.name, d: f.rings.map((r) => d(unwrap(pairs(r)))).join("") }));
 function viewBox(box: [number, number, number, number]): string {
   if (box[0] === -180 && box[2] === 180) {
@@ -82,9 +84,22 @@ export default function MigrationMap({ species, label, month, monthLabel, mode, 
       r: v == null || mode === "count" ? (c.eff >= MIN_EFFORT ? num((1e4 * c.n) / c.eff, language, 1) : "—") : num(v, language, 1),
     });
   };
+  const byIdx = useMemo(() => new Map(rows.map((c, i) => [c.idx, i])), [rows]);
+  const areas = useMemo<GArea[]>(() => rows.map((c, i) => {
+    const v = vals[i];
+    return { id: c.idx, rings: [pairs(CELLS[c.idx])], color: `var(--bd-q${v == null ? "x" : klass(v, b)})`, opacity: v == null ? 0.55 : 0.92 };
+  }), [rows, mode, b]);
+  const lines = useMemo<GLine[]>(() => [
+    ...(flyways ? FLYWAY_LINES : []),
+    ...(selected != null ? [{ id: "sel", coords: pairs(CELLS[selected]), color: "#ffffff", closed: true }] : []),
+  ], [flyways, selected]);
   return (
     <figure className="chart bd-map">
-      <svg viewBox={viewBox(box)} role="img" aria-label={tr(language, "mapAria", "{s}, {m}: {n} GBIF records in {c} H3 cells", { s: label, m: monthLabel, n: num(total, language), c: num(rows.length, language) })}>
+      <DataGlobe areas={areas} lines={lines} view={viewOf(box)}
+        ariaLabel={tr(language, "mapAria", "{s}, {m}: {n} GBIF records in {c} H3 cells", { s: label, m: monthLabel, n: num(total, language), c: num(rows.length, language) })}
+        onHover={(h) => { const i = h ? byIdx.get(Number(h.id)) : undefined; setHover(i == null ? "" : read(rows[i], vals[i])); }}
+        onPick={(h) => onSelect(Number(h.id))}
+        fallback={<svg viewBox={viewBox(box)} role="img" aria-label={tr(language, "mapAria", "{s}, {m}: {n} GBIF records in {c} H3 cells", { s: label, m: monthLabel, n: num(total, language), c: num(rows.length, language) })}>
         <defs><clipPath id="bd-clip"><path d={OUTLINE} /></clipPath></defs>
         <path d={OUTLINE} className="bd-ocean" />
         <g clipPath="url(#bd-clip)">
@@ -98,7 +113,7 @@ export default function MigrationMap({ species, label, month, monthLabel, mode, 
           })}
           {flyways && FLYWAY_PATHS.map((f) => <path key={f.id} d={f.d} className={`bd-flyway bd-flyway--${f.id}`} />)}
         </g>
-      </svg>
+      </svg>} />
       <figcaption className="legend bd-legend">
         <span className="mono">{mode === "count" ? tr(language, "legendCount", "GBIF records per cell") : tr(language, "legendRate", "Records per 10,000 bird records")}</span>
         {[0, 1, 2, 3, 4].map((k) => (
