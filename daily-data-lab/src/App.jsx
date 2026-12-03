@@ -118,7 +118,6 @@ function Gallery({ language }) {
         <div><strong>{new Set(DAYS.map((d) => d.topic)).size}</strong><span>{t(language, "lab.topics", "topics")}</span></div>
         <div><strong>{fmt(DAYS.reduce((earliest, d) => d.date < earliest.date ? d : earliest, DAYS[0]).date, language)}</strong><span>{t(language, "lab.started", "started")}</span></div>
       </div>
-      <HomeCountryPicker language={language} className="home-picker--gallery" />
       <ContributionCalendar language={language} />
       <StudyArchive language={language} />
       <CrossDayInsight language={language} />
@@ -144,7 +143,7 @@ function DayPage({ day, language, home }) {
         <p className="lead">{dayText(language, day.slug, "summary", day.summary)}</p>
         <div className="study-header__tools">
           <ShareStudy day={day} title={title} language={language} />
-          <HomeCountryPicker language={language} />
+          {day.usesHome && <HomeCountryPicker language={language} />}
         </div>
       </header>
       <Component key={home} />

@@ -939,7 +939,6 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .home-picker > span { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
 .home-picker select { min-height: 40px; max-width: 260px; padding: 6px 10px; font: 400 .9rem var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; }
 .home-picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.home-picker--gallery { margin: 0 0 24px; }
 
 /* Lab home: the study archive as a table. */
 .archive__table .dt__table td, .archive__table .dt__table th { vertical-align: middle; }

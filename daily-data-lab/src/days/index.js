@@ -35,7 +35,13 @@ const COMPONENTS = {
   meteorites: MeteoritesDay,
 };
 
+// Days that highlight the visitor's country (kit/home: highlightSet, useHome, homeName). Only these show the
+// "Your country" picker; a study about one place (Day 001, US–Mexico border crossings) or with no countries has none.
+// npm run check:days fails when this list and the day's code disagree.
+export const USES_HOME = new Set([6, 8, 9, 10, 11, 13, 14, 15, 16]);
+
 export const DAYS = DAILY_DATA_LAB_DAYS.map((day) => ({
   ...day,
   component: COMPONENTS[day.slug],
+  usesHome: USES_HOME.has(day.day),
 }));

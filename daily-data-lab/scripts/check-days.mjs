@@ -4,7 +4,9 @@
 //  3. no Spanish decimal comma ("10,5") in the Spanish messages (es-MX uses a decimal point);
 //  4. no leftover "TODO" in the day's folder, its registry entry or its preview images (left by npm run new-day);
 //  5. both preview images exist (assets/img/lab-day-NNN.svg and -light.svg);
-//  6. no hand-written <table>: every table is the kit's DataTable (search, filters, sort, pages).
+//  6. no hand-written <table>: every table is the kit's DataTable (search, filters, sort, pages);
+//  7. the day is in USES_HOME (src/days/index.js) exactly when its code highlights the visitor's country, so the
+//     "Your country" picker shows only on studies where it changes something.
 // Days after BASELINE_DAY fail the build on any problem; earlier days only print warnings, unless --strict.
 // Usage: node scripts/check-days.mjs [--strict] [--day N]
 import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -23,6 +25,8 @@ const strict = args.includes("--strict");
 const only = args.includes("--day") ? Number(args[args.indexOf("--day") + 1]) : null;
 
 const index = readFileSync(join(DAYS_DIR, "index.js"), "utf8");
+const usesHome = new Set((index.match(/USES_HOME = new Set\(\[([^\]]*)\]/)?.[1] ?? "").split(",").map(Number).filter(Boolean));
+const HOME_API = /\b(highlightSet|useHome|homeName|homeCountry|getHome)\b/;
 const registry = readFileSync(join(LAB, "../assets/daily-data-lab-days.js"), "utf8");
 const { t: siteT } = await import(pathToFileURL(join(LAB, "../assets/i18n.js")).href);
 /** The day's translator namespace, from makeTr("ns", MESSAGES) or dayText("ns", MESSAGES) outside Research.tsx. */
@@ -96,6 +100,9 @@ for (const d of dirs) {
   // Every table uses the shared DataTable (search, filters, sort, pages); a hand-written <table> is not allowed.
   const rawTables = readdirSync(dir).filter((f) => /\.(tsx|jsx)$/.test(f) && /<table[\s>]/.test(readFileSync(join(dir, f), "utf8")));
   if (rawTables.length) problems.push(`hand-written <table> in ${rawTables.join(", ")}: use DataTable from ../kit`);
+  const homeFiles = readdirSync(dir).filter((f) => /\.(tsx?|jsx?)$/.test(f) && HOME_API.test(readFileSync(join(dir, f), "utf8")));
+  if (homeFiles.length && !usesHome.has(n)) problems.push(`highlights the visitor's country (${homeFiles.join(", ")}) but is not in USES_HOME in src/days/index.js`);
+  if (!homeFiles.length && usesHome.has(n)) problems.push(`in USES_HOME but never uses the visitor's country: remove it so the "Your country" picker is hidden`);
   const todos = hasTodo(dir);
   if (todos.length) problems.push(`TODO left in ${todos.join(", ")}`);
   const messages = await loadMessages(dir);
