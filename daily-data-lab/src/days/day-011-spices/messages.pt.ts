@@ -1,5 +1,6 @@
 // Day 011 · Brazilian Portuguese.
 export const PT: Record<string, string> = {
+  grownYes: "Cultivada aqui", grownNo: "Não cultivada aqui",
   world: "Mundo",
   f1Head: "O mundo comercializa mais baunilha do que colhe", f1: "Em {y}, os países declararam {x} t de exportações de baunilha para {p} t colhidas: as favas são curadas, classificadas e revendidas, então cruzam fronteiras mais de uma vez. Um quilo vale cerca de {k} US$, contra {c} da pimenta seca.",
   f2Head: "A pimenta-do-reino mudou-se para o Vietnã", f2: "Em 1961 o Vietnã colheu {v61} t de pimenta; em {y}, {v24} t, {s} do total mundial, e vendeu {u} ao exterior. As antigas costas da pimenta, Índia, Malásia e Indonésia, produziam {old} da pimenta do mundo em 1961.",

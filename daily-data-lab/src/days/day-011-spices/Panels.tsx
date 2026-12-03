@@ -5,6 +5,7 @@ import { cName } from "./FlowMap";
 import { CITES } from "./Research";
 import { tr, num, pc, usd, tonnes, big } from "./text";
 import { regionName } from "../day-009-longevity/Panels";
+import { type Column, DataTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 export { regionName };
@@ -50,66 +51,24 @@ export function Treemap({ spice, year = LATEST, focus, onPick, language }: { spi
 }
 
 /* ---------- ranking: exporters or importers ---------- */
-type Key = "name" | "region" | "usd" | "t" | "share" | "usdPerKg" | "kgPerPerson" | "prod";
 export function RankingTable({ spice, year, side, focus, onPick, language }: { spice: SpiceId; year: number; side: "export" | "import"; focus?: string | null; onPick: (iso3: string) => void; language: string }) {
-  const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "usd", desc: true });
-  const [limit, setLimit] = useState(20);
   const rows = useMemo(() => traders(spice, side, year), [spice, side, year]);
-  const val = (r: TradeRank, k: Key): string | number => {
-    switch (k) {
-      case "name": return cName(r.iso3, language);
-      case "region": return regionName(BY_ISO.get(r.iso3)?.region ?? "", language);
-      case "prod": return prodOf(spice, r.iso3, year) ?? -1;
-      default: return (r[k] as number | null) ?? -1;
-    }
-  };
-  const sorted = useMemo(() => [...rows].sort((a, b) => {
-    const x = val(a, sort.key), y = val(b, sort.key);
-    const d = typeof x === "string" ? x.localeCompare(y as string, language) : (x as number) - (y as number);
-    return (sort.desc ? -d : d) || b.usd - a.usd;
-  }), [rows, sort, language]);
   const on = (iso3: string) => iso3 === "MEX" || iso3 === focus;
-  const shown = [...sorted.slice(0, limit), ...sorted.slice(limit).filter((r) => on(r.iso3))];
-  const COLS: [Key, string, string, boolean][] = [
-    ["name", "colCountry", "Country", false], ["region", "colRegion", "Region", false],
-    ["usd", side === "export" ? "colExportUsd" : "colImportUsd", side === "export" ? "Exports, US$" : "Imports, US$", true],
-    ["t", "colTonnes", "Tonnes", true], ["share", "colShare", "Share of world value", true], ["usdPerKg", "colUnit", "US$ per kg", true],
-    side === "import" ? ["kgPerPerson", "colPerPerson", "g per person", true] : ["prod", "colProd", "Production, t", true],
+  const columns: Column<TradeRank>[] = [
+    { key: "name", label: tr(language, "colCountry", "Country"), header: true, value: (r) => cName(r.iso3, language),
+      render: (r) => <button type="button" className="ds-link" onClick={() => onPick(r.iso3)}>{cName(r.iso3, language)}</button> },
+    { key: "region", label: tr(language, "colRegion", "Region"), value: (r) => regionName(BY_ISO.get(r.iso3)?.region ?? "", language), filter: true },
+    { key: "usd", label: side === "export" ? tr(language, "colExportUsd", "Exports, US$") : tr(language, "colImportUsd", "Imports, US$"), numeric: true, render: (r) => usd(r.usd, language) },
+    { key: "t", label: tr(language, "colTonnes", "Tonnes"), numeric: true, render: (r) => num(r.t, language) },
+    { key: "share", label: tr(language, "colShare", "Share of world value"), numeric: true, render: (r) => pc(r.share, language) },
+    { key: "usdPerKg", label: tr(language, "colUnit", "US$ per kg"), numeric: true, render: (r) => (r.usdPerKg == null ? "—" : num(r.usdPerKg, language, 2)) },
+    side === "import"
+      ? { key: "kgPerPerson", label: tr(language, "colPerPerson", "g per person"), numeric: true, render: (r) => (r.kgPerPerson == null ? "—" : num(r.kgPerPerson * 1000, language)) }
+      : { key: "prod", label: tr(language, "colProd", "Production, t"), numeric: true, value: (r) => prodOf(spice, r.iso3, year), render: (r) => { const p = prodOf(spice, r.iso3, year); return p == null ? "—" : num(p, language); } },
   ];
-  const click = (k: Key, numeric: boolean) => setSort((s) => (s.key === k ? { key: k, desc: !s.desc } : { key: k, desc: numeric }));
   return (
     <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table fw-table">
-          <thead><tr>
-            <th scope="col" className="num">#</th>
-            {COLS.map(([k, key, en, numeric]) => (
-              <th key={k} scope="col" className={numeric ? "num" : ""} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"}>
-                <button type="button" className="fw-sort" onClick={() => click(k, numeric)}>{tr(language, key, en)}{sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}</button>
-              </th>
-            ))}
-          </tr></thead>
-          <tbody>
-            {shown.map((r) => (
-              <tr key={r.iso3} className={on(r.iso3) ? "on fw-tr--hl" : ""}>
-                <td className="num">{sorted.indexOf(r) + 1}</td>
-                <th scope="row"><button type="button" className="ds-link" onClick={() => onPick(r.iso3)}>{cName(r.iso3, language)}</button></th>
-                <td>{regionName(BY_ISO.get(r.iso3)?.region ?? "", language)}</td>
-                <td className="num">{usd(r.usd, language)}</td>
-                <td className="num">{num(r.t, language)}</td>
-                <td className="num">{pc(r.share, language)}</td>
-                <td className="num">{r.usdPerKg == null ? "—" : num(r.usdPerKg, language, 2)}</td>
-                <td className="num">{side === "import" ? (r.kgPerPerson == null ? "—" : num(r.kgPerPerson * 1000, language)) : (prodOf(spice, r.iso3, year) == null ? "—" : num(prodOf(spice, r.iso3, year)!, language))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {sorted.length > limit && (
-        <button type="button" className="gw-reset el-more" onClick={() => setLimit((k) => k + 40)}>
-          {tr(language, "showMore", "Show more ({n} left)", { n: num(sorted.length - limit, language) })}
-        </button>
-      )}
+      <DataTable rows={rows} columns={columns} rowKey={(r) => r.iso3} language={language} sort={{ key: "usd" }} rank highlight={(r) => on(r.iso3)} pin={(r) => on(r.iso3)} />
       <p className="lp-small">{tr(language, "tableNote", "Country reports to FAOSTAT (trade: crops and livestock). Values are current US dollars; exports are valued FOB and imports CIF, so they do not match exactly. Re-exporters (countries that buy, clean, grind or pack spices and sell them on) can export more than they grow. Mexico and the country you pick are highlighted.")}</p>
     </div>
   );
@@ -140,21 +99,16 @@ export function CountryProfile({ iso3, spice, onClose, onSpice, language }: { is
         <li>{tr(language, "cpTrade", "Exports {x} ({xt}); imports {m} ({mt}).", { x: usd(tr0?.[1] ?? null, language), xt: tonnes(tr0?.[0] ?? null, language), m: usd(tr0?.[3] ?? null, language), mt: tonnes(tr0?.[2] ?? null, language) })}</li>
       </ul>
       {series.some((v) => v) && <><span className="mono">{tr(language, "cpSpark", "Production {a}–{b}", { a: YEARS[0], b: LATEST })}</span><Spark values={series} color={COLOR[spice]} label={tr(language, "cpSpark", "Production {a}–{b}", { a: YEARS[0], b: LATEST })} /></>}
-      <table className="lp-table sp-mini-table">
-        <thead><tr><th scope="col">{tr(language, "colSpice", "Spice")}</th><th scope="col" className="num">{tr(language, "colProdShort", "Grown, t")}</th><th scope="col" className="num">{tr(language, "colNet", "Net trade, US$")}</th></tr></thead>
-        <tbody>
-          {SPICES.map((s) => {
-            const t = tradeOf(s.id, iso3), net = t ? (t[1] ?? 0) - (t[3] ?? 0) : null, pr = prodOf(s.id, iso3);
-            return (
-              <tr key={s.id} className={s.id === spice ? "on" : ""}>
-                <th scope="row"><button type="button" className="ds-link" onClick={() => onSpice(s.id)}><i className="sp-dot" style={{ background: COLOR[s.id] }} />{spiceName(s.id, language)}</button></th>
-                <td className="num">{pr ? big(pr, language) : "—"}</td>
-                <td className="num">{net == null ? "—" : `${net >= 0 ? "+" : "−"}${usd(Math.abs(net), language)}`}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <DataTable rows={SPICES} rowKey={(x) => x.id} language={language} sort={null} pageSize={10} selected={spice} className="sp-mini-table" columns={[
+        { key: "spice", label: tr(language, "colSpice", "Spice"), header: true, value: (x) => spiceName(x.id, language),
+          filter: (x) => (prodOf(x.id, iso3) ? tr(language, "grownYes", "Grown here") : tr(language, "grownNo", "Not grown here")),
+          render: (x) => <button type="button" className="ds-link" onClick={() => onSpice(x.id)}><i className="sp-dot" style={{ background: COLOR[x.id] }} />{spiceName(x.id, language)}</button> },
+        { key: "grown", label: tr(language, "colProdShort", "Grown, t"), numeric: true, value: (x) => prodOf(x.id, iso3) || null,
+          render: (x) => { const pr = prodOf(x.id, iso3); return pr ? big(pr, language) : "—"; } },
+        { key: "net", label: tr(language, "colNet", "Net trade, US$"), numeric: true,
+          value: (x) => { const t = tradeOf(x.id, iso3); return t ? (t[1] ?? 0) - (t[3] ?? 0) : null; },
+          render: (x) => { const t = tradeOf(x.id, iso3), net = t ? (t[1] ?? 0) - (t[3] ?? 0) : null; return net == null ? "—" : `${net >= 0 ? "+" : "−"}${usd(Math.abs(net), language)}`; } },
+      ]} />
     </div>
   );
 }

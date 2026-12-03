@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { type BlueZone, type Country, COUNTRIES, HIGHLIGHT, SMALL_POP, YEAR } from "./data";
 import { tr, num, yrs, usd, countryName } from "./text";
+import { type Column, DataTable as KitTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -14,60 +14,25 @@ export const regionKey = (r: string) => `reg_${r.replace(/[^A-Za-z]/g, "")}`;
 export const regionName = (r: string, language: string) => tr(language, regionKey(r), REGION_EN[r] ?? r);
 
 /* ---------- sortable country table ---------- */
-type Key = "name" | "region" | "e0" | "e0Male" | "e0Female" | "hale" | "gap" | "centenariansPer100k" | "gdpPc" | "healthExpPct";
 export function DataTable({ rows, focus, language }: { rows: Country[]; focus?: string; language: string }) {
-  const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "hale", desc: true });
-  const [limit, setLimit] = useState(25);
-  const COLS: [Key, string, string, boolean][] = [
-    ["name", "colCountry", "Country or area", false], ["region", "colRegion", "Region", false],
-    ["e0", "colE0", "Life expectancy", true], ["e0Female", "colE0F", "Women", true], ["e0Male", "colE0M", "Men", true],
-    ["hale", "colHale", "HALE (95% UI)", true], ["gap", "colGap", "Years in less than full health", true],
-    ["centenariansPer100k", "colCent", "100+ per 100k", true], ["gdpPc", "colGdp", "GDP per person (PPP)", true], ["healthExpPct", "colHexp", "Health spending, % GDP", true],
-  ];
-  const val = (c: Country, k: Key): string | number =>
-    k === "name" ? cName(c, language) : k === "region" ? regionName(c.region, language) : ((c[k] as number | null) ?? -Infinity);
-  const sorted = [...rows].sort((a, b) => {
-    const x = val(a, sort.key), y = val(b, sort.key);
-    const d = typeof x === "string" ? x.localeCompare(y as string, language) : (x as number) - (y as number);
-    return sort.desc ? -d : d;
-  });
   const on = (iso3: string) => HIGHLIGHT.has(iso3) || iso3 === focus;
-  const shown = [...sorted.slice(0, limit), ...sorted.slice(limit).filter((c) => on(c.iso3))];
-  const click = (k: Key, numeric: boolean) => setSort((s) => (s.key === k ? { key: k, desc: !s.desc } : { key: k, desc: numeric }));
+  const columns: Column<Country>[] = [
+    { key: "name", label: tr(language, "colCountry", "Country or area"), header: true, value: (c) => cName(c, language) },
+    { key: "region", label: tr(language, "colRegion", "Region"), value: (c) => regionName(c.region, language), filter: true },
+    { key: "e0", label: tr(language, "colE0", "Life expectancy"), numeric: true, render: (c) => yrs(c.e0, language) },
+    { key: "e0Female", label: tr(language, "colE0F", "Women"), numeric: true, render: (c) => yrs(c.e0Female, language) },
+    { key: "e0Male", label: tr(language, "colE0M", "Men"), numeric: true, render: (c) => yrs(c.e0Male, language) },
+    { key: "hale", label: tr(language, "colHale", "HALE (95% UI)"), numeric: true,
+      render: (c) => (c.hale == null ? "—" : `${yrs(c.hale, language)} (${yrs(c.haleLo, language)}–${yrs(c.haleHi, language)})`) },
+    { key: "gap", label: tr(language, "colGap", "Years in less than full health"), numeric: true, render: (c) => yrs(c.gap, language) },
+    { key: "centenariansPer100k", label: tr(language, "colCent", "100+ per 100k"), numeric: true,
+      render: (c) => <span className={c.pop < SMALL_POP ? "lg-faded" : undefined}>{c.centenariansPer100k == null ? "—" : num(c.centenariansPer100k, language, 1)}</span> },
+    { key: "gdpPc", label: tr(language, "colGdp", "GDP per person (PPP)"), numeric: true, render: (c) => (c.gdpPc == null ? "—" : usd(c.gdpPc, language)) },
+    { key: "healthExpPct", label: tr(language, "colHexp", "Health spending, % GDP"), numeric: true, render: (c) => (c.healthExpPct == null ? "—" : num(c.healthExpPct, language, 1)) },
+  ];
   return (
     <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table fw-table">
-          <thead><tr>
-            {COLS.map(([k, key, en, numeric]) => (
-              <th key={k} scope="col" className={numeric ? "num" : ""} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"}>
-                <button type="button" className="fw-sort" onClick={() => click(k, numeric)}>{tr(language, key, en)}{sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}</button>
-              </th>
-            ))}
-          </tr></thead>
-          <tbody>
-            {shown.map((c) => (
-              <tr key={c.iso3} className={on(c.iso3) ? "on fw-tr--hl" : ""}>
-                <th scope="row">{cName(c, language)}</th>
-                <td>{regionName(c.region, language)}</td>
-                <td className="num">{yrs(c.e0, language)}</td>
-                <td className="num">{yrs(c.e0Female, language)}</td>
-                <td className="num">{yrs(c.e0Male, language)}</td>
-                <td className="num">{c.hale == null ? "—" : `${yrs(c.hale, language)} (${yrs(c.haleLo, language)}–${yrs(c.haleHi, language)})`}</td>
-                <td className="num">{yrs(c.gap, language)}</td>
-                <td className={`num${c.pop < SMALL_POP ? " lg-faded" : ""}`}>{c.centenariansPer100k == null ? "—" : num(c.centenariansPer100k, language, 1)}</td>
-                <td className="num">{c.gdpPc == null ? "—" : usd(c.gdpPc, language)}</td>
-                <td className="num">{c.healthExpPct == null ? "—" : num(c.healthExpPct, language, 1)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {sorted.length > limit && (
-        <button type="button" className="gw-reset el-more" onClick={() => setLimit((k) => k + 25)}>
-          {tr(language, "showMore", "Show more ({n} left)", { n: num(sorted.length - limit, language) })}
-        </button>
-      )}
+      <KitTable rows={rows} columns={columns} rowKey={(c) => c.iso3} language={language} sort={{ key: "hale" }} highlight={(c) => on(c.iso3)} pin={(c) => on(c.iso3)} />
       <p className="lp-small">{tr(language, "tableNote", "Click a column to sort. Life expectancy by sex is UN WPP 2024 ({y}); HALE, its interval and the years in less than full health are WHO ({y}), which models only its {n} member states with enough data, so territories show “—”. Grey centenarian rates belong to places with fewer than one million people. Highlighted: Japan, Italy, Costa Rica and Greece (blue-zone countries), Mexico, the United States and the country you pick.", { y: YEAR, n: COUNTRIES.filter((c) => c.hale != null).length })}</p>
     </div>
   );
@@ -99,37 +64,22 @@ function metric(z: BlueZone, language: string): string {
 export function BlueZonesTable({ zones, language }: { zones: BlueZone[]; language: string }) {
   const sv = (v: number, ref: number, sig: string) => `${num(v, language, 1)}% · ${num(ref, language, 1)}%${sig ? ` ${sig}` : ""}`;
   const byIso = new Map(COUNTRIES.map((c) => [c.iso3, c]));
-  return (
-    <div className="lp-table-wrap">
-      <table className="lp-table fw-table lg-bz">
-        <thead><tr>
-          <th scope="col">{tr(language, "bzColZone", "Area")}</th>
-          <th scope="col">{tr(language, "bzColTown", "Reference town (lat, lon)")}</th>
-          <th scope="col" className="num">{tr(language, "bzColMen", "Men: survival 60s → 90s, zone · comparison")}</th>
-          <th scope="col" className="num">{tr(language, "bzColWomen", "Women: survival 60s → 90s")}</th>
-          <th scope="col">{tr(language, "bzColMetric", "Key measure in the source")}</th>
-          <th scope="col">{tr(language, "bzColStatus", "Status")}</th>
-          <th scope="col">{tr(language, "bzColSource", "Source")}</th>
-        </tr></thead>
-        <tbody>
-          {zones.map((z) => {
-            const c = byIso.get(z.iso3)!;
-            return (
-              <tr key={z.id} className={z.demographic ? "" : "lg-bz--flag"}>
-                <th scope="row">{tr(language, `bz_${z.id}`, z.name)}<br /><small className="muted">{cName(c, language)} · {tr(language, "bzVs", "vs {c}", { c: tr(language, `bzRef_${z.id}`, z.comparison) })}</small></th>
-                <td>{z.town}<br /><small className="muted mono">{num(z.lat, language, 2)}, {num(z.lon, language, 2)}</small></td>
-                <td className="num">{z.survival ? sv(z.survival.m, z.survival.mRef, z.survival.sigM) : "—"}</td>
-                <td className="num">{z.survival ? sv(z.survival.f, z.survival.fRef, z.survival.sigF) : "—"}</td>
-                <td>{metric(z, language)}</td>
-                <td>{z.demographic
-                  ? <span className="lp-tag lp-tag--lit">{tr(language, "bzDemo", "Demographic: ages checked")}</span>
-                  : <span className="lp-tag lp-tag--hyp">{tr(language, "bzNonDemo", "Non-demographic: a religious cohort")}</span>}</td>
-                <td>{z.refs.map((d, i) => <span key={d}>{i ? "; " : ""}<a href={`https://doi.org/${d}`} target="_blank" rel="noopener">{CITE[d] ?? d}</a></span>)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+  const status = (z: BlueZone) => (z.demographic ? tr(language, "bzDemo", "Demographic: ages checked") : tr(language, "bzNonDemo", "Non-demographic: a religious cohort"));
+  const columns: Column<BlueZone>[] = [
+    { key: "zone", label: tr(language, "bzColZone", "Area"), header: true, value: (z) => tr(language, `bz_${z.id}`, z.name),
+      text: (z) => `${cName(byIso.get(z.iso3)!, language)} ${z.town}`,
+      render: (z) => <>{tr(language, `bz_${z.id}`, z.name)}<br /><small className="muted">{cName(byIso.get(z.iso3)!, language)} · {tr(language, "bzVs", "vs {c}", { c: tr(language, `bzRef_${z.id}`, z.comparison) })}</small></> },
+    { key: "town", label: tr(language, "bzColTown", "Reference town (lat, lon)"), value: (z) => z.town,
+      render: (z) => <>{z.town}<br /><small className="muted mono">{num(z.lat, language, 2)}, {num(z.lon, language, 2)}</small></> },
+    { key: "men", label: tr(language, "bzColMen", "Men: survival 60s → 90s, zone · comparison"), numeric: true, value: (z) => z.survival?.m ?? null,
+      render: (z) => (z.survival ? sv(z.survival.m, z.survival.mRef, z.survival.sigM) : "—") },
+    { key: "women", label: tr(language, "bzColWomen", "Women: survival 60s → 90s"), numeric: true, value: (z) => z.survival?.f ?? null,
+      render: (z) => (z.survival ? sv(z.survival.f, z.survival.fRef, z.survival.sigF) : "—") },
+    { key: "metric", label: tr(language, "bzColMetric", "Key measure in the source"), value: (z) => metric(z, language) },
+    { key: "status", label: tr(language, "bzColStatus", "Status"), value: status, filter: true,
+      render: (z) => <span className={`lp-tag ${z.demographic ? "lp-tag--lit" : "lp-tag--hyp"}`}>{status(z)}</span> },
+    { key: "source", label: tr(language, "bzColSource", "Source"), value: (z) => z.refs.map((d) => CITE[d] ?? d).join("; "),
+      render: (z) => z.refs.map((d, i) => <span key={d}>{i ? "; " : ""}<a href={`https://doi.org/${d}`} target="_blank" rel="noopener">{CITE[d] ?? d}</a></span>) },
+  ];
+  return <KitTable rows={zones} columns={columns} rowKey={(z) => z.id} language={language} sort={null} pageSize={10} highlight={(z) => !z.demographic} className="lg-bz" />;
 }

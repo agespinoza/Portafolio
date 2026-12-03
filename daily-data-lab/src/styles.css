@@ -957,6 +957,10 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .dt__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 10px; color: var(--ink-2); font-size: .85rem; }
 .dt__size { flex-direction: row; align-items: center; gap: 8px; }
 .dt__pager { display: flex; align-items: center; gap: 10px; }
+.dt__tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-left: auto; }
+.dt__rank { color: var(--ink-3); width: 1%; }
+.dt__row--pin td, .dt__row--pin th { border-top: 2px dashed var(--line-2); }
+.dt__table th[scope=row] { font-weight: 500; text-align: left; }
 @media (max-width: 530px) { .dt__pager { width: 100%; justify-content: space-between; } }
 
 /* Shared 3-D globe for every map (src/days/globe/DataGlobe.tsx): always a night scene, in both themes. */

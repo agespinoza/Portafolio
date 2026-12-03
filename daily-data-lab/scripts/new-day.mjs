@@ -1,7 +1,7 @@
 // Scaffold a new Daily Data Lab day from the kit, already registered and compiling:
 //   npm run new-day -- --slug salt-flats --title "Where are the world's salt flats?" --topic Geology [--map] [--date 2026-12-03]
 // Creates src/days/day-NNN-<slug>/ (page, data module, text, seven-language message files, research blocks, SPEC.md),
-// data/day-NNN-<slug>/day-NNN.json (empty rows), scripts/day-NNN/README.md, and registers the day in src/days/index.js
+// data/day-NNN-<slug>/day-NNN.json (empty rows), scripts/day-NNN/build.mjs and preview.mjs (on scripts/lib), and registers the day in src/days/index.js
 // and ../assets/daily-data-lab-days.js. Placeholders are marked TODO; `npm run build` refuses to publish while any remain.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -44,11 +44,34 @@ console.log(`Day ${NNN} · ${slug}`);
 
 /* ---------- data ---------- */
 write(join(LAB, `data/${folder}/day-${NNN}.json`), JSON.stringify({ capturedAt: date, rows: [] }, null, 2) + "\n");
-write(join(LAB, `scripts/day-${NNN}/README.md`), `# Day ${NNN} data pipeline
+write(join(LAB, `scripts/day-${NNN}/build.mjs`), `// Day ${NNN} data: downloads (cached in raw/${folder}/, not versioned), joins, checks, and writes
+// data/${folder}/day-${NNN}.json. Run from daily-data-lab/:  npm run day -- ${n}   (build + previews)
+// Helpers: scripts/lib/data.mjs (download, getJSON, worldBank, wikidata, crossref, writeSnapshot, check).
+import { rawDir, worldBank, writeSnapshot, check } from "../lib/data.mjs";
 
-TODO: describe the source, its license, and how to rebuild \`data/${folder}/day-${NNN}.json\`.
-Pattern from earlier days: \`fetch.sh\` (downloads into \`raw/${folder}/\`, which is not versioned) → \`build.py\` or SQL
-with DuckDB → one JSON with \`capturedAt\` and \`rows\` (see the Row type in \`src/days/${folder}/data.ts\`).
+const FOLDER = "${folder}";
+const RAW = rawDir(FOLDER);
+
+// TODO: download the public source(s) with download()/getJSON() and build one row per entity:
+//   { id (ISO3 for countries), name, region, value${withMap ? ", lat, lon" : ""} }
+const countries = await worldBank.countries(RAW); // World Bank regions and capital coordinates (CC BY 4.0)
+const rows = [...countries].slice(0, 0).map(([iso, c]) => ({ id: iso, name: c.name, region: c.region, value: 0, lat: c.lat, lon: c.lon }));
+
+check(rows.length > 0, "no rows built yet");
+writeSnapshot(FOLDER, "day-${NNN}.json", { rows });
+`);
+write(join(LAB, `scripts/day-${NNN}/preview.mjs`), `// Day ${NNN} preview images (night and light, 792 × 346) from the day's JSON. Run with: npm run day -- ${n}
+// Helpers: scripts/lib/preview.mjs (frame, bars, line, kpi, text, writePreviews).
+import { readFileSync } from "node:fs";
+import { bars, fmt, frame, kpi, writePreviews } from "../lib/preview.mjs";
+
+const S = JSON.parse(readFileSync(new URL("../../data/${folder}/day-${NNN}.json", import.meta.url), "utf8"));
+const top = [...S.rows].sort((a, b) => b.value - a.value).slice(0, 10);
+
+writePreviews(${n}, (theme) => frame(theme, {
+  day: ${n}, sources: "TODO SOURCES", title: "TODO headline with the key number", subtitle: \`\${fmt(S.rows.length)} rows · data of \${S.capturedAt}\`,
+}, kpi(theme, 28, 160, fmt(S.rows.length), "rows")
+  + bars({ theme, x: 300, y: 112, w: 464, rows: top.map((r) => ({ label: r.name, value: r.value, highlight: ["MEX", "USA"].includes(r.id) })) })));
 `);
 
 write(join(dir, "data.ts"), `// Day ${NNN} data: one JSON built by scripts/day-${NNN} (no network calls in the browser).
@@ -326,8 +349,9 @@ console.log("  ~ ../assets/daily-data-lab-days.js");
 
 console.log(`
 Next:
-  1. Build the data: scripts/day-${NNN}/ → data/${folder}/day-${NNN}.json (rows with id, name, region, value${withMap ? ", lat, lon" : ""}).
+  1. Write scripts/day-${NNN}/build.mjs (helpers in scripts/lib/data.mjs), then: npm run day -- ${n}
+     (builds data/${folder}/day-${NNN}.json and the preview images with scripts/lib/preview.mjs).
   2. Fill every TODO in src/days/${folder}/ and the registry entry; add translations (npm run check:days lists missing keys).
-  3. Previews assets/img/lab-day-${NNN}.svg and -light.svg, translations under labDays.${slug} in assets/i18n.js,
+  3. Fill the TODOs in scripts/day-${NNN}/preview.mjs; translations under labDays.${slug} in assets/i18n.js,
      README table row, and the cross-day insight (assets/daily-data-lab-insights.js).
   4. npm run build (it runs check:days first and stops on any TODO or missing translation).`);

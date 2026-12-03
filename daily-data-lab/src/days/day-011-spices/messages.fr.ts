@@ -1,5 +1,6 @@
 // Day 011 · French.
 export const FR: Record<string, string> = {
+  grownYes: "Cultivée ici", grownNo: "Non cultivée ici",
   world: "Monde",
   f1Head: "Le monde échange plus de vanille qu'il n'en récolte", f1: "En {y}, les pays ont déclaré {x} t d'exportations de vanille pour {p} t récoltées : les gousses sont préparées, triées et revendues, et passent donc plusieurs frontières. Un kilogramme vaut environ {k} US$, contre {c} pour le piment sec.",
   f2Head: "Le poivre noir s'est installé au Viêt Nam", f2: "En 1961, le Viêt Nam récoltait {v61} t de poivre ; en {y}, {v24} t, soit {s} du total mondial, et il en a vendu pour {u} à l'étranger. Les anciennes côtes du poivre, Inde, Malaisie et Indonésie, produisaient {old} du poivre mondial en 1961.",

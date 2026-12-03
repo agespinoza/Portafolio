@@ -1,5 +1,6 @@
 // Day 011 · Spanish (Mexico): decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 export const ES: Record<string, string> = {
+  grownYes: "Se cultiva aquí", grownNo: "No se cultiva aquí",
   world: "Mundo",
   f1Head: "El mundo comercia más vainilla de la que cosecha", f1: "En {y}, los países reportaron {x} t de exportaciones de vainilla frente a {p} t cosechadas: la vaina se cura, se clasifica y se revende, así que cruza fronteras más de una vez. Un kilogramo vale unos {k} US$, frente a {c} del chile seco.",
   f2Head: "La pimienta negra se mudó a Vietnam", f2: "En 1961 Vietnam cosechó {v61} t de pimienta; en {y}, {v24} t, el {s} del mundo, y vendió {u} al exterior. Las antiguas costas de la pimienta, India, Malasia e Indonesia, producían el {old} de la pimienta del mundo en 1961.",

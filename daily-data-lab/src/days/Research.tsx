@@ -3,6 +3,7 @@
 // with its own tr(); the labels below are shared.
 import type { ReactNode } from "react";
 import { makeTr } from "./tr.js";
+import DataTable, { type Column } from "./kit/DataTable";
 
 export type Tag = "data" | "lit" | "hyp" | "sim";
 export interface Question { q: string; a: ReactNode; tag: Tag }
@@ -88,25 +89,25 @@ export function QualityPanel({ provenance, done, pending, language }: { provenan
   );
 }
 
+/** Sources in the shared table format (search, license and institution filters, sort, pages); given order kept until sorted. */
+export function SourcesTable({ sources, language }: { sources: Source[]; language: string }) {
+  const columns: Column<Source>[] = [
+    { key: "inst", label: rt(language, "inst", "Institution"), filter: true },
+    { key: "title", label: rt(language, "title", "Title"), render: (s) => <a href={s.url} target="_blank" rel="noopener">{s.title}</a> },
+    { key: "pub", label: rt(language, "pub", "Published") },
+    { key: "cover", label: rt(language, "cover", "Coverage") },
+    { key: "license", label: rt(language, "license", "License"), filter: true },
+    { key: "limits", label: rt(language, "limits", "Limitations") },
+    { key: "use", label: rt(language, "use", "Use here") },
+  ];
+  return <DataTable rows={sources} columns={columns} rowKey={(s) => s.url + s.title} language={language} sort={null} pageSize={10} className="lp-sources" />;
+}
+
 export function SourcesAndReferences({ sources, refs, checkedOn, language }: { sources: Source[]; refs: Reference[]; checkedOn: string; language: string }) {
   return (
     <div className="rs-sources">
       <h3>{rt(language, "sourcesTitle", "Sources")}</h3>
-      <div className="lp-table-wrap">
-        <table className="lp-table lp-sources">
-          <thead><tr>
-            <th scope="col">{rt(language, "inst", "Institution")}</th><th scope="col">{rt(language, "title", "Title")}</th>
-            <th scope="col">{rt(language, "pub", "Published")}</th><th scope="col">{rt(language, "cover", "Coverage")}</th>
-            <th scope="col">{rt(language, "license", "License")}</th><th scope="col">{rt(language, "limits", "Limitations")}</th>
-            <th scope="col">{rt(language, "use", "Use here")}</th>
-          </tr></thead>
-          <tbody>
-            {sources.map((s) => (
-              <tr key={s.url}><td>{s.inst}</td><td><a href={s.url} target="_blank" rel="noopener">{s.title}</a></td><td>{s.pub}</td><td>{s.cover}</td><td>{s.license}</td><td>{s.limits}</td><td>{s.use}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <SourcesTable sources={sources} language={language} />
       <p className="lp-small">{rt(language, "checked", "All links were checked on {date}.", { date: checkedOn })}</p>
       <h3>{rt(language, "refsTitle", "References (DOIs checked against Crossref and doi.org)")}</h3>
       <ol className="lp-refs">

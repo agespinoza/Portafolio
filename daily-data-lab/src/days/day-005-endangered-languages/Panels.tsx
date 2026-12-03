@@ -3,6 +3,7 @@ import { useState } from "react";
 import { type CountryStat, type Language, type Totals, FAMILIES, MACROAREAS, aesColor, glottologUrl, isPriority, medColor, wilson } from "./data";
 import { aesName, medName } from "./Charts";
 import { tr, num, pct, countryName } from "./text";
+import { type Column, DataTable } from "../kit";
 
 /* ---------- KPI card ---------- */
 export function KpiCard({ label, value, note, accent }: { label: string; value: string; note: string; accent?: boolean }) {
@@ -16,54 +17,26 @@ export function KpiCard({ label, value, note, accent }: { label: string; value: 
 }
 
 /* ---------- country ranking ---------- */
-type SortKey = "endangered" | "priority" | "share";
 export const MIN_COUNTRY = 10;
 export function RankingTable({ countries, active, onSelect, language }: {
   countries: CountryStat[]; active: string | null; onSelect: (code: string | null) => void; language: string;
 }) {
-  const [sort, setSort] = useState<SortKey>("endangered");
-  const rows = countries
-    .filter((c) => sort !== "share" || c.living >= MIN_COUNTRY)
-    .map((c) => ({ ...c, share: c.living ? c.endangered / c.living : 0 }))
-    .sort((a, b) => b[sort] - a[sort] || b.languages - a.languages);
-  const SORTS: [SortKey, string, string][] = [["endangered", "sortEndangered", "Endangered"], ["priority", "sortPriority", "Priority"], ["share", "sortShare", "Share"]];
+  type Row = CountryStat & { share: number | null };
+  const rows: Row[] = countries.map((c) => ({ ...c, share: c.living >= MIN_COUNTRY && c.living ? c.endangered / c.living : null }));
+  const big = tr(language, "filterBig", "{n}+ living languages", { n: MIN_COUNTRY }), small = tr(language, "filterSmall", "Fewer than {n}", { n: MIN_COUNTRY });
+  const columns: Column<Row>[] = [
+    { key: "country", label: tr(language, "country", "Country"), header: true, value: (c) => countryName(c.code, language),
+      filter: (c) => (c.living >= MIN_COUNTRY ? big : small),
+      render: (c) => <button type="button" className="el-link" aria-pressed={active === c.code} onClick={() => onSelect(active === c.code ? null : c.code)}>{countryName(c.code, language)}</button> },
+    { key: "languages", label: tr(language, "colLanguages", "Languages"), numeric: true },
+    { key: "endangered", label: tr(language, "colEndangered", "Endangered"), numeric: true },
+    { key: "share", label: tr(language, "colShare", "Share of living (95% CI)"), numeric: true,
+      render: (c) => { if (c.share == null) return "—"; const [lo, hi] = wilson(c.endangered, c.living); return <>{pct(c.share, language)} <span className="el-n">({pct(lo, language)}–{pct(hi, language)})</span></>; } },
+    { key: "priority", label: tr(language, "colPriority", "Priority"), numeric: true },
+  ];
   return (
     <div>
-      <div className="seg seg--small el-sort">
-        <span className="mono">{tr(language, "sortBy", "Rank by")}</span>
-        <div className="seg__opts" role="radiogroup" aria-label={tr(language, "sortBy", "Rank by")}>
-          {SORTS.map(([k, key, en]) => (
-            <button key={k} type="button" role="radio" aria-checked={sort === k} className={sort === k ? "on" : ""} onClick={() => setSort(k)}>{tr(language, key, en)}</button>
-          ))}
-        </div>
-      </div>
-      <div className="lp-table-wrap el-table-scroll">
-        <table className="lp-table el-table">
-          <thead><tr>
-            <th scope="col">#</th><th scope="col">{tr(language, "country", "Country")}</th>
-            <th scope="col" className="num">{tr(language, "colLanguages", "Languages")}</th>
-            <th scope="col" className="num">{tr(language, "colEndangered", "Endangered")}</th>
-            <th scope="col" className="num">{tr(language, "colShare", "Share of living (95% CI)")}</th>
-            <th scope="col" className="num">{tr(language, "colPriority", "Priority")}</th>
-          </tr></thead>
-          <tbody>
-            {rows.map((c, i) => {
-              const [lo, hi] = wilson(c.endangered, c.living);
-              const on = active === c.code;
-              return (
-                <tr key={c.code} className={on ? "on" : ""}>
-                  <td>{i + 1}</td>
-                  <td><button type="button" className="el-link" aria-pressed={on} onClick={() => onSelect(on ? null : c.code)}>{countryName(c.code, language)}</button></td>
-                  <td className="num">{num(c.languages, language)}</td>
-                  <td className="num">{num(c.endangered, language)}</td>
-                  <td className="num">{pct(c.share, language)} <span className="el-n">({pct(lo, language)}–{pct(hi, language)})</span></td>
-                  <td className="num">{num(c.priority, language)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <DataTable rows={rows} columns={columns} rowKey={(c) => c.code} language={language} sort={{ key: "endangered" }} rank selected={active} />
       <p className="lp-small">{tr(language, "rankNote", "A language spoken in several countries counts in each. The share ranking only includes countries with at least {n} living languages. Click a country to filter the page.", { n: MIN_COUNTRY })}</p>
     </div>
   );

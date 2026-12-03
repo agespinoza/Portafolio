@@ -24,11 +24,13 @@ One small, interactive data visualization a day, each on a different everyday to
 
 ```sh
 npm run new-day -- --slug salt-flats --title "Where are the world's salt flats?" --topic Geology --map
-npm run check:days   # what is left: TODOs, missing translations, Spanish decimal commas
-npm run build        # runs check:days first; a new day with anything left is not published
+npm run day -- 16    # scripts/day-016/build.mjs (data) + preview.mjs (preview images)
+npm run check:refs -- --day 16   # every DOI against Crossref / doi.org
+npm run check:days   # what is left: TODOs, missing translations, Spanish decimal commas, previews
+npm run build        # runs check:days and the library tests first; a new day with anything left is not published
 ```
 
-The generator builds the day from the shared kit in [`src/days/kit`](src/days/kit/): a table that sorts, searches, filters and pages (`DataTable`), the 3-D globe (`DataGlobe`), bar, donut, scatter and line charts, KPI cards, curious facts, research blocks and a one-line text helper (`dayText`).
+The generator builds the day from the shared kit in [`src/days/kit`](src/days/kit/): a table that sorts, searches, filters and pages (`DataTable`), the 3-D globe (`DataGlobe`), bar, donut, scatter and line charts, KPI cards, curious facts, research blocks and a one-line text helper (`dayText`). Shared, tested helpers live in [`src/lib`](src/lib/) (statistics, formatting, geography, scales) and [`scripts/lib`](scripts/lib/) (cached downloads, World Bank, Wikidata, Crossref, JSON snapshots, preview images).
 
 ## Day 001: When is the best time to cross from Mexicali?
 

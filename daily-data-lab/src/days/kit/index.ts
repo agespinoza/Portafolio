@@ -9,3 +9,5 @@ export { KpiCard } from "../day-005-endangered-languages/Panels";
 export { default as StudyFacts } from "../StudyFacts.jsx";
 export { QualityPanel, ResearchQuestions, SourcesAndReferences, type Question, type Reference, type Source, type Tag } from "../Research";
 export { dayText, type DayText } from "./text";
+// Statistics, formatting, geography and scales (src/lib).
+export * from "../../lib";

@@ -1,6 +1,7 @@
 // Day 007 translations. English is written next to each call (see text.ts); these hold the rest.
 // Spanish is Mexican Spanish: decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 const ES: Record<string, string> = {
+  colMain: "Tipo más común",
   allOrbits: "Todas las órbitas terrestres", orbit: "Órbita", owner: "Dueño", allOwners: "Todos los dueños ({n})", reset: "Restablecer",
   controlsAria: "Filtra el tablero por órbita y dueño",
   scopeNote: "SATCAT al {date}. Cada gráfica, número y dato de abajo se recalcula para la órbita y el dueño que elijas; el dueño elegido se resalta en cobre.",
@@ -75,6 +76,7 @@ const ES: Record<string, string> = {
   orbit_GHO: "Cruza GEO–súper GEO", orbit_HAO: "Más allá de GEO", orbit_UFO: "Sin datos de órbita",
 };
 const FR: Record<string, string> = {
+  colMain: "Type le plus fréquent",
   allOrbits: "Toutes les orbites terrestres", orbit: "Orbite", owner: "Propriétaire", allOwners: "Tous les propriétaires ({n})", reset: "Réinitialiser",
   controlsAria: "Filtrer le tableau de bord par orbite et propriétaire",
   scopeNote: "SATCAT au {date}. Chaque graphique, chiffre et fait ci-dessous est recalculé pour l'orbite et le propriétaire choisis ; le propriétaire choisi est surligné en cuivre.",
@@ -149,6 +151,7 @@ const FR: Record<string, string> = {
   orbit_GHO: "Croise GEO–super-GEO", orbit_HAO: "Au-delà de GEO", orbit_UFO: "Sans données d'orbite",
 };
 const IT: Record<string, string> = {
+  colMain: "Tipo più frequente",
   allOrbits: "Tutte le orbite terrestri", orbit: "Orbita", owner: "Proprietario", allOwners: "Tutti i proprietari ({n})", reset: "Reimposta",
   controlsAria: "Filtra la dashboard per orbita e proprietario",
   scopeNote: "SATCAT al {date}. Ogni grafico, numero e curiosità qui sotto si ricalcola per l'orbita e il proprietario scelti; il proprietario scelto è evidenziato in rame.",
@@ -223,6 +226,7 @@ const IT: Record<string, string> = {
   orbit_GHO: "Attraversa GEO–super-GEO", orbit_HAO: "Oltre GEO", orbit_UFO: "Senza dati orbitali",
 };
 const PT: Record<string, string> = {
+  colMain: "Tipo mais comum",
   allOrbits: "Todas as órbitas terrestres", orbit: "Órbita", owner: "Dono", allOwners: "Todos os donos ({n})", reset: "Redefinir",
   controlsAria: "Filtrar o painel por órbita e dono",
   scopeNote: "SATCAT em {date}. Cada gráfico, número e curiosidade abaixo é recalculado para a órbita e o dono escolhidos; o dono escolhido fica destacado em cobre.",
@@ -297,6 +301,7 @@ const PT: Record<string, string> = {
   orbit_GHO: "Cruza GEO–supra-GEO", orbit_HAO: "Além de GEO", orbit_UFO: "Sem dados de órbita",
 };
 const JA: Record<string, string> = {
+  colMain: "最も多い種類",
   allOrbits: "すべての地球周回軌道", orbit: "軌道", owner: "所有者", allOwners: "すべての所有者（{n}）", reset: "リセット",
   controlsAria: "軌道と所有者でダッシュボードを絞り込む",
   scopeNote: "SATCAT（{date}時点）。以下のグラフ、数値、豆知識はすべて選んだ軌道と所有者で再計算されます。選んだ所有者は銅色で強調します。",
@@ -371,6 +376,7 @@ const JA: Record<string, string> = {
   orbit_GHO: "GEO–超GEO横断", orbit_HAO: "GEOより遠方", orbit_UFO: "軌道データなし",
 };
 const ZH: Record<string, string> = {
+  colMain: "最多的类别",
   allOrbits: "所有地球轨道", orbit: "轨道", owner: "所有者", allOwners: "所有所有者（{n}）", reset: "重置",
   controlsAria: "按轨道和所有者筛选仪表板",
   scopeNote: "SATCAT 数据截至 {date}。下方每张图表、每个数字和趣闻都会按所选轨道和所有者重新计算；所选所有者以铜色突出显示。",

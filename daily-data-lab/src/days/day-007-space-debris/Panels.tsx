@@ -1,7 +1,7 @@
 import StudyFacts from "../StudyFacts.jsx";
-import { useState } from "react";
-import { type Cause, type Cls, type RcsClass, CLASSES, CLS_COLOR, OWNERS } from "./data";
+import { type Cause, type Cls, type RcsClass, CLASSES, OWNERS } from "./data";
 import { tr, num, pct } from "./text";
+import { type Column, DataTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -31,47 +31,21 @@ export const ownerName = (code: string) => OWNERS.find((o) => o.code === code)?.
 
 /* ---------- sortable owner table: every owner, no cut-off ---------- */
 export interface OwnerStat { code: string; counts: number[]; total: number }
-type Key = "name" | "total" | Cls | "junkShare";
 export function OwnerTable({ rows, focus, onSelect, language }: { rows: OwnerStat[]; focus: string; onSelect: (code: string) => void; language: string }) {
-  const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "total", desc: true });
-  const val = (r: OwnerStat, k: Key): string | number =>
-    k === "name" ? ownerName(r.code) : k === "total" ? r.total : k === "junkShare" ? (r.total ? 1 - r.counts[0] / r.total : 0) : r.counts[CLASSES.indexOf(k)];
-  const sorted = [...rows].sort((a, b) => {
-    const x = val(a, sort.key), y = val(b, sort.key);
-    const d = typeof x === "string" ? x.localeCompare(y as string, language) : (x as number) - (y as number);
-    return (sort.desc ? -d : d) || b.total - a.total;
-  });
-  const click = (k: Key) => setSort((s) => (s.key === k ? { key: k, desc: !s.desc } : { key: k, desc: k !== "name" }));
-  const COLS: [Key, string][] = [
-    ["name", tr(language, "colOwner", "Owner")], ["total", tr(language, "colTotal", "In orbit")],
-    ...CLASSES.map((c) => [c, clsName(c, language)] as [Key, string]), ["junkShare", tr(language, "colJunk", "Junk share")],
+  const junk = (r: OwnerStat) => (r.total ? 1 - r.counts[0] / r.total : null);
+  const main = (r: OwnerStat) => clsName(CLASSES[r.counts.indexOf(Math.max(...r.counts))], language);
+  const columns: Column<OwnerStat>[] = [
+    { key: "name", label: tr(language, "colOwner", "Owner"), header: true, value: (r) => ownerName(r.code), text: (r) => r.code,
+      render: (r) => <><button type="button" className="el-link" aria-pressed={r.code === focus} onClick={() => onSelect(r.code === focus ? "" : r.code)}>{ownerName(r.code)}</button> <span className="el-n">{r.code}</span></> },
+    { key: "main", label: tr(language, "colMain", "Most objects"), value: main, filter: true },
+    { key: "total", label: tr(language, "colTotal", "In orbit"), numeric: true },
+    ...CLASSES.map((c, i): Column<OwnerStat> => ({ key: c, label: clsName(c, language), numeric: true, value: (r) => r.counts[i] || null,
+      render: (r) => (r.counts[i] ? num(r.counts[i], language) : "—") })),
+    { key: "junkShare", label: tr(language, "colJunk", "Junk share"), numeric: true, value: junk, render: (r) => (junk(r) == null ? "—" : pct(junk(r)!, language)) },
   ];
   return (
     <div>
-      <div className="lp-table-wrap el-table-scroll">
-        <table className="lp-table fw-table">
-          <thead><tr>
-            {COLS.map(([k, label]) => (
-              <th key={k} scope="col" className={k === "name" ? "" : "num"} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"}>
-                <button type="button" className="fw-sort" onClick={() => click(k)}>
-                  {k !== "name" && k !== "total" && k !== "junkShare" && <i className="fw-sw" style={{ background: CLS_COLOR[k] }} />}
-                  {label}{sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}
-                </button>
-              </th>
-            ))}
-          </tr></thead>
-          <tbody>
-            {sorted.map((r) => (
-              <tr key={r.code} className={r.code === focus ? "on fw-tr--hl" : ""}>
-                <th scope="row"><button type="button" className="el-link" aria-pressed={r.code === focus} onClick={() => onSelect(r.code === focus ? "" : r.code)}>{ownerName(r.code)}</button> <span className="el-n">{r.code}</span></th>
-                <td className="num">{num(r.total, language)}</td>
-                {r.counts.map((v, i) => <td key={i} className="num">{v ? num(v, language) : "—"}</td>)}
-                <td className="num">{r.total ? pct(1 - r.counts[0] / r.total, language) : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable rows={rows} columns={columns} rowKey={(r) => r.code} language={language} sort={{ key: "total" }} selected={focus || null} highlight={(r) => r.code === focus} />
       <p className="lp-small">{tr(language, "tableNote", "Click a column to sort and an owner to filter the page. Owners are CelesTrak's: a country, an international agency, or a company. Debris counts under the owner of the object it came from. CIS covers the former Soviet Union and Russia.")}</p>
     </div>
   );

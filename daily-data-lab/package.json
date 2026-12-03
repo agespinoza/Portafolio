@@ -8,9 +8,12 @@
   "author": "Alicia Espinoza",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-days.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/check-days.mjs && node --test scripts/test-lib.mjs && tsc --noEmit && vite build",
     "new-day": "node scripts/new-day.mjs",
     "check:days": "node scripts/check-days.mjs",
+    "check:refs": "node scripts/check-refs.mjs",
+    "day": "node scripts/run-day.mjs",
+    "test": "node --test scripts/test-lib.mjs",
     "preview": "vite preview",
     "snapshot": "node scripts/snapshot.mjs",
     "snapshot:glowworms": "node scripts/snapshot-glowworms.mjs",

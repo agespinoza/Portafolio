@@ -1,5 +1,6 @@
 // Day 011 · Italian.
 export const IT: Record<string, string> = {
+  grownYes: "Coltivata qui", grownNo: "Non coltivata qui",
   world: "Mondo",
   f1Head: "Il mondo commercia più vaniglia di quanta ne raccolga", f1: "Nel {y} i paesi hanno dichiarato {x} t di esportazioni di vaniglia a fronte di {p} t raccolte: i baccelli vengono trattati, selezionati e rivenduti, quindi attraversano più di una frontiera. Un chilogrammo vale circa {k} US$, contro {c} del peperoncino secco.",
   f2Head: "Il pepe nero si è trasferito in Vietnam", f2: "Nel 1961 il Vietnam raccoglieva {v61} t di pepe; nel {y} {v24} t, il {s} del mondo, e ne ha venduto all'estero per {u}. Le antiche coste del pepe, India, Malesia e Indonesia, producevano il {old} del pepe mondiale nel 1961.",

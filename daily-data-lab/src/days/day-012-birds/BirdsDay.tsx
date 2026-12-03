@@ -6,6 +6,7 @@ import {
   CELLS, EXCLUDED, FW_EFFORT, OCC, globalRate, isThreatened, peakOf, sonAzRate, sum,
 } from "./data";
 import { type BarRow, type Slice, BarChartCard, DonutCard } from "../day-006-food-waste/Charts";
+import { DataTable } from "../kit";
 import MigrationMap, { type MapMode, VIEWS } from "./MigrationMap";
 import { CellProfile, ConnectingDays, HeatmapCard, KpiCard, RankingTable, SpeciesProfile, TrackPlayer, iucnLabel, regionLabel, spName } from "./Panels";
 import { tr, num, pc, big, fmtDate, monthName } from "./text";
@@ -321,20 +322,14 @@ export default function BirdsDay() {
         </p>
         <details className="bd-datasets">
           <summary>{tr(language, "dsTitle", "GBIF datasets contributing the most records ({n})", { n: DATASETS.length })}</summary>
-          <div className="lp-table-wrap">
-            <table className="lp-table">
-              <thead><tr><th scope="col">{tr(language, "dsName", "Dataset")}</th><th scope="col">{tr(language, "dsPublisher", "Publisher")}</th><th scope="col" className="num">{tr(language, "dsRecords", "Records")}</th><th scope="col">{tr(language, "dsLicense", "Licence")}</th><th scope="col">DOI</th></tr></thead>
-              <tbody>
-                {DATASETS.map((d) => (
-                  <tr key={d.key}>
-                    <td><a href={`https://www.gbif.org/dataset/${d.key}`} target="_blank" rel="noopener">{d.title}</a></td><td>{d.publisher}</td>
-                    <td className="num">{num(d.records, language)}</td><td>{d.license?.replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\//, "").replace(/\/legalcode$/, "")}</td>
-                    <td>{d.doi ? <a href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener">{d.doi}</a> : "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable rows={DATASETS} rowKey={(d) => d.key} language={language} sort={{ key: "records" }} pageSize={10} columns={[
+            { key: "title", label: tr(language, "dsName", "Dataset"), render: (d) => <a href={`https://www.gbif.org/dataset/${d.key}`} target="_blank" rel="noopener">{d.title}</a> },
+            { key: "publisher", label: tr(language, "dsPublisher", "Publisher"), filter: true },
+            { key: "records", label: tr(language, "dsRecords", "Records"), numeric: true },
+            { key: "license", label: tr(language, "dsLicense", "Licence"), filter: true,
+              value: (d) => d.license?.replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\//, "").replace(/\/legalcode$/, "") ?? null },
+            { key: "doi", label: "DOI", render: (d) => (d.doi ? <a href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener">{d.doi}</a> : "—") },
+          ]} />
           <p className="lp-small">{tr(language, "dsNote", "Top ten datasets per species by records (GBIF dataset facet); together they hold most, not all, of the records.")}</p>
         </details>
         <BirdSources checkedOn={fmtDate("2026-11-29", language)} language={language} />

@@ -1,7 +1,7 @@
 import StudyFacts from "../StudyFacts.jsx";
-import { useState } from "react";
 import { type Country, COUNTRIES, HIGHLIGHT, confColor, isMeasured } from "./data";
 import { tr, num, countryName } from "./text";
+import { type Column, DataTable as KitTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -16,58 +16,26 @@ export const incomeName = (r: string, language: string) => tr(language, `income_
 export const cName = (c: Country, language: string) => countryName(c.iso2, c.name, language);
 
 /* ---------- sortable country table ---------- */
-type Key = "name" | "pop" | "householdKgCap" | "foodServiceKgCap" | "retailKgCap" | "totalT" | "confidence" | "pou" | "tempC";
 export function DataTable({ rows, focus, language }: { rows: Country[]; focus?: string; language: string }) {
-  const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "totalT", desc: true });
-  const [limit, setLimit] = useState(25);
-  const COLS: [Key, string, string, boolean][] = [
-    ["name", "colCountry", "Country", false], ["pop", "colPop", "Population (M)", true], ["householdKgCap", "colHh", "Household kg/cap", true],
-    ["foodServiceKgCap", "colFs", "Food service kg/cap", true], ["retailKgCap", "colRt", "Retail kg/cap", true], ["totalT", "colTotal", "Total (kt)", true],
-    ["confidence", "colConf", "Confidence", false], ["pou", "colPou", "Undernourished %", true], ["tempC", "colTemp", "Mean temp °C", true],
-  ];
-  const val = (c: Country, k: Key): string | number => (k === "name" ? cName(c, language) : k === "confidence" ? ["High", "Medium", "Eurostat", "Low", "Very low"].indexOf(c.confidence) : (c[k] ?? -Infinity) as number);
-  const sorted = [...rows].sort((a, b) => {
-    const x = val(a, sort.key), y = val(b, sort.key);
-    const d = typeof x === "string" ? x.localeCompare(y as string, language) : (x as number) - (y as number);
-    return sort.desc ? -d : d;
-  });
-  // Mexico, the USA and the selected country always stay visible, even beyond the current page.
   const on = (iso3: string) => HIGHLIGHT.has(iso3) || iso3 === focus;
-  const shown = [...sorted.slice(0, limit), ...sorted.slice(limit).filter((c) => on(c.iso3))];
-  const click = (k: Key, numeric: boolean) => setSort((s) => (s.key === k ? { key: k, desc: !s.desc } : { key: k, desc: numeric }));
+  const n = (v: number | null, d = 0) => (v == null ? "—" : num(v, language, d));
+  const columns: Column<Country>[] = [
+    { key: "name", label: tr(language, "colCountry", "Country"), header: true, value: (c) => cName(c, language) },
+    { key: "region", label: tr(language, "colRegion", "Region"), value: (c) => regionName(c.region, language), filter: true },
+    { key: "income", label: tr(language, "colIncome", "Income group"), value: (c) => incomeName(c.incomeGroup, language), filter: true },
+    { key: "pop", label: tr(language, "colPop", "Population (M)"), numeric: true, render: (c) => num(c.pop / 1e6, language, 1) },
+    { key: "householdKgCap", label: tr(language, "colHh", "Household kg/cap"), numeric: true, render: (c) => n(c.householdKgCap) },
+    { key: "foodServiceKgCap", label: tr(language, "colFs", "Food service kg/cap"), numeric: true, render: (c) => n(c.foodServiceKgCap) },
+    { key: "retailKgCap", label: tr(language, "colRt", "Retail kg/cap"), numeric: true, render: (c) => n(c.retailKgCap) },
+    { key: "totalT", label: tr(language, "colTotal", "Total (kt)"), numeric: true, render: (c) => num(c.totalT / 1e3, language) },
+    { key: "confidence", label: tr(language, "colConf", "Confidence"), value: (c) => ["High", "Medium", "Eurostat", "Low", "Very low"].indexOf(c.confidence),
+      filter: (c) => confName(c.confidence, language), render: (c) => <><i className="fw-sw" style={{ background: confColor(c.confidence) }} />{confName(c.confidence, language)}</> },
+    { key: "pou", label: tr(language, "colPou", "Undernourished %"), numeric: true, render: (c) => (c.pou == null ? "—" : c.pouFloor ? "<2.5" : num(c.pou, language, 1)) },
+    { key: "tempC", label: tr(language, "colTemp", "Mean temp °C"), numeric: true, render: (c) => n(c.tempC, 1) },
+  ];
   return (
     <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table fw-table">
-          <thead><tr>
-            {COLS.map(([k, key, en, numeric]) => (
-              <th key={k} scope="col" className={numeric ? "num" : ""} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"}>
-                <button type="button" className="fw-sort" onClick={() => click(k, numeric)}>{tr(language, key, en)}{sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}</button>
-              </th>
-            ))}
-          </tr></thead>
-          <tbody>
-            {shown.map((c) => (
-              <tr key={c.iso3} className={on(c.iso3) ? "on fw-tr--hl" : ""}>
-                <th scope="row">{cName(c, language)}</th>
-                <td className="num">{num(c.pop / 1e6, language, 1)}</td>
-                <td className="num">{num(c.householdKgCap, language)}</td>
-                <td className="num">{c.foodServiceKgCap == null ? "—" : num(c.foodServiceKgCap, language)}</td>
-                <td className="num">{c.retailKgCap == null ? "—" : num(c.retailKgCap, language)}</td>
-                <td className="num">{num(c.totalT / 1e3, language)}</td>
-                <td><i className="fw-sw" style={{ background: confColor(c.confidence) }} />{confName(c.confidence, language)}</td>
-                <td className="num">{c.pou == null ? "—" : c.pouFloor ? "<2.5" : num(c.pou, language, 1)}</td>
-                <td className="num">{c.tempC == null ? "—" : num(c.tempC, language, 1)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {sorted.length > limit && (
-        <button type="button" className="gw-reset el-more" onClick={() => setLimit((n) => n + 25)}>
-          {tr(language, "showMore", "Show more ({n} left)", { n: num(sorted.length - limit, language) })}
-        </button>
-      )}
+      <KitTable rows={rows} columns={columns} rowKey={(c) => c.iso3} language={language} sort={{ key: "totalT" }} highlight={(c) => on(c.iso3)} pin={(c) => on(c.iso3)} />
       <p className="lp-small">{tr(language, "tableNote", "Click a column to sort. Food service and retail for EU countries are Eurostat-reported values. \"<2.5\" is FAO's reporting floor for undernourishment. Mexico and the United States stay visible.")}</p>
     </div>
   );

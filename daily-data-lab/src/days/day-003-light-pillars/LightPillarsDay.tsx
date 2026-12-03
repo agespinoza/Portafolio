@@ -10,6 +10,7 @@ import WorldMap, { VIEWS } from "./WorldMap";
 import { YearChart, SeasonChart, StripPlot, Scatter, WX_VARS, type Unit, type WxVar } from "./Charts";
 import { RecordCard, Comparator, Catalog, qualityFlags, EV_TEXT } from "./Panels";
 import Simulator from "./Simulator";
+import { SourcesTable } from "../Research";
 import { tr, num, fmt1, pct, fmtDate } from "./text";
 
 export const REFS: { text: string; doi: string }[] = [
@@ -486,19 +487,7 @@ function Method({ language }: { language: string }) {
         <p>{tr(language, "method1", "Photos: every file in the listed Wikimedia Commons categories (one level deep, plus the sun-pillar country categories), keeping those with a capture date from the EXIF or the file's information template between {from} and {to}. Countries come from point-in-polygon tests against Natural Earth. Weather: the Open-Meteo archive (ERA5 and ERA5-Land) at the photo's coordinates, at the capture hour in the location's time zone, or as a daily mean without a time. Camera clocks are assumed to show local time. Sun elevation uses the NOAA solar-position equations.", { from: WINDOW[0], to: WINDOW[1] })}</p>
         <p>{tr(language, "method2", "Statistics: shares use 95% Wilson intervals; distributions show medians and interquartile ranges; an event merges photos by the same author on the same day within 25 km. Missing values stay empty. The simulator is an illustrative model, separate from the observational data. Snapshot accessed {date}.", { date: accessed })}</p>
       </div>
-      <div className="lp-table-wrap">
-        <table className="lp-table lp-sources">
-          <thead><tr>
-            <th scope="col">{tr(language, "srcInst", "Institution")}</th><th scope="col">{tr(language, "srcTitle", "Title")}</th><th scope="col">{tr(language, "srcPub", "Published")}</th>
-            <th scope="col">{tr(language, "srcCover", "Coverage")}</th><th scope="col">{tr(language, "srcLicense", "License")}</th><th scope="col">{tr(language, "srcLimits", "Limitations")}</th><th scope="col">{tr(language, "srcUse", "Use here")}</th>
-          </tr></thead>
-          <tbody>
-            {SRC.map((s) => (
-              <tr key={s.url}><td>{s.inst}</td><td><a href={s.url} target="_blank" rel="noopener">{s.title}</a></td><td>{s.pub}</td><td>{s.cover}</td><td>{s.license}</td><td>{s.limits}</td><td>{s.use}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <SourcesTable sources={SRC} language={language} />
       <p className="lp-small">{tr(language, "accessedAll", "All links were checked on {date}.", { date: accessed })}</p>
       <h3>{tr(language, "refsTitle", "References (DOIs checked against Crossref and doi.org)")}</h3>
       <ol className="lp-refs">

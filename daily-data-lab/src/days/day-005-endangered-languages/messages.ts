@@ -1,6 +1,7 @@
 // Day 005 translations. English is written next to each call (see text.ts); these hold the rest.
 // Spanish is Mexican Spanish: decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 const ES: Record<string, string> = {
+  filterBig: "{n} o más lenguas vivas", filterSmall: "Menos de {n}",
   mapSub0: "{n} lenguas maternas habladas en Glottolog 5.4, un punto por lengua en su ubicación de Glottolog.", mapFaded: "Los puntos fuera del filtro actual se ven tenues.",
   covReadTitle: "Cómo leer la cobertura", covRead: "Grambank codifica el {gb} de las {n} lenguas y WALS el {wals}. Las lenguas vivas tienen una cobertura parecida sea cual sea su nivel de peligro; las extintas son las menos cubiertas, muchas veces porque se registró muy poco para responder las preguntas.",
   world: "Mundo", controlsAria: "Busca una lengua y filtra el tablero", search: "Lengua",
@@ -70,6 +71,7 @@ const ES: Record<string, string> = {
 };
 
 const FR: Record<string, string> = {
+  filterBig: "{n} langues vivantes ou plus", filterSmall: "Moins de {n}",
   mapSub0: "{n} langues maternelles parlées dans Glottolog 5.4, un point par langue à son emplacement Glottolog.", mapFaded: "Les points hors du filtre actuel sont estompés.",
   covReadTitle: "Lire la couverture", covRead: "Grambank code {gb} des {n} langues et WALS {wals}. Les langues vivantes sont couvertes à des taux proches quel que soit leur statut ; les langues éteintes le sont le moins, souvent parce que trop peu a été consigné pour répondre aux questions.",
   world: "Monde", controlsAria: "Chercher une langue et filtrer le tableau de bord", search: "Langue",
@@ -139,6 +141,7 @@ const FR: Record<string, string> = {
 };
 
 const IT: Record<string, string> = {
+  filterBig: "{n} o più lingue vive", filterSmall: "Meno di {n}",
   mapSub0: "{n} lingue materne parlate in Glottolog 5.4, un punto per lingua nella sua posizione Glottolog.", mapFaded: "I punti fuori dal filtro attuale sono sbiaditi.",
   covReadTitle: "Come leggere la copertura", covRead: "Grambank codifica il {gb} delle {n} lingue e WALS il {wals}. Le lingue vive sono coperte in misura simile qualunque sia il loro stato; le estinte sono le meno coperte, spesso perché è stato registrato troppo poco per rispondere alle domande.",
   world: "Mondo", controlsAria: "Cerca una lingua e filtra la dashboard", search: "Lingua",
@@ -208,6 +211,7 @@ const IT: Record<string, string> = {
 };
 
 const JA: Record<string, string> = {
+  filterBig: "存命言語{n}以上", filterSmall: "{n}未満",
   mapSub0: "Glottolog 5.4の話し言葉の第一言語{n}。1言語につき1点をGlottologの位置に表示。", mapFaded: "現在のフィルタ外の点は薄く表示されます。",
   covReadTitle: "カバー率の読み方", covRead: "Grambankは{n}言語の{gb}を、WALSは{wals}をコード化しています。話者のいる言語は危機度にかかわらず同程度にカバーされ、最も少ないのは消滅言語です。質問に答えられるほどの記録が残っていないことが多いためです。",
   world: "世界", controlsAria: "言語を検索し、ダッシュボードを絞り込む", search: "言語",
@@ -277,6 +281,7 @@ const JA: Record<string, string> = {
 };
 
 const PT: Record<string, string> = {
+  filterBig: "{n} ou mais línguas vivas", filterSmall: "Menos de {n}",
   "mapSub0": "{n} falava os primeiros idiomas em Glottolog 5.4, um ponto por idioma em seu ponto Glottolog.",
   "mapFaded": "Os pontos fora do filtro atual ficam desbotados.",
   "covReadTitle": "Lendo a cobertura",
@@ -411,6 +416,7 @@ const PT: Record<string, string> = {
 };
 
 const ZH: Record<string, string> = {
+  filterBig: "现存语言{n}种及以上", filterSmall: "少于{n}种",
   "mapSub0": "{n} 在 Glottolog 5.4 中使用第一种语言，每种语言在其 Glottolog 点上有一个点。",
   "mapFaded": "当前过滤器外部的点会变淡。",
   "covReadTitle": "阅读报道",

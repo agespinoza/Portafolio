@@ -1,8 +1,9 @@
 // Day 013 panels: a cumulative step line (scripts by Unicode version), the glyph samples of the six highlighted
 // scripts, and the sortable table of every script. Bars, donuts and the scatter reuse Day 006's charts.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { type Region, type Script, type ScriptType, type Status, TYPE_COLOR, glyph } from "./data";
 import { tr, num, big, year } from "./text";
+import { type Column, DataTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -89,75 +90,27 @@ export function GlyphSamplesCard({ list, active, onPick, language }: { list: Scr
 }
 
 /* ---------- sortable table ---------- */
-type Key = "name" | "type" | "status" | "originYear" | "region" | "charCount" | "unicodeVersion" | "users";
 const verKey = (v: string | null) => (v ? v.split(".").reduce((a, x, i) => a + Number(x) * (i ? 1 : 100), 0) : Infinity);
 export function ScriptsTable({ list, selected, onPick, language }: { list: Script[]; selected: string | null; onPick: (code: string) => void; language: string }) {
-  const [key, setKey] = useState<Key>("users");
-  const [asc, setAsc] = useState(false);
-  const [q, setQ] = useState("");
-  const [all, setAll] = useState(false);
-  const rows = useMemo(() => {
-    const val = (s: Script): number | string => {
-      switch (key) {
-        case "name": return s.name;
-        case "type": return typeLabel(s.type, language);
-        case "status": return s.status;
-        case "region": return regionLabel(s.region, language);
-        case "originYear": return s.originYear ?? (asc ? Infinity : -Infinity);
-        case "unicodeVersion": return verKey(s.unicodeVersion) === Infinity ? (asc ? Infinity : -Infinity) : verKey(s.unicodeVersion);
-        case "users": return s.users ?? -1;
-        default: return s.charCount;
-      }
-    };
-    const f = q.trim().toLowerCase();
-    return list.filter((s) => !f || s.name.toLowerCase().includes(f) || s.code.toLowerCase().includes(f))
-      .sort((a, b) => { const x = val(a), y = val(b); const c = typeof x === "string" ? x.localeCompare(String(y), language) : x - (y as number); return asc ? c : -c; });
-  }, [list, key, asc, q, language]);
-  const shown = all || q ? rows : rows.slice(0, 40);
-  const head = (k: Key, label: string, isNum = false) => (
-    <th scope="col" className={isNum ? "num" : undefined} aria-sort={key === k ? (asc ? "ascending" : "descending") : "none"}>
-      <button type="button" className="ws-sort" onClick={() => { if (key === k) setAsc(!asc); else { setKey(k); setAsc(k === "name" || k === "originYear" || k === "unicodeVersion"); } }}>
-        {label}{key === k ? (asc ? " ↑" : " ↓") : ""}
-      </button>
-    </th>
-  );
+  const columns: Column<Script>[] = [
+    { key: "name", label: tr(language, "colName", "Script"), header: true, text: (s) => s.code,
+      render: (s) => <><span className="ws-dot" style={{ background: TYPE_COLOR[s.type] }} aria-hidden="true" />{s.name} <span className="mono ws-faint">{s.code}</span></> },
+    { key: "type", label: tr(language, "colType", "Type"), value: (s) => typeLabel(s.type, language), filter: true,
+      render: (s) => `${typeLabel(s.type, language)}${s.typeSource === "editorial" ? " *" : ""}` },
+    { key: "status", label: tr(language, "colStatus", "Status"), value: (s) => statusLabel(s.status, language), filter: true },
+    { key: "originYear", label: tr(language, "colOrigin", "Origin"), numeric: true,
+      render: (s) => (s.originYear == null ? "—" : `${s.originPrecision === "century" || s.originPrecision === "millennium" ? "c. " : ""}${year(s.originYear, language)}`) },
+    { key: "region", label: tr(language, "colRegion", "Region of origin"), value: (s) => regionLabel(s.region, language), filter: true },
+    { key: "charCount", label: tr(language, "colChars", "Characters"), numeric: true, value: (s) => (s.encoded ? s.charCount : null),
+      render: (s) => (s.encoded ? num(s.charCount, language) : tr(language, "notEncoded", "not encoded")) },
+    { key: "unicodeVersion", label: tr(language, "colVersion", "Unicode"), numeric: true, value: (s) => (s.unicodeVersion ? verKey(s.unicodeVersion) : null),
+      render: (s) => (s.unicodeVersion ? `${s.unicodeVersion} (${s.unicodeYear})` : "—") },
+    { key: "users", label: tr(language, "colUsers", "Readers (CLDR est.)"), numeric: true, value: (s) => s.users || null, render: (s) => (s.users ? big(s.users, language) : "—") },
+  ];
   return (
     <div>
-      <label className="ws-search"><span className="mono">{tr(language, "search", "Find a script")}</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr(language, "searchPh", "Name or ISO 15924 code")} />
-      </label>
-      <div className="lp-table-wrap">
-        <table className="lp-table ws-table">
-          <thead><tr>
-            {head("name", tr(language, "colName", "Script"))}
-            {head("type", tr(language, "colType", "Type"))}
-            {head("status", tr(language, "colStatus", "Status"))}
-            {head("originYear", tr(language, "colOrigin", "Origin"), true)}
-            {head("region", tr(language, "colRegion", "Region of origin"))}
-            {head("charCount", tr(language, "colChars", "Characters"), true)}
-            {head("unicodeVersion", tr(language, "colVersion", "Unicode"), true)}
-            {head("users", tr(language, "colUsers", "Readers (CLDR est.)"), true)}
-          </tr></thead>
-          <tbody>
-            {shown.map((s) => (
-              <tr key={s.code} className={s.code === selected ? "ws-row--on" : undefined} onClick={() => onPick(s.code)}>
-                <td><span className="ws-dot" style={{ background: TYPE_COLOR[s.type] }} aria-hidden="true" />{s.name} <span className="mono ws-faint">{s.code}</span></td>
-                <td>{typeLabel(s.type, language)}{s.typeSource === "editorial" ? " *" : ""}</td>
-                <td>{statusLabel(s.status, language)}</td>
-                <td className="num">{s.originYear == null ? "—" : `${s.originPrecision === "century" || s.originPrecision === "millennium" ? "c. " : ""}${year(s.originYear, language)}`}</td>
-                <td>{regionLabel(s.region, language)}</td>
-                <td className="num">{s.encoded ? num(s.charCount, language) : tr(language, "notEncoded", "not encoded")}</td>
-                <td className="num">{s.unicodeVersion ? `${s.unicodeVersion} (${s.unicodeYear})` : "—"}</td>
-                <td className="num">{s.users ? big(s.users, language) : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="lp-small">
-        {tr(language, "tableNote", "{n} of {t} scripts shown. * Type set editorially where Wikidata gives none. Readers are CLDR-based estimates: people are counted once per language they read, so a bilingual reader counts in two scripts.", { n: shown.length, t: rows.length })}
-        {!q && rows.length > 40 && <> <button type="button" className="ws-more" onClick={() => setAll(!all)}>{all ? tr(language, "showLess", "Show 40") : tr(language, "showAll", "Show all {n}", { n: rows.length })}</button></>}
-      </p>
+      <DataTable rows={list} columns={columns} rowKey={(s) => s.code} language={language} sort={{ key: "users" }} selected={selected} onRowClick={(s) => onPick(s.code)} />
+      <p className="lp-small">{tr(language, "tableNote", "{n} of {t} scripts shown. * Type set editorially where Wikidata gives none. Readers are CLDR-based estimates: people are counted once per language they read, so a bilingual reader counts in two scripts.", { n: list.length, t: list.length })}</p>
     </div>
   );
 }

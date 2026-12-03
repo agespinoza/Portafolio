@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { type Iucn, type Species, BY_ID, IUCN_COLOR, MONTHS, SPECIES, cellCentre, cellYear, globalRate, peakOf, sonAzRate, sum } from "./data";
 import { tr, num, pc, monthName } from "./text";
+import { type Column, DataTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -107,57 +108,21 @@ export function HeatmapCard({ mode, onPick, language }: { mode: "count" | "rate"
 }
 
 /* ---------- ranking ---------- */
-type Key = "name" | "iucn" | "shiftKm" | "total" | "americas" | "sonAz";
 const IUCN_RANK: Record<Iucn, number> = { CR: 5, EN: 4, VU: 3, NT: 2, LC: 1, DD: 0 };
 export function RankingTable({ selected, onPick, language }: { selected: string; onPick: (id: string) => void; language: string }) {
-  const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "shiftKm", desc: true });
-  const val = (s: Species, k: Key): string | number => {
-    switch (k) {
-      case "name": return spName(s, language);
-      case "iucn": return IUCN_RANK[s.iucnStatus];
-      case "shiftKm": return s.shiftKm ?? -1;
-      case "total": return s.total;
-      case "americas": return s.regionPct.americas;
-      default: return sum(s.sonAz);
-    }
-  };
-  const rows = [...SPECIES].sort((a, b) => {
-    const x = val(a, sort.key), y = val(b, sort.key);
-    const d = typeof x === "string" ? x.localeCompare(y as string, language) : (x as number) - (y as number);
-    return (sort.desc ? -d : d) || b.total - a.total;
-  });
-  const COLS: [Key, string, string, boolean][] = [
-    ["name", "colSpecies", "Species", false], ["iucn", "colIucn", "IUCN", true], ["shiftKm", "colShift", "Seasonal shift, km", true],
-    ["total", "colRecords", "GBIF records", true], ["americas", "colAmericas", "In the Americas", true], ["sonAz", "colSonAz", "Sonora + Arizona", true],
+  const columns: Column<Species>[] = [
+    { key: "name", label: tr(language, "colSpecies", "Species"), header: true, value: (s) => spName(s, language), text: (s) => s.sciName,
+      render: (s) => <><button type="button" className="ds-link" onClick={() => onPick(s.id)}>{spName(s, language)}</button> <small className="bd-sci"><i>{s.sciName}</i></small></> },
+    { key: "iucn", label: tr(language, "colIucn", "IUCN"), numeric: true, value: (s) => IUCN_RANK[s.iucnStatus], filter: (s) => iucnLabel(s.iucnStatus, language),
+      render: (s) => <span className="bd-badge" style={{ background: IUCN_COLOR[s.iucnStatus] }} title={iucnLabel(s.iucnStatus, language)}>{s.iucnStatus}</span> },
+    { key: "shiftKm", label: tr(language, "colShift", "Seasonal shift, km"), numeric: true, value: (s) => s.shiftKm, render: (s) => (s.shiftKm == null ? "—" : num(s.shiftKm, language)) },
+    { key: "total", label: tr(language, "colRecords", "GBIF records"), numeric: true },
+    { key: "americas", label: tr(language, "colAmericas", "In the Americas"), numeric: true, value: (s) => s.regionPct.americas, render: (s) => pc(s.regionPct.americas, language) },
+    { key: "sonAz", label: tr(language, "colSonAz", "Sonora + Arizona"), numeric: true, value: (s) => sum(s.sonAz), render: (s) => num(sum(s.sonAz), language) },
   ];
-  const click = (k: Key, numeric: boolean) => setSort((s) => (s.key === k ? { key: k, desc: !s.desc } : { key: k, desc: numeric }));
   return (
     <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table fw-table">
-          <thead><tr>
-            <th scope="col" className="num">#</th>
-            {COLS.map(([k, key, en, numeric]) => (
-              <th key={k} scope="col" className={numeric ? "num" : ""} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"}>
-                <button type="button" className="fw-sort" onClick={() => click(k, numeric)}>{tr(language, key, en)}{sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}</button>
-              </th>
-            ))}
-          </tr></thead>
-          <tbody>
-            {rows.map((s, i) => (
-              <tr key={s.id} className={s.id === selected ? "on fw-tr--hl" : ""}>
-                <td className="num">{i + 1}</td>
-                <th scope="row"><button type="button" className="ds-link" onClick={() => onPick(s.id)}>{spName(s, language)}</button> <small className="bd-sci"><i>{s.sciName}</i></small></th>
-                <td className="num"><span className="bd-badge" style={{ background: IUCN_COLOR[s.iucnStatus] }} title={iucnLabel(s.iucnStatus, language)}>{s.iucnStatus}</span></td>
-                <td className="num">{s.shiftKm == null ? "—" : num(s.shiftKm, language)}</td>
-                <td className="num">{num(s.total, language)}</td>
-                <td className="num">{pc(s.regionPct.americas, language)}</td>
-                <td className="num">{num(sum(s.sonAz), language)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable rows={SPECIES} columns={columns} rowKey={(s) => s.id} language={language} sort={{ key: "shiftKm" }} rank selected={selected} highlight={(s) => s.id === selected} />
       <p className="lp-small">{tr(language, "tableNote", "Seasonal shift: how far the median latitude of a species' GBIF records moves between months (months with at least 50 records), in kilometres along a meridian. It measures where records are, not tracked birds, and observers are unevenly spread, so it is a lower, biased bound on the distance flown. Population trends are missing: the IUCN API needs a token.")}</p>
     </div>
   );

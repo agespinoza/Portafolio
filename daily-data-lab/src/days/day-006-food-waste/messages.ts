@@ -1,6 +1,7 @@
 // Day 006 translations. English is written next to each call (see text.ts); these hold the rest.
 // Spanish is Mexican Spanish: decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 const ES: Record<string, string> = {
+  colRegion: "Región", colIncome: "Grupo de ingreso",
   kpiHungryNoteCountry: "{p}% de la población, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "sin estimación de FAOSTAT",
   kpiHungryNoteFloor: "menos del 2.5% de la población (piso de la FAO)",
@@ -71,6 +72,7 @@ const ES: Record<string, string> = {
 };
 
 const FR: Record<string, string> = {
+  colRegion: "Région", colIncome: "Groupe de revenu",
   kpiHungryNoteCountry: "{p} % de la population, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "pas d'estimation FAOSTAT",
   kpiHungryNoteFloor: "moins de 2,5 % de la population (seuil de la FAO)",
@@ -141,6 +143,7 @@ const FR: Record<string, string> = {
 };
 
 const IT: Record<string, string> = {
+  colRegion: "Regione", colIncome: "Fascia di reddito",
   kpiHungryNoteCountry: "{p}% della popolazione, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "nessuna stima FAOSTAT",
   kpiHungryNoteFloor: "meno del 2.5% della popolazione (soglia FAO)",
@@ -211,6 +214,7 @@ const IT: Record<string, string> = {
 };
 
 const PT: Record<string, string> = {
+  colRegion: "Região", colIncome: "Grupo de renda",
   kpiHungryNoteCountry: "{p}% da população, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "sem estimativa da FAOSTAT",
   kpiHungryNoteFloor: "menos de 2,5% da população (piso da FAO)",
@@ -281,6 +285,7 @@ const PT: Record<string, string> = {
 };
 
 const JA: Record<string, string> = {
+  colRegion: "地域", colIncome: "所得グループ",
   kpiHungryNoteCountry: "人口の{p}%、FAOSTAT 2021〜2023年",
   kpiHungryNoteNone: "FAOSTATの推計なし",
   kpiHungryNoteFloor: "人口の2.5%未満（FAOの下限）",
@@ -351,6 +356,7 @@ const JA: Record<string, string> = {
 };
 
 const ZH: Record<string, string> = {
+  colRegion: "地区", colIncome: "收入组别",
   kpiHungryNoteCountry: "人口的 {p}%，FAOSTAT 2021–2023",
   kpiHungryNoteNone: "无 FAOSTAT 估计",
   kpiHungryNoteFloor: "低于人口的 2.5%（FAO 下限）",

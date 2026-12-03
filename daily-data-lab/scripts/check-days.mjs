@@ -2,7 +2,9 @@
 //  1. registered in src/days/index.js and in ../assets/daily-data-lab-days.js;
 //  2. every literal key in tr(language, "key", …) has a translation in all six languages of the day's MESSAGES;
 //  3. no Spanish decimal comma ("10,5") in the Spanish messages (es-MX uses a decimal point);
-//  4. no leftover "TODO" in the day's folder or its registry entry (left by npm run new-day).
+//  4. no leftover "TODO" in the day's folder, its registry entry or its preview images (left by npm run new-day);
+//  5. both preview images exist (assets/img/lab-day-NNN.svg and -light.svg);
+//  6. no hand-written <table>: every table is the kit's DataTable (search, filters, sort, pages).
 // Days after BASELINE_DAY fail the build on any problem; earlier days only print warnings, unless --strict.
 // Usage: node scripts/check-days.mjs [--strict] [--day N]
 import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -86,6 +88,14 @@ for (const d of dirs) {
     const start = registry.indexOf(`slug: "${entry[1]}"`), block = registry.slice(start, registry.indexOf("\n  }", start));
     if (/\bTODO\b/.test(block)) problems.push(`TODO left in its assets/daily-data-lab-days.js entry`);
   }
+  for (const suffix of ["", "-light"]) {
+    const img = join(LAB, `../assets/img/lab-day-${String(n).padStart(3, "0")}${suffix}.svg`);
+    if (!existsSync(img)) { if (n > BASELINE_DAY || !suffix) problems.push(`preview assets/img/lab-day-${String(n).padStart(3, "0")}${suffix}.svg missing (npm run day -- ${n})`); }
+    else if (/\bTODO\b/.test(readFileSync(img, "utf8"))) problems.push(`TODO left in preview lab-day-${String(n).padStart(3, "0")}${suffix}.svg`);
+  }
+  // Every table uses the shared DataTable (search, filters, sort, pages); a hand-written <table> is not allowed.
+  const rawTables = readdirSync(dir).filter((f) => /\.(tsx|jsx)$/.test(f) && /<table[\s>]/.test(readFileSync(join(dir, f), "utf8")));
+  if (rawTables.length) problems.push(`hand-written <table> in ${rawTables.join(", ")}: use DataTable from ../kit`);
   const todos = hasTodo(dir);
   if (todos.length) problems.push(`TODO left in ${todos.join(", ")}`);
   const messages = await loadMessages(dir);

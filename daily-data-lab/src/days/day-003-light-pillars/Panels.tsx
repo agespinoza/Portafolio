@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { type Obs, type RegionId, REGIONS, PH, PHENOMENA, summary, uniqueEvents, wilson, isPillar, toCSV, toGeoJSON, download, CAPTURED_AT } from "./data";
 import { primary } from "./WorldMap";
 import { tr, num, fmt1, pct, fmtDate } from "./text";
+import { type Column, DataTable } from "../kit";
 
 /* ---------- selected record ---------- */
 export function RecordCard({ o, onClose, language }: { o: Obs; onClose: () => void; language: string }) {
@@ -136,65 +137,33 @@ function Spark({ m, months }: { m: number[]; months: string[] }) {
   );
 }
 
-/* ---------- catalog table + downloads ---------- */
-const PAGE = 12;
+/* ---------- catalog table + downloads (shared table format) ---------- */
 export function Catalog({ rows, selected, onSelect, language }: { rows: Obs[]; selected: string | null; onSelect: (id: string) => void; language: string }) {
-  const [page, setPage] = useState(0);
-  const [query, setQuery] = useState("");
-  const [desc, setDesc] = useState(true);
-  const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const r = q ? rows.filter((o) => `${o.title} ${o.country ?? ""} ${o.artist ?? ""} ${o.description ?? ""}`.toLowerCase().includes(q)) : rows;
-    return desc ? [...r].reverse() : r;
-  }, [rows, query, desc]);
-  const pages = Math.max(1, Math.ceil(list.length / PAGE));
-  const cur = Math.min(page, pages - 1);
   const stamp = CAPTURED_AT.slice(0, 10);
-  return (
-    <>
-      <div className="lp-catalog__bar">
-        <label className="lp-search">
-          <span className="sr">{tr(language, "search", "Search the catalog")}</span>
-          <input type="search" value={query} placeholder={tr(language, "searchPlaceholder", "Search title, country, author…")} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
-        </label>
-        <div className="lp-downloads" role="group" aria-label={tr(language, "downloads", "Downloads")}>
-          <span className="mono">{tr(language, "downloadN", "Download {n} filtered rows", { n: num(rows.length, language) })}</span>
-          <button type="button" onClick={() => download(`ice-optics-catalog-${stamp}.csv`, toCSV(rows), "text/csv;charset=utf-8")}>CSV</button>
-          <button type="button" onClick={() => download(`ice-optics-catalog-${stamp}.geojson`, toGeoJSON(rows), "application/geo+json")}>GeoJSON</button>
-          <button type="button" onClick={() => download(`ice-optics-catalog-${stamp}.json`, JSON.stringify(rows, null, 1), "application/json")}>JSON</button>
-        </div>
-      </div>
-      <div className="lp-table-wrap">
-        <table className="lp-table">
-          <thead>
-            <tr>
-              <th scope="col"><button type="button" className="lp-sort" onClick={() => setDesc((d) => !d)} aria-label={tr(language, "sortDate", "Sort by date")}>{tr(language, "colDate", "Date")} {desc ? "↓" : "↑"}</button></th>
-              <th scope="col">{tr(language, "colPhenomenon", "Phenomenon")}</th>
-              <th scope="col">{tr(language, "colPlace", "Place")}</th>
-              <th scope="col">{tr(language, "colEvidence", "Ev.")}</th>
-              <th scope="col">{tr(language, "colTemp", "ERA5 °C")}</th>
-              <th scope="col">{tr(language, "colSource", "Source")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.slice(cur * PAGE, cur * PAGE + PAGE).map((o) => (
-              <tr key={o.id} className={o.id === selected ? "on" : ""}>
-                <td className="mono-num">{o.date}{o.time ? <small> {o.time}</small> : null}</td>
-                <td><i className="lp-swatch" style={{ background: PH[primary(o)].color }} />{o.phenomena.map((p) => tr(language, PH[p].key, PH[p].label)).join(", ")}</td>
-                <td>{o.lat != null ? <button type="button" className="lp-linkbtn" onClick={() => onSelect(o.id)}>{o.country ?? `${fmt1(o.lat, language)}°, ${fmt1(o.lon!, language)}°`}</button> : <span className="lp-missing">—</span>}</td>
-                <td><span className={`lp-ev lp-ev--${o.evidence}`}>{o.evidence}</span>{qualityFlags(o).length ? <span className="lp-flagdot" title={qualityFlags(o).map((f) => tr(language, f.key, f.text)).join(" ")}> ⚠</span> : null}</td>
-                <td className="mono-num">{o.wx?.t != null ? fmt1(o.wx.t, language) : <span className="lp-missing">—</span>}</td>
-                <td><a href={o.url} target="_blank" rel="noopener">{tr(language, "open", "Commons")} ↗</a></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="lp-pager">
-        <button type="button" disabled={cur === 0} onClick={() => setPage(cur - 1)}>←</button>
-        <span className="mono">{tr(language, "pageOf", "Page {a} of {b} · {n} records", { a: cur + 1, b: pages, n: num(list.length, language) })}</span>
-        <button type="button" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)}>→</button>
-      </div>
-    </>
+  const phName = (o: Obs) => o.phenomena.map((p) => tr(language, PH[p].key, PH[p].label)).join(", ");
+  const columns = useMemo<Column<Obs>[]>(() => [
+    { key: "date", label: tr(language, "colDate", "Date"), value: (o) => `${o.date} ${o.time ?? ""}`,
+      render: (o) => <span className="mono-num">{o.date}{o.time ? <small> {o.time}</small> : null}</span> },
+    { key: "phenomenon", label: tr(language, "colPhenomenon", "Phenomenon"), value: phName,
+      filter: (o) => tr(language, PH[primary(o)].key, PH[primary(o)].label),
+      render: (o) => <><i className="lp-swatch" style={{ background: PH[primary(o)].color }} />{phName(o)}</> },
+    { key: "place", label: tr(language, "colPlace", "Place"), value: (o) => o.country, filter: true, text: (o) => `${o.title} ${o.artist ?? ""} ${o.description ?? ""}`,
+      render: (o) => (o.lat != null
+        ? <button type="button" className="lp-linkbtn" onClick={() => onSelect(o.id)}>{o.country ?? `${fmt1(o.lat, language)}°, ${fmt1(o.lon!, language)}°`}</button>
+        : <span className="lp-missing">—</span>) },
+    { key: "evidence", label: tr(language, "colEvidence", "Ev."), value: (o) => o.evidence, filter: true,
+      render: (o) => <><span className={`lp-ev lp-ev--${o.evidence}`}>{o.evidence}</span>{qualityFlags(o).length ? <span className="lp-flagdot" title={qualityFlags(o).map((f) => tr(language, f.key, f.text)).join(" ")}> ⚠</span> : null}</> },
+    { key: "temp", label: tr(language, "colTemp", "ERA5 °C"), numeric: true, value: (o) => o.wx?.t ?? null,
+      render: (o) => (o.wx?.t != null ? fmt1(o.wx.t, language) : <span className="lp-missing">—</span>) },
+    { key: "source", label: tr(language, "colSource", "Source"), sortable: false, render: (o) => <a href={o.url} target="_blank" rel="noopener">{tr(language, "open", "Commons")} ↗</a> },
+  ], [language, onSelect]);
+  const downloads = (
+    <div className="lp-downloads" role="group" aria-label={tr(language, "downloads", "Downloads")}>
+      <span className="mono">{tr(language, "downloadN", "Download {n} filtered rows", { n: num(rows.length, language) })}</span>
+      <button type="button" onClick={() => download(`ice-optics-catalog-${stamp}.csv`, toCSV(rows), "text/csv;charset=utf-8")}>CSV</button>
+      <button type="button" onClick={() => download(`ice-optics-catalog-${stamp}.geojson`, toGeoJSON(rows), "application/geo+json")}>GeoJSON</button>
+      <button type="button" onClick={() => download(`ice-optics-catalog-${stamp}.json`, JSON.stringify(rows, null, 1), "application/json")}>JSON</button>
+    </div>
   );
+  return <DataTable rows={rows} columns={columns} rowKey={(o) => o.id} language={language} sort={{ key: "date", asc: false }} selected={selected} toolbar={downloads} />;
 }

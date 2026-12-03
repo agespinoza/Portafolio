@@ -1,8 +1,9 @@
 // Day 010 panels: the star-loss simulator, the country ranking table and the country/place profile card.
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { type Country, type Place, type PlaceType, BANDS, COUNTRIES, HIGHLIGHT, NATURAL, POP_YEAR, PUBLISHED, TYPE_COLOR, aboveNatural, bandOf, bands, people, starsAfter } from "./data";
 import { tr, num, pc, big, countryName, peopleCount } from "./text";
 import { regionName } from "../day-009-longevity/Panels";
+import { type Column, DataTable } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 export { regionName };
@@ -65,68 +66,23 @@ export function StarSimulator({ rates, language }: { rates: Rate[]; language: st
 }
 
 /* ---------- country ranking table ---------- */
-type Key = "name" | "region" | "noMw" | "polluted" | "veryBright" | "area" | "peopleNoMw" | "places" | "gan";
 export function RankingTable({ rows, focus, onPick, language }: { rows: Country[]; focus?: string; onPick: (iso3: string) => void; language: string }) {
-  const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "noMw", desc: true });
-  const [limit, setLimit] = useState(25);
-  const COLS: [Key, string, string, boolean][] = [
-    ["name", "colCountry", "Country or area", false], ["region", "colRegion", "Region", false],
-    ["noMw", "colNoMw", "People without the Milky Way", true], ["polluted", "colPolluted", "People under polluted skies", true],
-    ["veryBright", "colVeryBright", "People with no night vision", true], ["area", "colArea", "Land under polluted skies", true],
-    ["peopleNoMw", "colPeopleNoMw", "People without the Milky Way (2015)", true], ["places", "colPlaces", "Dark-sky places (Wikidata)", true],
-    ["gan", "colGan", "Globe at Night reports", true],
-  ];
-  const val = (c: Country, k: Key): string | number => {
-    switch (k) {
-      case "name": return cName(c, language);
-      case "region": return regionName(c.region, language);
-      case "noMw": return c.pop[4]; case "polluted": return c.pop[2]; case "veryBright": return c.pop[5]; case "area": return c.area[2];
-      case "peopleNoMw": return people(c, 4) ?? -Infinity; case "places": return c.places; default: return c.gan?.obs ?? 0;
-    }
-  };
-  const sorted = useMemo(() => [...rows].sort((a, b) => {
-    const x = val(a, sort.key), y = val(b, sort.key);
-    const d = typeof x === "string" ? x.localeCompare(y as string, language) : (x as number) - (y as number);
-    return (sort.desc ? -d : d) || a.name.localeCompare(b.name);
-  }), [rows, sort, language]);
   const on = (iso3: string) => HIGHLIGHT.has(iso3) || iso3 === focus;
-  const shown = [...sorted.slice(0, limit), ...sorted.slice(limit).filter((c) => on(c.iso3))];
-  const click = (k: Key, numeric: boolean) => setSort((s) => (s.key === k ? { key: k, desc: !s.desc } : { key: k, desc: numeric }));
+  const columns: Column<Country>[] = [
+    { key: "name", label: tr(language, "colCountry", "Country or area"), header: true, value: (c) => cName(c, language),
+      render: (c) => <><button type="button" className="ds-link" onClick={() => onPick(c.iso3)}>{cName(c, language)}</button>{c.territory ? <small> *</small> : null}</> },
+    { key: "region", label: tr(language, "colRegion", "Region"), value: (c) => regionName(c.region, language), filter: true },
+    { key: "noMw", label: tr(language, "colNoMw", "People without the Milky Way"), numeric: true, value: (c) => c.pop[4], render: (c) => pc(c.pop[4], language) },
+    { key: "polluted", label: tr(language, "colPolluted", "People under polluted skies"), numeric: true, value: (c) => c.pop[2], render: (c) => pc(c.pop[2], language) },
+    { key: "veryBright", label: tr(language, "colVeryBright", "People with no night vision"), numeric: true, value: (c) => c.pop[5], render: (c) => pc(c.pop[5], language) },
+    { key: "area", label: tr(language, "colArea", "Land under polluted skies"), numeric: true, value: (c) => c.area[2], render: (c) => pc(c.area[2], language) },
+    { key: "peopleNoMw", label: tr(language, "colPeopleNoMw", "People without the Milky Way (2015)"), numeric: true, value: (c) => people(c, 4), render: (c) => big(people(c, 4), language) },
+    { key: "places", label: tr(language, "colPlaces", "Dark-sky places (Wikidata)"), numeric: true, value: (c) => c.places || null, render: (c) => c.places || "—" },
+    { key: "gan", label: tr(language, "colGan", "Globe at Night reports"), numeric: true, value: (c) => c.gan?.obs ?? null, render: (c) => (c.gan ? num(c.gan.obs, language) : "—") },
+  ];
   return (
     <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table fw-table">
-          <thead><tr>
-            <th scope="col" className="num">#</th>
-            {COLS.map(([k, key, en, numeric]) => (
-              <th key={k} scope="col" className={numeric ? "num" : ""} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"}>
-                <button type="button" className="fw-sort" onClick={() => click(k, numeric)}>{tr(language, key, en)}{sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}</button>
-              </th>
-            ))}
-          </tr></thead>
-          <tbody>
-            {shown.map((c) => (
-              <tr key={`${c.iso3}-${c.name}`} className={on(c.iso3) ? "on fw-tr--hl" : ""}>
-                <td className="num">{sorted.indexOf(c) + 1}</td>
-                <th scope="row"><button type="button" className="ds-link" onClick={() => onPick(c.iso3)}>{cName(c, language)}</button>{c.territory ? <small> *</small> : null}</th>
-                <td>{regionName(c.region, language)}</td>
-                <td className="num">{pc(c.pop[4], language)}</td>
-                <td className="num">{pc(c.pop[2], language)}</td>
-                <td className="num">{pc(c.pop[5], language)}</td>
-                <td className="num">{pc(c.area[2], language)}</td>
-                <td className="num">{big(people(c, 4), language)}</td>
-                <td className="num">{c.places || "—"}</td>
-                <td className="num">{c.gan ? num(c.gan.obs, language) : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {sorted.length > limit && (
-        <button type="button" className="gw-reset el-more" onClick={() => setLimit((k) => k + 50)}>
-          {tr(language, "showMore", "Show more ({n} left)", { n: num(sorted.length - limit, language) })}
-        </button>
-      )}
+      <DataTable rows={rows} columns={columns} rowKey={(c) => `${c.iso3}-${c.name}`} language={language} sort={{ key: "noMw" }} rank highlight={(c) => on(c.iso3)} pin={(c) => on(c.iso3)} />
       <p className="lp-small">{tr(language, "tableNote", "Click a column to sort, or a name to open its profile. Shares are from Falchi et al. (2016), Table 2; people are those shares times the World Bank population for {y}. * = territory. Mexico, the United States and the country you pick are highlighted.", { y: POP_YEAR })}</p>
     </div>
   );
