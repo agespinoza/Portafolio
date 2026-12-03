@@ -1,65 +1,27 @@
-// Day 015 panels: the sortable country table. Charts and KPI cards are reused from Days 005–006.
-import { useMemo, useState } from "react";
+// Day 015 panels: the country table (shared kit DataTable). Charts and KPI cards are reused from Days 005–006.
+import { useMemo } from "react";
+import { type Column, DataTable, filterFrom } from "../kit";
 import type { Country } from "./data";
 import { tr, num, pc } from "./text";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
-type Key = "name" | "region" | "total" | "green" | "blue" | "grey" | "externalPct" | "waterStress";
+/** The country table on the shared kit: sort any column, search by name or ISO code, filter by region, pages of 25. */
 export function CountryTable({ list, regionLabel, language }: { list: Country[]; regionLabel: (r: string | null) => string; language: string }) {
-  const [key, setKey] = useState<Key>("total");
-  const [asc, setAsc] = useState(false);
-  const [all, setAll] = useState(false);
-  const rows = useMemo(() => [...list].sort((a, b) => {
-    const x = key === "region" ? regionLabel(a.region) : a[key], y = key === "region" ? regionLabel(b.region) : b[key];
-    let c: number;
-    if (x == null || y == null) c = x == null && y == null ? 0 : x == null ? (asc ? 1 : -1) : (asc ? -1 : 1); // missing values last
-    else c = typeof x === "string" ? x.localeCompare(String(y), language) : x - (y as number);
-    return (asc ? c : -c) || a.name.localeCompare(b.name, language);
-  }), [list, key, asc, language, regionLabel]);
-  const shown = all ? rows : rows.slice(0, 40);
-  const head = (k: Key, label: string, isNum = false) => (
-    <th scope="col" className={isNum ? "num" : undefined} aria-sort={key === k ? (asc ? "ascending" : "descending") : "none"}>
-      <button type="button" className="ws-sort" onClick={() => { if (key === k) setAsc(!asc); else { setKey(k); setAsc(k === "name" || k === "region"); } }}>
-        {label}{key === k ? (asc ? " ↑" : " ↓") : ""}
-      </button>
-    </th>
-  );
+  const columns = useMemo<Column<Country>[]>(() => [
+    { key: "name", label: tr(language, "colCountry", "Country"), render: (c) => <>{c.name} <span className="mono ws-faint">{c.iso}</span></> },
+    { key: "region", label: tr(language, "colRegion", "Region"), value: (c) => regionLabel(c.region) },
+    { key: "total", label: tr(language, "colTotal", "Total (m³/person/yr)"), numeric: true, render: (c) => num(c.total, language) },
+    { key: "green", label: tr(language, "colGreen", "Green"), numeric: true, render: (c) => num(c.green, language) },
+    { key: "blue", label: tr(language, "colBlue", "Blue"), numeric: true, render: (c) => num(c.blue, language) },
+    { key: "grey", label: tr(language, "colGrey", "Grey"), numeric: true, render: (c) => num(c.grey, language) },
+    { key: "externalPct", label: tr(language, "colExternal", "From abroad"), numeric: true, render: (c) => pc(c.externalPct, language) },
+    { key: "waterStress", label: tr(language, "colStress", "Water stress (World Bank)"), numeric: true,
+      render: (c) => (c.waterStress == null ? "—" : `${pc(c.waterStress, language, 1)} (${c.waterStressYear})`) },
+  ], [language, regionLabel]);
+  const filters = useMemo(() => [filterFrom(list, "region", tr(language, "colRegion", "Region"), (c) => c.region, (r) => regionLabel(r), language)], [list, language, regionLabel]);
   return (
-    <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table ws-table">
-          <thead><tr>
-            {head("name", tr(language, "colCountry", "Country"))}
-            {head("region", tr(language, "colRegion", "Region"))}
-            {head("total", tr(language, "colTotal", "Total (m³/person/yr)"), true)}
-            {head("green", tr(language, "colGreen", "Green"), true)}
-            {head("blue", tr(language, "colBlue", "Blue"), true)}
-            {head("grey", tr(language, "colGrey", "Grey"), true)}
-            {head("externalPct", tr(language, "colExternal", "From abroad"), true)}
-            {head("waterStress", tr(language, "colStress", "Water stress (World Bank)"), true)}
-          </tr></thead>
-          <tbody>
-            {shown.map((c) => (
-              <tr key={c.iso} className={c.iso === "MEX" || c.iso === "USA" ? "ws-row--on" : undefined}>
-                <td>{c.name} <span className="mono ws-faint">{c.iso}</span></td>
-                <td>{regionLabel(c.region)}</td>
-                <td className="num">{num(c.total, language)}</td>
-                <td className="num">{num(c.green, language)}</td>
-                <td className="num">{num(c.blue, language)}</td>
-                <td className="num">{num(c.grey, language)}</td>
-                <td className="num">{pc(c.externalPct, language)}</td>
-                <td className="num">{c.waterStress == null ? "—" : `${pc(c.waterStress, language, 1)} (${c.waterStressYear})`}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {rows.length > 40 && (
-        <p><button type="button" className="ws-more" onClick={() => setAll(!all)}>
-          {all ? tr(language, "showFewer", "Show the first 40") : tr(language, "showAll", "Show all {n}", { n: rows.length })}
-        </button></p>
-      )}
-    </div>
+    <DataTable rows={list} columns={columns} rowKey={(c) => c.iso} language={language} sort={{ key: "total" }}
+      search={(c) => `${c.name} ${c.iso}`} filters={filters} highlight={(c) => c.iso === "MEX" || c.iso === "USA"} />
   );
 }

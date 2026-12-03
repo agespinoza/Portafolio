@@ -16,6 +16,11 @@ This folder is Alicia's Daily Data Lab: one small, interactive React visualizati
 - Keep replies to Alicia short; do not explain the obvious.
 
 ## Adding a day
+**Start with the generator:** `npm run new-day -- --slug <slug> --title "<question>" --topic <Topic> [--map]` creates the day folder from the kit (page, data module, text, seven message files, research blocks, SPEC.md), an empty JSON in `data/`, `scripts/day-NNN/README.md`, and registers the day in `src/days/index.js` and `../assets/daily-data-lab-days.js`. Placeholders say TODO. Then build the data, replace every TODO and add translations; `npm run check:days` lists what is left, and `npm run build` runs it first and refuses to publish a new day with a TODO, a missing translation or a Spanish decimal comma.
+
+**Reuse the kit (`src/days/kit`, one import):** `DataTable` (sort any column with missing values last, accent-insensitive search, filter menus via `filterFrom`, pages of 10/25/50/100/all, highlighted and clickable rows, interface text in seven languages), `DataGlobe`, the Day 006 charts (`BarChartCard`, `DonutCard`, `ScatterCard`, `LineChartCard`), `KpiCard`, `StudyFacts`, the research blocks, and `dayText(ns, MESSAGES)` for `tr`, `num`, `pc`, `fmtDate`. Never copy a table, chart or text helper into a day folder; extend the kit instead. Days 014–015 tables use `DataTable`.
+
+The steps the generator does not do:
 1. Create `src/days/day-NNN-<slug>/` with a component such as `Day.tsx`, plus `api.ts` when the day fetches data. Alicia prefers TypeScript (`.tsx`) from Day 003 on; Days 001–002 are still `.jsx`. `npm run build` runs `tsc --noEmit` first.
 2. Register the day in `src/days/index.js` with `day`, `slug`, `date` (YYYY-MM-DD), `title` (a question works well), `summary`, `topic`, `tags`, `source`, and `component`.
 3. If the source API can fail, bundle a small JSON snapshot in the day folder and import it, so the page still works offline. Add a refresh script in `scripts/` when it helps. Day 001 shows the pattern in `api.js` and `scripts/snapshot.mjs`.

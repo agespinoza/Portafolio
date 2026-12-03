@@ -116,6 +116,7 @@ export const ZH: Record<string, string> = {
   status_living: "现代通用", status_historic: "历史文字或非日常使用", status_unrated: "未评定",
   reg_Europe: "欧洲", reg_WesternAsia: "西亚", reg_CentralAsia: "中亚", reg_SouthAsia: "南亚", reg_EastAsia: "东亚",
   reg_SoutheastAsia: "东南亚", reg_Africa: "非洲", reg_Americas: "美洲", reg_Oceania: "大洋洲",
+  bce: "公元前", ce: "公元",
 };
 export const ZH_R: Record<string, string> = {
   title: "六个研究问题",

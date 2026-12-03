@@ -5,6 +5,7 @@ import { project } from "../day-003-light-pillars/WorldMap";
 import { type Country, type Event, SHAPES, BY_ISO } from "./data";
 import { tr, num, pc, fmtDate } from "./text";
 import DataGlobe, { type GArea, type LonLat } from "../globe/DataGlobe";
+import { type Column, DataTable, filterFrom } from "../kit";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -94,60 +95,22 @@ export function EventsTimeline({ events, language }: { events: Event[]; language
   );
 }
 
-/* ---------- country table ---------- */
-type Key = "country" | "region" | "osmCablesIntl" | "osmLandingsIntl" | "osmLandings" | "internetUsers" | "population";
+/* ---------- country table (shared kit DataTable: sort, search, region filter, pages) ---------- */
 export function CountryTable({ list, language }: { list: Country[]; language: string }) {
-  const [key, setKey] = useState<Key>("osmCablesIntl");
-  const [asc, setAsc] = useState(false);
-  const [all, setAll] = useState(false);
-  const rows = useMemo(() => [...list].sort((a, b) => {
-    const x = a[key], y = b[key];
-    let c: number;
-    if (x == null || y == null) c = x == null && y == null ? 0 : x == null ? (asc ? 1 : -1) : (asc ? -1 : 1); // missing values last
-    else c = typeof x === "string" ? x.localeCompare(String(y), language) : x - (y as number);
-    return (asc ? c : -c) || a.country.localeCompare(b.country, language);
-  }), [list, key, asc, language]);
-  const shown = all ? rows : rows.slice(0, 40);
-  const head = (k: Key, label: string, isNum = false) => (
-    <th scope="col" className={isNum ? "num" : undefined} aria-sort={key === k ? (asc ? "ascending" : "descending") : "none"}>
-      <button type="button" className="ws-sort" onClick={() => { if (key === k) setAsc(!asc); else { setKey(k); setAsc(k === "country" || k === "region"); } }}>
-        {label}{key === k ? (asc ? " ↑" : " ↓") : ""}
-      </button>
-    </th>
-  );
+  const other = tr(language, "regionOther", "Not in World Bank list");
+  const columns = useMemo<Column<Country>[]>(() => [
+    { key: "country", label: tr(language, "colCountry", "Country"), render: (c) => <>{c.country} <span className="mono ws-faint">{c.iso}</span></> },
+    { key: "region", label: tr(language, "colRegion", "Region"), value: (c) => c.region ?? other },
+    { key: "osmCablesIntl", label: tr(language, "colIntl", "International cables (OSM)"), numeric: true },
+    { key: "osmLandingsIntl", label: tr(language, "colLandIntl", "Their landing points (OSM)"), numeric: true },
+    { key: "osmLandings", label: tr(language, "colLand", "All landing points (OSM)"), numeric: true },
+    { key: "internetUsers", label: tr(language, "colInternet", "Online (% of people)"), numeric: true,
+      render: (c) => (c.internetUsers == null ? "—" : `${pc(c.internetUsers, language, 1)} (${c.usersYear})`) },
+    { key: "population", label: tr(language, "colPop", "Population"), numeric: true, render: (c) => (c.population == null ? "—" : num(c.population, language)) },
+  ], [language, other]);
+  const filters = useMemo(() => [filterFrom(list, "region", tr(language, "colRegion", "Region"), (c) => c.region ?? other, undefined, language)], [list, language, other]);
   return (
-    <div>
-      <div className="lp-table-wrap">
-        <table className="lp-table ws-table">
-          <thead><tr>
-            {head("country", tr(language, "colCountry", "Country"))}
-            {head("region", tr(language, "colRegion", "Region"))}
-            {head("osmCablesIntl", tr(language, "colIntl", "International cables (OSM)"), true)}
-            {head("osmLandingsIntl", tr(language, "colLandIntl", "Their landing points (OSM)"), true)}
-            {head("osmLandings", tr(language, "colLand", "All landing points (OSM)"), true)}
-            {head("internetUsers", tr(language, "colInternet", "Online (% of people)"), true)}
-            {head("population", tr(language, "colPop", "Population"), true)}
-          </tr></thead>
-          <tbody>
-            {shown.map((c) => (
-              <tr key={c.iso}>
-                <td>{c.country} <span className="mono ws-faint">{c.iso}</span></td>
-                <td>{c.region ?? tr(language, "regionOther", "Not in World Bank list")}</td>
-                <td className="num">{c.osmCablesIntl}</td>
-                <td className="num">{c.osmLandingsIntl}</td>
-                <td className="num">{c.osmLandings}</td>
-                <td className="num">{c.internetUsers == null ? "—" : `${pc(c.internetUsers, language, 1)} (${c.usersYear})`}</td>
-                <td className="num">{c.population == null ? "—" : num(c.population, language)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {rows.length > 40 && (
-        <p><button type="button" className="ws-more" onClick={() => setAll(!all)}>
-          {all ? tr(language, "showFewer", "Show the first 40") : tr(language, "showAll", "Show all {n}", { n: rows.length })}
-        </button></p>
-      )}
-    </div>
+    <DataTable rows={list} columns={columns} rowKey={(c) => c.iso} language={language} sort={{ key: "osmCablesIntl" }}
+      search={(c) => `${c.country} ${c.iso}`} filters={filters} highlight={(c) => c.iso === "MEX" || c.iso === "USA"} />
   );
 }

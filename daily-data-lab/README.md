@@ -20,6 +20,16 @@ One small, interactive data visualization a day, each on a different everyday to
 | 014 | Infrastructure | [How are the world's countries connected by submarine cables, and what breaks them?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/14) | [TeleGeography](https://resources.telegeography.com/submarine-cables-over-time-through-the-years) (published totals only), [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass (ODbL), [World Bank](https://data.worldbank.org/indicator/IT.NET.USER.ZS) (CC BY 4.0), [Natural Earth](https://github.com/nvkelso/natural-earth-vector), [Wikidata](https://www.wikidata.org/) (CC0), [Carter et al. 2009](https://digitallibrary.un.org/record/681380) |
 | 015 | Water | [How much water is hidden in what we eat and wear, and how much does each country consume?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/15) | Mekonnen & Hoekstra on [4TU.ResearchData](https://doi.org/10.4121/uuid:dc22b665-8c86-4ab4-b3ed-d4eb084b4c6e) (Reports 47, 48, 50; attribution, non-commercial), [World Bank WDI](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) (CC BY 4.0) |
 
+## Adding a day quickly
+
+```sh
+npm run new-day -- --slug salt-flats --title "Where are the world's salt flats?" --topic Geology --map
+npm run check:days   # what is left: TODOs, missing translations, Spanish decimal commas
+npm run build        # runs check:days first; a new day with anything left is not published
+```
+
+The generator builds the day from the shared kit in [`src/days/kit`](src/days/kit/): a table that sorts, searches, filters and pages (`DataTable`), the 3-D globe (`DataGlobe`), bar, donut, scatter and line charts, KPI cards, curious facts, research blocks and a one-line text helper (`dayText`).
+
 ## Day 001: When is the best time to cross from Mexicali?
 
 The page shows northbound wait times at the Calexico West and Calexico East ports of entry:

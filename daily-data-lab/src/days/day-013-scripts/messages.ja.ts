@@ -116,6 +116,7 @@ export const JA: Record<string, string> = {
   status_living: "現用", status_historic: "歴史的・常用外", status_unrated: "未評価",
   reg_Europe: "ヨーロッパ", reg_WesternAsia: "西アジア", reg_CentralAsia: "中央アジア", reg_SouthAsia: "南アジア", reg_EastAsia: "東アジア",
   reg_SoutheastAsia: "東南アジア", reg_Africa: "アフリカ", reg_Americas: "アメリカ大陸", reg_Oceania: "オセアニア",
+  bce: "紀元前", ce: "紀元後",
 };
 export const JA_R: Record<string, string> = {
   title: "六つの研究上の問い",
