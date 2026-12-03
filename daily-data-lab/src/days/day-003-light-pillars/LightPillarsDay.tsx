@@ -116,7 +116,7 @@ export default function LightPillarsDay() {
         <Seg label={tr(language, "count", "Count")} value={unit} onChange={setUnit} options={[
           { value: "photos", label: tr(language, "unitPhotos", "Photos") }, { value: "events", label: tr(language, "unitEvents", "Events") },
         ]} />
-        {filtersOn ? <button type="button" className="gw-reset" onClick={reset}>{tr(language, "clearFilters", "Clear filters")}</button> : null}
+        <button type="button" className="gw-reset" disabled={!filtersOn} onClick={reset}>{tr(language, "clearFilters", "Clear filters")}</button>
       </div>
 
       {/* Key numbers */}

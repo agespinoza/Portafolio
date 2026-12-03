@@ -110,7 +110,7 @@ export default function ScriptsDay() {
           </div>
         </div>
         <p className="muted fw-scope">{tr(language, "scopeNote", "{n} scripts encoded in Unicode {v} plus {u} unencoded historic scripts with an ISO 15924 code. Types and origin years from Wikidata; readers are CLDR {c} estimates.", { n: KPIS.unicodeScripts, v: VERSIONS.unicode, u: UNENCODED.length, c: VERSIONS.cldr })}</p>
-        {type !== "all" && <button type="button" className="gw-reset" onClick={() => setType("all")}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(type !== "all")} onClick={() => setType("all")}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

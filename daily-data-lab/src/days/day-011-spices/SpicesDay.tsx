@@ -124,7 +124,7 @@ export default function SpicesDay() {
           </div>
         </div>
         <p className="muted fw-scope">{tr(language, "scopeNote", "Key numbers are for {y}. Black pepper is selected first; Mexico, vanilla's homeland, is highlighted in copper.", { y: LATEST })}</p>
-        {(spice !== "pepper" || country || year !== LATEST || history) && <button type="button" className="gw-reset" onClick={() => { setSpice("pepper"); setCountry(null); setYear(LATEST); setHistory(false); setEvent(null); setView("world"); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(spice !== "pepper" || country || year !== LATEST || history)} onClick={() => { setSpice("pepper"); setCountry(null); setYear(LATEST); setHistory(false); setEvent(null); setView("world"); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

@@ -5,7 +5,9 @@ import { project } from "../day-003-light-pillars/WorldMap";
 import { type Country, type Event, SHAPES, BY_ISO } from "./data";
 import { tr, num, pc, fmtDate } from "./text";
 import DataGlobe, { type GArea, type LonLat } from "../globe/DataGlobe";
-import { type Column, DataTable, filterFrom } from "../kit";
+import { type Column, DataTable, filterFrom, highlightSet } from "../kit";
+
+const HOME_HL = highlightSet(["MEX", "USA"]);
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -111,6 +113,6 @@ export function CountryTable({ list, language }: { list: Country[]; language: st
   const filters = useMemo(() => [filterFrom(list, "region", tr(language, "colRegion", "Region"), (c) => c.region ?? other, undefined, language)], [list, language, other]);
   return (
     <DataTable rows={list} columns={columns} rowKey={(c) => c.iso} language={language} sort={{ key: "osmCablesIntl" }}
-      search={(c) => `${c.country} ${c.iso}`} filters={filters} highlight={(c) => c.iso === "MEX" || c.iso === "USA"} />
+      search={(c) => `${c.country} ${c.iso}`} filters={filters} highlight={(c) => HOME_HL.has(c.iso)} pin={(c) => HOME_HL.has(c.iso)} />
   );
 }

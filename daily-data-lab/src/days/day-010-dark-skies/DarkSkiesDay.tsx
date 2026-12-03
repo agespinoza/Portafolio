@@ -165,7 +165,7 @@ export default function DarkSkiesDay() {
           </div>
         </div>
         <p className="muted fw-scope">{tr(language, "scopeNote", "Regions follow the World Bank. Mexico, the United States and the country you pick are highlighted in copper; Arizona–Sonora has its own card.")}</p>
-        {(!world || country || types.length !== PLACE_TYPES.length) && <button type="button" className="gw-reset" onClick={() => { setRegion("all"); setCountryId(""); setTypes(PLACE_TYPES); setPlaceId(null); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(!world || country || types.length !== PLACE_TYPES.length)} onClick={() => { setRegion("all"); setCountryId(""); setTypes(PLACE_TYPES); setPlaceId(null); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

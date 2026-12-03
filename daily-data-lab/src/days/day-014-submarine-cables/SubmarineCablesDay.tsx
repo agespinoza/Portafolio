@@ -157,7 +157,7 @@ export default function SubmarineCablesDay() {
           {family ? tr(language, "familyOff", "Show all charts") : tr(language, "familyOn", "Family mode")}
         </button>
         <p className="muted fw-scope">{tr(language, "scopeNote", "World Bank regions. The filter applies to OpenStreetMap and World Bank cards; TeleGeography totals, fault causes and events are global. OSM shows cables volunteers have mapped (extract of {d}), not an official inventory.", { d: fmtDate(CAPTURED_AT, language) })}</p>
-        {region !== "all" && <button type="button" className="gw-reset" onClick={() => setRegion("all")}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(region !== "all")} onClick={() => setRegion("all")}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

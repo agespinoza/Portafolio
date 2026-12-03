@@ -2,6 +2,7 @@
 // world's genebanks (FAO WIEWS, SDG indicator 2.5.1.a, 2024). Built with DuckDB (scripts/day-008/snapshot.mjs)
 // into one JSON bundled with the page: no network calls in the browser.
 import SNAPSHOT from "../../../data/day-008-seed-banks/day-008.json";
+import { highlightSet } from "../kit/home";
 
 export const CONTINENTS = ["Africa", "Americas", "Asia", "Europe", "Oceania", "International"] as const;
 export type Continent = (typeof CONTINENTS)[number];
@@ -63,7 +64,8 @@ const COMMON = new Map(GENERA.map((g) => [g.genus, g.common]));
 export const commonName = (genus: string) => COMMON.get(genus) ?? genus;
 
 /** Mexico and the United States are highlighted everywhere (the lab's home crossing, Day 001). */
-export const HIGHLIGHT = new Set(["MEX", "USA"]);
+/** Highlighted countries, plus the visitor's own ("Your country", src/days/kit/home.tsx). */
+export const HIGHLIGHT = highlightSet(["MEX", "USA"]);
 export type Scope = Continent | "all";
 export const inScope = (scope: Scope, continent: string) => scope === "all" || continent === scope;
 

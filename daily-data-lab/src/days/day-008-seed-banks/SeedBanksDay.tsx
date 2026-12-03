@@ -186,7 +186,7 @@ export default function SeedBanksDay() {
           </select>
         </label>
         <p className="muted fw-scope">{tr(language, "scopeNote", "The continent is where the depositing genebank is; international centres (CGIAR and regional genebanks) form their own group, as in FAO WIEWS. Mexico, the United States and the country you pick are highlighted in copper.")}</p>
-        {(!world || country) && <button type="button" className="gw-reset" onClick={() => { setScope("all"); setCountryId(""); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(!world || country)} onClick={() => { setScope("all"); setCountryId(""); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

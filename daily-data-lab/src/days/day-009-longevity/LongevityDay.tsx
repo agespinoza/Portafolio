@@ -167,7 +167,7 @@ export default function LongevityDay() {
           </select>
         </label>
         <p className="muted fw-scope">{tr(language, "scopeNote", "Regions follow the World Bank. Japan, Italy, Costa Rica and Greece (home to four blue zones), Mexico, the United States and the country you pick are highlighted in copper. Country averages are not blue-zone data: see the blue-zones card.")}</p>
-        {(!world || country) && <button type="button" className="gw-reset" onClick={() => { setRegion("all"); setCountryId(""); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(!world || country)} onClick={() => { setRegion("all"); setCountryId(""); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

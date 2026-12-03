@@ -411,8 +411,8 @@ export const PT = {
   ],
   "labDays": {
     "border-wait-times": {
-      "title": "Qual é o melhor horário para atravessar a fronteira saindo de Mexicali?",
-      "summary": "Tempos de espera atuais e históricos nas travessias de Calexico, com os melhores e piores horários para cruzar por dia da semana.",
+      "title": "Qual é o melhor horário para cruzar a fronteira rumo aos Estados Unidos?",
+      "summary": "Tempos de espera atuais e históricos em 64 travessias terrestres do México e do Canadá para os Estados Unidos, com os melhores e piores horários por dia da semana e faixa.",
       "topic": "Mobilidade",
       "previewAlt": "Prévia: um mapa de calor dos tempos médios de espera na fronteira em Calexico por dia da semana e hora."
     },

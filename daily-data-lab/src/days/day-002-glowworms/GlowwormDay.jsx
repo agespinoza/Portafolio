@@ -202,7 +202,7 @@ export default function GlowwormDay() {
           disabled={rate} hint={rate ? tr(language, "rateSourceHint", "Rates use iNaturalist records only") : null} />
         <Segmented label={tr(language, "distance", "Distance from Waitomo")} value={dist} onChange={setDistance} options={opts(DISTANCES)}
           disabled={rate} hint={rate ? tr(language, "rateDistanceHint", "Effort is only known by region") : null} />
-        {filtersOn ? <button type="button" className="gw-reset" onClick={reset}>{tr(language, "clearFilters", "Clear filters")}</button> : null}
+        <button type="button" className="gw-reset" disabled={!filtersOn} onClick={reset}>{tr(language, "clearFilters", "Clear filters")}</button>
       </div>
 
       {/* Headline numbers */}

@@ -3,9 +3,9 @@ export const DAILY_DATA_LAB_DAYS = [
     day: 1,
     slug: "border-wait-times",
     date: "2026-11-18",
-    title: "When is the best time to cross from Mexicali?",
+    title: "When is the best time to cross the border into the United States?",
     summary:
-      "Live and historical wait times at the Calexico ports of entry, with the best and worst hours to cross by day of the week.",
+      "Live and historical wait times at 64 land crossings from Mexico and Canada into the United States, with the best and worst hours to cross by day of the week and lane.",
     topic: "Mobility",
     tags: ["React", "SVG", "Live API", "CBP data"],
     source: "U.S. Customs and Border Protection",

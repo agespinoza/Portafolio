@@ -2,7 +2,7 @@ import { facts } from "./facts.js";
 import StudyFacts from "../StudyFacts.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
-  CROSSINGS, LANES, DAY_NAMES, MONTHS, borderNow, fetchLive, fetchToday, fetchHistorical, fetchSnapshot, toGrid, shiftDate,
+  CROSSINGS, LIVE_ONLY, BY_ID, DEFAULTS, LANES, DAY_NAMES, MONTHS, borderNow, fetchLive, fetchToday, fetchHistorical, fetchHistory, fetchSnapshot, partnerOf, toGrid, shiftDate,
 } from "./api.js";
 import { localeFor, t } from "../../../../assets/i18n.js";
 import { useLanguage } from "../../language.jsx";
@@ -13,7 +13,10 @@ import { BorderQuality, BorderQuestions, BorderSources } from "./Research.tsx";
 
 const tr = makeTr("border", MESSAGES);
 
-const DAYTIME = [6, 22]; // 6 am – 10 pm: hours when both crossings are open
+const DAYTIME = [6, 22]; // 6 am – 10 pm: hours when most crossings are open
+const STORE = "ae-border-crossing";
+const saved = () => { try { const v = localStorage.getItem(STORE); return v && BY_ID.has(v) ? v : null; } catch { return null; } };
+const remember = (id) => { try { localStorage.setItem(STORE, id); } catch { /* not saved */ } };
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const STEPS = [
   { max: 15, label: "≤ 15", color: "var(--h1)" },
@@ -47,8 +50,13 @@ export default function BorderDay() {
   const dayNames = useMemo(() => weekdayNames(language), [language]);
   const months = useMemo(() => monthNames(language), [language]);
   const formatHour = (hour) => localHourLabel(language, hour);
-  const now = useMemo(borderNow, []);
-  const [crossing, setCrossing] = useState(CROSSINGS[0].id);
+  const [crossing, setCrossingId] = useState(() => saved() ?? DEFAULTS.mexico);
+  const cross = BY_ID.get(crossing);
+  const [otherId, setOtherId] = useState(() => partnerOf(BY_ID.get(saved() ?? DEFAULTS.mexico)).id);
+  const other = BY_ID.get(otherId) ?? partnerOf(cross);
+  const PAIR = [cross, other];
+  const setCrossing = (id) => { setCrossingId(id); remember(id); setOtherId(partnerOf(BY_ID.get(id)).id); };
+  const now = useMemo(() => borderNow(cross.tz), [cross.tz]);
   const [laneId, setLaneId] = useState("car");
   const [month, setMonth] = useState(now.month);
   const [planDay, setPlanDay] = useState(now.weekday);
@@ -64,9 +72,8 @@ export default function BorderDay() {
 
   const lane = LANES.find((l) => l.id === laneId);
   const standard = LANES.find((l) => l.id === (lane.id === "ped" ? "ped" : "car"));
-  const laneLabel = (item) => t(language, `border.lanes.${item.id}`, item.label);
-  const cross = CROSSINGS.find((c) => c.id === crossing);
-  const other = CROSSINGS.find((c) => c.id !== crossing);
+  // On the Canadian border the trusted-traveller lane is NEXUS, not SENTRI.
+  const laneLabel = (item) => (item.id === "sentri" && cross.border === "canada" ? tr(language, "laneNexus", "Car · NEXUS") : t(language, `border.lanes.${item.id}`, item.label));
   const win = [hourFrom, hourTo];
   const laneView = view === "lane" && lane.id !== "car" && lane.id !== "ped" ? "lane" : view === "lane" ? "wait" : view;
 
@@ -89,23 +96,24 @@ export default function BorderDay() {
       .catch(() => alive && setToday({ status: "error" }));
     return () => { alive = false; };
   }, [crossing, now.iso]);
+  const pairKey = `${crossing}|${other.id}`;
 
   // CBP's typical minimum and maximum for the planned weekday, for both crossings.
   const planIso = shiftDate(now.iso, (planDay - now.weekday + 7) % 7);
   useEffect(() => {
     let alive = true;
     setPlan({ status: "loading" });
-    Promise.all(CROSSINGS.map((c) => fetchToday(c.id, planIso)))
-      .then((list) => alive && setPlan({ status: "ok", data: Object.fromEntries(CROSSINGS.map((c, i) => [c.id, list[i]])) }))
+    Promise.all(PAIR.map((c) => fetchToday(c.id, planIso)))
+      .then((list) => alive && setPlan({ status: "ok", data: Object.fromEntries(PAIR.map((c, i) => [c.id, list[i]])) }))
       .catch(() => alive && setPlan({ status: "error" }));
     return () => { alive = false; };
-  }, [planIso]);
+  }, [planIso, pairKey]);
 
-  // Historical averages for the month at both crossings, so they can be compared.
+  // Historical averages for the month at the chosen crossing and the one it is compared with.
   useEffect(() => {
     let alive = true;
     setHist({ status: "loading" });
-    Promise.all(CROSSINGS.map((c) => fetchHistorical(c.id, month)
+    Promise.all(PAIR.map((c) => fetchHistorical(c.id, month)
       .then((rows) => { if (!rows.length) throw new Error("empty"); return { rows, live: true }; })
       .catch(() => {
         const rows = snapshot?.historical?.[c.id]?.[month];
@@ -116,21 +124,34 @@ export default function BorderDay() {
         if (list.every((x) => !x)) { setHist({ status: "error" }); return; }
         setHist({
           status: "ok",
-          rows: Object.fromEntries(CROSSINGS.map((c, i) => [c.id, list[i]?.rows || []])),
+          rows: Object.fromEntries(PAIR.map((c, i) => [c.id, list[i]?.rows || []])),
           live: list.every((x) => !x || x.live),
         });
       });
     return () => { alive = false; };
-  }, [month, snapshot]);
+  }, [month, snapshot, pairKey]);
+
+  // The twelve monthly averages of the chosen crossing (for the "Busiest months" chart); saved snapshot as a fallback.
+  const [year, setYear] = useState(null);
+  const [savedAt, setSavedAt] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    setYear(null);
+    // The saved file has all twelve months; without it, ask CBP month by month (slow) or use the snapshot.
+    fetchHistory(crossing).then((saved) => { if (alive) setSavedAt(saved?.capturedAt ?? null); return saved; }).then((saved) => (saved?.months ? MONTHS.map((_, i) => saved.months[i + 1] ?? [])
+      : Promise.all(MONTHS.map((_, i) => fetchHistorical(crossing, i + 1).catch(() => snapshot?.historical?.[crossing]?.[i + 1] ?? [])))))
+      .then((list) => alive && setYear(Object.fromEntries(list.map((rows, i) => [i + 1, rows]))));
+    return () => { alive = false; };
+  }, [crossing, snapshot]);
 
   const grids = useMemo(() => (hist.status === "ok"
-    ? Object.fromEntries(CROSSINGS.map((c) => [c.id, { lane: toGrid(hist.rows[c.id], lane.hist), std: toGrid(hist.rows[c.id], standard.hist) }]))
+    ? Object.fromEntries(PAIR.map((c) => [c.id, { lane: toGrid(hist.rows[c.id] || [], lane.hist), std: toGrid(hist.rows[c.id] || [], standard.hist) }]))
     : null), [hist, lane, standard]);
-  const grid = grids?.[crossing].lane;
+  const grid = grids?.[crossing]?.lane;
 
   // The heatmap's values for the chosen view.
   const shownGrid = useMemo(() => {
-    if (!grids) return null;
+    if (!grids || !grid) return null;
     if (laneView === "wait") return grid;
     const ref = laneView === "crossing" ? grids[other.id].lane : grids[crossing].std;
     return grid.map((row, d) => row.map((v, h) => (v != null && ref[d][h] != null ? v - ref[d][h] : null)));
@@ -140,20 +161,19 @@ export default function BorderDay() {
   const options = useMemo(() => {
     if (!grids) return [];
     const list = [];
-    CROSSINGS.forEach((c) => HOURS.filter((h) => inWindow(h, win)).forEach((h) => {
-      const v = grids[c.id].lane[planDay][h];
-      const slot = plan.status === "ok" ? plan.data[c.id][lane.graph[0]].find((s) => Number(s.time) === h) : null;
+    PAIR.forEach((c) => HOURS.filter((h) => inWindow(h, win)).forEach((h) => {
+      const v = grids[c.id]?.lane[planDay][h];
+      const slot = plan.status === "ok" ? plan.data[c.id]?.[lane.graph[0]]?.find((s) => Number(s.time) === h) : null;
       const max = slot ? Number(slot[`${lane.graph[1]}_max_wait`]) || null : null;
       if (v != null) list.push({ c, h, v, max });
     }));
     return list.sort((a, b) => a.v - b.v || (a.max ?? 0) - (b.max ?? 0));
   }, [grids, planDay, hourFrom, hourTo, plan, lane]);
-  const compareStats = useMemo(() => (grids ? computeComparisons(grids, hist.rows[crossing], crossing, other.id, win) : null), [grids, hist, crossing, other, hourFrom, hourTo]);
+  const compareStats = useMemo(() => (grids && grids[crossing] && grids[other.id] ? computeComparisons(grids, hist.rows[crossing], crossing, other.id, win, PAIR) : null), [grids, hist, crossing, other, hourFrom, hourTo]);
   const monthly = useMemo(() => {
-    const h = snapshot?.historical?.[crossing];
-    if (!h) return null;
-    return MONTHS.map((_, i) => ({ month: i + 1, value: windowMean(toGrid(h[i + 1] || [], lane.hist), win) }));
-  }, [snapshot, crossing, lane, hourFrom, hourTo]);
+    if (!year) return null;
+    return MONTHS.map((_, i) => ({ month: i + 1, value: windowMean(toGrid(year[i + 1] || [], lane.hist), win) }));
+  }, [year, lane, hourFrom, hourTo]);
 
   const liveFor = (c) => {
     if (live.status !== "ok") return null;
@@ -185,9 +205,13 @@ export default function BorderDay() {
   const dayName = dayNames[planDay];
   const filtersOn = hourFrom !== DAYTIME[0] || hourTo !== DAYTIME[1] || planDay !== now.weekday || view !== "wait" || month !== now.month;
   const reset = () => { setHourFrom(DAYTIME[0]); setHourTo(DAYTIME[1]); setPlanDay(now.weekday); setView("wait"); setMonth(now.month); };
+  const borderOf = cross.border;
+  const states = [...new Set(CROSSINGS.filter((c) => c.border === borderOf).map((c) => c.state))].sort();
+  const inState = CROSSINGS.filter((c) => c.border === borderOf && c.state === cross.state);
+  const sameBorder = CROSSINGS.filter((c) => c.border === borderOf && c.id !== crossing);
   const legend = laneView === "wait" ? STEPS : DIFF;
   const viewNote = laneView === "crossing"
-    ? tr(language, "viewCrossingNote", "Minutes at {a} minus {b}. Teal means {a} is faster.", { a: cross.name, b: other.name })
+    ? tr(language, "viewCrossingNote", "Minutes at {a} minus {b}. Teal means {a} is faster.", { a: cross.label, b: other.label })
     : laneView === "lane"
       ? tr(language, "viewLaneNote", "Minutes in {lane} minus the standard lane. Teal means {lane} saves time.", { lane: laneLabel(lane) })
       : null;
@@ -196,8 +220,26 @@ export default function BorderDay() {
     <div className="viz">
       {/* Controls */}
       <div className="controls" role="group" aria-label={t(language, "border.controlsAria", "Choose crossing and lane")}>
-        <Segmented label={t(language, "border.crossing", "Crossing")} value={crossing} onChange={setCrossing}
-          options={CROSSINGS.map((c) => ({ value: c.id, label: c.name }))} />
+        <Segmented label={tr(language, "borderLabel", "Border")} value={borderOf} onChange={(b) => setCrossing(DEFAULTS[b])}
+          options={[{ value: "mexico", label: tr(language, "fromMexico", "From Mexico") }, { value: "canada", label: tr(language, "fromCanada", "From Canada") }]} />
+        <label className="select">
+          <span className="mono">{tr(language, "stateLabel", "U.S. state")}</span>
+          <select value={cross.state} onChange={(e) => setCrossing(CROSSINGS.find((c) => c.border === borderOf && c.state === e.target.value).id)}>
+            {states.map((st) => <option key={st} value={st}>{st}</option>)}
+          </select>
+        </label>
+        <label className="select">
+          <span className="mono">{t(language, "border.crossing", "Crossing")}</span>
+          <select value={crossing} onChange={(e) => setCrossing(e.target.value)}>
+            {inState.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+        </label>
+        <label className="select">
+          <span className="mono">{tr(language, "compareWith", "Compare with")}</span>
+          <select value={other.id} onChange={(e) => setOtherId(e.target.value)}>
+            {sameBorder.map((c) => <option key={c.id} value={c.id}>{c.label} ({c.state})</option>)}
+          </select>
+        </label>
         <Segmented label={t(language, "border.lane", "Lane")} value={laneId} onChange={setLaneId}
           options={LANES.map((item) => ({ value: item.id, label: laneLabel(item) }))} />
         <label className="select">
@@ -230,18 +272,18 @@ export default function BorderDay() {
             </label>
           </div>
         </div>
-        {filtersOn ? <button type="button" className="gw-reset" onClick={reset}>{tr(language, "reset", "Reset")}</button> : null}
+        <button type="button" className="gw-reset" disabled={!filtersOn} onClick={reset}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Headline numbers */}
       <section className="stats" aria-label={t(language, "border.statsAria", "Key numbers")}>
-        <Stat accent label={tr(language, "rightNowAt", "Right now · {name}", { name: cross.name })} value={liveValue(liveNow)}
+        <Stat accent label={tr(language, "rightNowAt", "Right now · {name}", { name: cross.label })} value={liveValue(liveNow)}
           note={liveNow
             ? [
               liveNow.closed
                 ? tr(language, "hoursNote", "Hours: {hours}", { hours: liveNow.hours })
                 : tr(language, "lanesOpenOf", "{open} of {max} lanes open", { open: liveNow.open, max: liveNow.maxLanes ?? "?" }),
-              liveOther ? `${other.name}: ${liveValue(liveOther)}` : null,
+              liveOther ? `${other.label}: ${liveValue(liveOther)}` : null,
             ].filter(Boolean).join(" · ")
             : live.status === "error" ? t(language, "border.liveUnavailable", "Live feed unavailable") : t(language, "border.liveLoading", "Loading live feed")} />
         <Stat label={t(language, "border.typicalAt", "Typical at this hour")} value={mins(nowTypical, language)}
@@ -250,7 +292,7 @@ export default function BorderDay() {
             : `${dayNames[now.weekday]} · ${formatHour(now.hour)}`} />
         <Stat label={tr(language, "bestOption", "Best option · {day}", { day: dayName })} value={best ? formatHour(best.h) : "—"}
           note={best ? tr(language, "bestOptionNote", "{crossing} · ~{minutes} · saves {saved} vs. the worst hour", {
-            crossing: best.c.name, minutes: mins(best.v, language), saved: mins(worstInWindow.v - best.v, language),
+            crossing: best.c.label, minutes: mins(best.v, language), saved: mins(worstInWindow.v - best.v, language),
           }) : tr(language, "noHours", "No open hours in this window")} />
         <Stat label={t(language, "border.leastBusyDay", "Least busy day")} value={insights?.bestDay ? dayNames[insights.bestDay.d] : "—"}
           note={insights?.bestDay ? tr(language, "windowAverage", "{minutes} average · {from}–{to}", {
@@ -258,7 +300,11 @@ export default function BorderDay() {
           }) : ""} />
       </section>
 
-      <StudyFacts language={language} facts={(facts[language] ?? facts.en).map(([title, text]) => ({ title, text }))} />
+      <StudyFacts language={language} facts={[
+        { title: tr(language, "factHoursHead", "Opening hours"), text: tr(language, "factHours", "{a}: {ha}. {b}: {hb}. Times are local at each crossing.", {
+          a: cross.label, ha: cross.hours ?? "—", b: other.label, hb: other.hours ?? "—" }) },
+        ...(facts[language] ?? facts.en).map(([title, text]) => ({ title, text })),
+      ]} />
 
       {/* Planner */}
       <section className="card">
@@ -276,7 +322,7 @@ export default function BorderDay() {
               {options.slice(0, 6).map((o, i) => (
                 <li key={`${o.c.id}-${o.h}`} className={o.c.id === crossing ? "is-sel" : ""}>
                   <span className="plan__rank">{i + 1}</span>
-                  <span className="plan__when"><strong>{formatHour(o.h)}</strong><span>{o.c.name}</span></span>
+                  <span className="plan__when"><strong>{formatHour(o.h)}</strong><span>{o.c.label}</span></span>
                   <span className="plan__bar"><i style={{ width: `${(o.v / Math.max(worstInWindow.v, 1)) * 100}%`, background: colorFor(o.v, "wait") }} /></span>
                   <span className="plan__val">{mins(o.v, language)}</span>
                   <span className="plan__risk" title={tr(language, "badDayTitle", "Typical maximum (bad day)")}>
@@ -286,7 +332,7 @@ export default function BorderDay() {
               ))}
               {!options.length && <li className="muted">{tr(language, "noHours", "No open hours in this window")}</li>}
             </ol>
-            <ProfileChart grids={grids} day={planDay} crossing={crossing} win={win} best={best}
+            <ProfileChart grids={grids} pair={PAIR} day={planDay} crossing={crossing} win={win} best={best}
               formatHour={formatHour} language={language} />
           </div>
         )}
@@ -297,7 +343,7 @@ export default function BorderDay() {
         <div className="card__head">
           <div>
             <h2>{laneView === "wait" ? t(language, "border.heatTitle", "Average wait by day and hour") : tr(language, "heatDiffTitle", "Difference by day and hour")}</h2>
-            <p className="muted">{cross.name} · {laneLabel(lane)} · {months[month - 1]} {t(language, "border.historicalAverages", "historical averages")}{hist.status === "ok" && !hist.live ? ` ${t(language, "border.savedSnapshot", "(saved snapshot)")}` : ""}</p>
+            <p className="muted">{cross.label} · {laneLabel(lane)} · {months[month - 1]} {t(language, "border.historicalAverages", "historical averages")}{hist.status === "ok" && !hist.live ? ` ${t(language, "border.savedSnapshot", "(saved snapshot)")}` : ""}</p>
             {viewNote && <p className="muted">{viewNote}</p>}
           </div>
           <div className="card__tools">
@@ -325,7 +371,7 @@ export default function BorderDay() {
           <div className="card__head">
             <div>
               <h2>{t(language, "border.todayTitle", "Today vs. a typical {day}", { day: dayNames[now.weekday] })}</h2>
-              <p className="muted">{cross.name} · {laneLabel(lane)} · {formatDate(language, now.iso, { dateStyle: "medium" })}</p>
+              <p className="muted">{cross.label} · {laneLabel(lane)} · {formatDate(language, now.iso, { dateStyle: "medium" })}</p>
             </div>
           </div>
           {today.status === "loading" && <p className="muted pad">{t(language, "border.todayLoading", "Loading today's data…")}</p>}
@@ -356,7 +402,7 @@ export default function BorderDay() {
         const bM = ms.length ? ms.reduce((a, b) => (b.value < a.value ? b : a)) : null;
         return (
           <BorderQuestions language={language} v={{
-            lane: laneLabel(lane), crossing: cross.name, month: months[month - 1], from: formatHour(hourFrom), to: formatHour(hourTo),
+            lane: laneLabel(lane), crossing: cross.label, month: months[month - 1], from: formatHour(hourFrom), to: formatHour(hourTo),
             best: { day: dayNames[insights.best.d], hour: formatHour(insights.best.h), v: mins(insights.best.v, language) },
             worst: { day: dayNames[insights.worst.d], hour: formatHour(insights.worst.h), v: mins(insights.worst.v, language) },
             cmp: compareStats.crossing ? { ...compareStats.crossing, a: mins(compareStats.crossing.a, language), b: mins(compareStats.crossing.b, language) } : null,
@@ -380,7 +426,7 @@ export default function BorderDay() {
             {insights.bestToday && insights.worstToday && (
               <li><strong>{tr(language, "timingHeadline", "Timing beats luck on {day}.", { day: dayName })}</strong> {tr(language, "timingStats", "Leaving at {best} instead of {worst} saves about {saved} at {crossing}.", {
                 best: formatHour(insights.bestToday.h), worst: formatHour(insights.worstToday.h),
-                saved: mins(insights.worstToday.v - insights.bestToday.v, language), crossing: cross.name,
+                saved: mins(insights.worstToday.v - insights.bestToday.v, language), crossing: cross.label,
               })}</li>
             )}
             {compareStats.crossing && (
@@ -391,7 +437,7 @@ export default function BorderDay() {
             )}
             {compareStats.lanes.map((l) => (
               <li key={l.id}><strong>{tr(language, "laneHeadline", "{lane} saves {saved} on average.", { lane: laneLabel(LANES.find((x) => x.id === l.id)), saved: mins(l.saved, language) })}</strong> {tr(language, "laneStats", "That is {pct} less than the standard lane at {crossing}, and up to {peak} at the busiest hour.", {
-                pct: l.pct, crossing: cross.name, peak: mins(l.peak, language),
+                pct: l.pct, crossing: cross.label, peak: mins(l.peak, language),
               })}</li>
             ))}
           </ul>
@@ -408,8 +454,10 @@ export default function BorderDay() {
             <a href="https://bwt.cbp.gov/" rel="noopener">Border Wait Times</a>.{" "}
             {t(language, "border.methodLive", "\"Right now\" uses the live feed (refreshed every five minutes). The heatmap shows CBP's historical average for each weekday and hour of the selected month.")}{" "}
             {t(language, "border.methodToday", "\"Today\" compares the hourly waits reported so far with the typical value for the same weekday.")}{" "}
-            {t(language, "border.methodTimezone", "Times are Pacific Time, the local time in Mexicali and Calexico.")}{" "}
-            {t(language, "border.methodNorthbound", "Waits are northbound (Mexico → U.S.).")}{" "}
+            {tr(language, "methodTz", "Times are the local time at the selected crossing ({tz}).", { tz: cross.tz.replace(/_/g, " ") })}{" "}
+            {tr(language, "methodDirection", "Waits are for entering the United States: northbound from Mexico, southbound from Canada.")}{" "}
+            {tr(language, "methodCoverage", "The page covers the {n} crossings on the Mexican and Canadian borders for which CBP publishes historical averages; {m} more report live waits only.", { n: CROSSINGS.length, m: LIVE_ONLY.length })}{" "}
+            {savedAt && tr(language, "methodSaved", "Historical averages were downloaded from CBP on {date} and are loaded from this site, so the page opens quickly.", { date: formatDate(language, savedAt, { dateStyle: "medium" }) })}{" "}
             {t(language, "border.methodSnapshot", "If the live service is unreachable, the page falls back to a snapshot captured on {date}.", {
               date: snapshot ? formatDate(language, snapshot.capturedAt.slice(0, 10), { dateStyle: "medium" }) : "build",
             })}
@@ -443,13 +491,13 @@ function computeInsights(grid, weekday, win) {
 }
 
 /** Crossing and lane comparisons for the selected crossing, using only slots where both sides report. */
-function computeComparisons(grids, rows, crossing, otherId, win) {
+function computeComparisons(grids, rows, crossing, otherId, win, pair) {
   const pairs = (a, b) => {
     const out = [];
     a.forEach((row, d) => row.forEach((v, h) => { if (v != null && b[d][h] != null && inWindow(h, win)) out.push([v, b[d][h]]); }));
     return out;
   };
-  const names = Object.fromEntries(CROSSINGS.map((c) => [c.id, c.name]));
+  const names = Object.fromEntries(pair.map((c) => [c.id, c.label]));
   const cp = pairs(grids[crossing].lane, grids[otherId].lane);
   let crossingStats = null;
   if (cp.length) {
@@ -555,9 +603,9 @@ function Heatmap({ grid, mode, win, day, now, onHover, dayNames, formatHour, lan
 }
 
 /** Hourly profile for one weekday at both crossings, with the chosen window shaded. */
-function ProfileChart({ grids, day, crossing, win, best, formatHour, language }) {
+function ProfileChart({ grids, pair, day, crossing, win, best, formatHour, language }) {
   const W = 560, H = 230, L = 36, R = 12, T = 14, B = 28;
-  const series = CROSSINGS.map((c) => ({ c, vals: grids[c.id].lane[day] }));
+  const series = pair.filter((c) => grids[c.id]).map((c) => ({ c, vals: grids[c.id].lane[day] }));
   const maxV = Math.max(30, ...series.flatMap((s) => s.vals.filter((v) => v != null)));
   const top = Math.ceil(maxV / 30) * 30;
   const x = (h) => L + (h / 23) * (W - L - R);
@@ -590,7 +638,7 @@ function ProfileChart({ grids, day, crossing, win, best, formatHour, language })
         {best && <circle cx={x(best.h)} cy={y(best.v)} r={6} className="dot dot--best" />}
       </svg>
       <figcaption className="keys">
-        {series.map((s) => <span key={s.c.id}><i className={s.c.id === crossing ? "k-today" : "k-other"} />{s.c.name}</span>)}
+        {series.map((s) => <span key={s.c.id}><i className={s.c.id === crossing ? "k-today" : "k-other"} />{s.c.label}</span>)}
         <span><i className="k-win" />{tr(language, "yourHours", "Your hours")}</span>
         <span><i className="k-best" />{tr(language, "bestPick", "Best pick")}</span>
       </figcaption>

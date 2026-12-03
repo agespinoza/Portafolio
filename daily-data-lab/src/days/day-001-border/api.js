@@ -1,13 +1,24 @@
 // Data access for CBP Border Wait Times (https://bwt.cbp.gov).
 // All endpoints below allow cross-origin requests from the browser.
 import SNAPSHOT from "./snapshot.json";
+import LIST from "./crossings.json";
 
 const API = "https://bwt.cbp.gov/api";
 
-export const CROSSINGS = [
-  { id: "09250302", port: "250302", name: "Calexico West", note: "Downtown · open 24 hours" },
-  { id: "09250301", port: "250301", name: "Calexico East", note: "East side · 6 am – 10 pm" },
-];
+/** Every land crossing into the United States with CBP historical averages (scripts/day-001/crossings.mjs):
+ *  { id, port, border: "mexico" | "canada", state, tz, name, crossing, hours, label }. */
+export const CROSSINGS = LIST.crossings.filter((c) => c.id).map((c) => ({ ...c, label: c.crossing && c.crossing !== c.name ? `${c.name} · ${c.crossing}` : c.name }));
+/** Crossings that report live waits only (no historical averages in CBP's API). */
+export const LIVE_ONLY = LIST.crossings.filter((c) => !c.id);
+export const BY_ID = new Map(CROSSINGS.map((c) => [c.id, c]));
+/** First visit: San Ysidro, the busiest land crossing into the United States; Blaine (Peace Arch) on the Canadian border. */
+export const DEFAULTS = { mexico: "09250401", canada: CROSSINGS.find((c) => c.port === "300402")?.id ?? CROSSINGS.find((c) => c.border === "canada")?.id };
+/** The crossing to compare with: another crossing of the same port, else the nearest port number in the same state, else the same border. */
+export function partnerOf(c) {
+  const same = (x) => x.id !== c.id && x.border === c.border;
+  const near = (list) => list.sort((a, b) => Math.abs(Number(a.port.replace(/\D/g, "")) - Number(c.port.replace(/\D/g, ""))) - Math.abs(Number(b.port.replace(/\D/g, "")) - Number(c.port.replace(/\D/g, ""))))[0];
+  return CROSSINGS.find((x) => same(x) && x.name === c.name) ?? near(CROSSINGS.filter((x) => same(x) && x.state === c.state)) ?? near(CROSSINGS.filter(same));
+}
 
 // Each lane maps to the field names used by the three CBP endpoints.
 export const LANES = [
@@ -20,10 +31,10 @@ export const LANES = [
 export const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** Current date parts in the border's time zone (Pacific). */
-export function borderNow() {
+/** Current date parts in a crossing's local time zone. */
+export function borderNow(timeZone = "America/Los_Angeles") {
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", hour12: false, weekday: "long",
   }).formatToParts(new Date());
   const get = (t) => parts.find((p) => p.type === t)?.value;
@@ -41,12 +52,10 @@ async function getJSON(url) {
   return res.json();
 }
 
-/** Live status for every lane at both Calexico crossings. */
+/** Live status for every lane at every crossing, keyed by port number. */
 export async function fetchLive() {
   const all = await getJSON(`${API}/bwtnew`);
-  return Object.fromEntries(
-    all.filter((p) => CROSSINGS.some((c) => c.port === p.port_number)).map((p) => [p.port_number, p])
-  );
+  return Object.fromEntries(all.map((p) => [p.port_number, p]));
 }
 
 /** Today's hourly waits with the typical average, minimum, and maximum for this weekday. */
@@ -58,8 +67,23 @@ export async function fetchToday(crossingId, iso) {
   };
 }
 
-/** Historical averages for one month as rows of [day, hour, car, sentri, ready, ped]. */
+/** Twelve months of historical averages for a crossing, saved with the site (scripts/day-001/history.mjs → data/border/).
+ *  One small file per crossing, cached for the visit; null when it is missing (then the CBP API is used). */
+const HISTORY = new Map();
+export function fetchHistory(crossingId) {
+  if (!HISTORY.has(crossingId)) {
+    HISTORY.set(crossingId, fetch(`data/border/${crossingId}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return HISTORY.get(crossingId);
+}
+
+/** Historical averages for one month as rows of [day, hour, car, sentri, ready, ped]: the saved file first, then CBP. */
 export async function fetchHistorical(crossingId, month) {
+  const saved = await fetchHistory(crossingId);
+  if (saved?.months?.[month]?.length) return saved.months[month];
+  return fetchHistoricalLive(crossingId, month);
+}
+async function fetchHistoricalLive(crossingId, month) {
   const json = await getJSON(`${API}/historicalwaittimes/${crossingId}/POV/GEN/${month}/7`);
   return (json.wait_times || []).map((r) => [
     Number(r.bwt_day), Number(r.time_slot),

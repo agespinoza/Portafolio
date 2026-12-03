@@ -138,7 +138,7 @@ export default function FoodWasteDay() {
           </select>
         </label>
         <p className="muted fw-scope">{tr(language, "scopeNote", "{n} of {all} countries in view. Mexico, the United States and the country you pick are highlighted in copper.", { n: list.length, all: COUNTRIES.length })}</p>
-        {(!world || country) && <button type="button" className="gw-reset" onClick={() => { setRegion("all"); setCountryId(""); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(!world || country)} onClick={() => { setRegion("all"); setCountryId(""); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

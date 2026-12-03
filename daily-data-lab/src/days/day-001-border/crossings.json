@@ -1,0 +1,855 @@
+{
+ "capturedAt": "2026-12-03",
+ "crossings": [
+  {
+   "id": "05011501",
+   "port": "011501",
+   "border": "canada",
+   "state": "ME",
+   "tz": "America/New_York",
+   "name": "Calais",
+   "crossing": "Ferry Point",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05011503",
+   "port": "011503",
+   "border": "canada",
+   "state": "ME",
+   "tz": "America/New_York",
+   "name": "Calais",
+   "crossing": "International Avenue",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05011502",
+   "port": "011502",
+   "border": "canada",
+   "state": "ME",
+   "tz": "America/New_York",
+   "name": "Calais",
+   "crossing": "Milltown",
+   "hours": "8 am-4 pm"
+  },
+  {
+   "id": "05010601",
+   "port": "010601",
+   "border": "canada",
+   "state": "ME",
+   "tz": "America/New_York",
+   "name": "Houlton",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05010401",
+   "port": "010401",
+   "border": "canada",
+   "state": "ME",
+   "tz": "America/New_York",
+   "name": "Jackman",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05L01901",
+   "port": "L01901",
+   "border": "canada",
+   "state": "ME",
+   "tz": "America/New_York",
+   "name": "Madawaska",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "03380001",
+   "port": "380001",
+   "border": "canada",
+   "state": "MI",
+   "tz": "America/Detroit",
+   "name": "Detroit",
+   "crossing": "Ambassador Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "380102",
+   "border": "canada",
+   "state": "MI",
+   "tz": "America/Detroit",
+   "name": "Detroit",
+   "crossing": "Gordie Howe International Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "03380002",
+   "port": "380002",
+   "border": "canada",
+   "state": "MI",
+   "tz": "America/Detroit",
+   "name": "Detroit",
+   "crossing": "Windsor Tunnel",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "03380201",
+   "port": "380201",
+   "border": "canada",
+   "state": "MI",
+   "tz": "America/Detroit",
+   "name": "Port Huron",
+   "crossing": "Bluewater Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "03380301",
+   "port": "380301",
+   "border": "canada",
+   "state": "MI",
+   "tz": "America/Detroit",
+   "name": "Sault Ste. Marie",
+   "crossing": "International Bridge - SSM",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "02360401",
+   "port": "360401",
+   "border": "canada",
+   "state": "MN",
+   "tz": "America/Chicago",
+   "name": "International Falls",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "02331001",
+   "port": "331001",
+   "border": "canada",
+   "state": "MT",
+   "tz": "America/Denver",
+   "name": "Sweetgrass",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "02340101",
+   "port": "340101",
+   "border": "canada",
+   "state": "ND",
+   "tz": "America/Chicago",
+   "name": "Pembina",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "04070801",
+   "port": "070801",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Alexandria Bay",
+   "crossing": "Thousand Islands Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "04090104",
+   "port": "090104",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Buffalo/Niagara Falls",
+   "crossing": "Lewiston Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "04090101",
+   "port": "090101",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Buffalo/Niagara Falls",
+   "crossing": "Peace Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "04090102",
+   "port": "090102",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Buffalo/Niagara Falls",
+   "crossing": "Rainbow Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "090103",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Buffalo/Niagara Falls",
+   "crossing": "Whirlpool Bridge",
+   "hours": "7 am-11 pm"
+  },
+  {
+   "id": "04071201",
+   "port": "071201",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Champlain",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "04070401",
+   "port": "070401",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Massena",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "04070101",
+   "port": "070101",
+   "border": "canada",
+   "state": "NY",
+   "tz": "America/New_York",
+   "name": "Ogdensburg",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05020901",
+   "port": "020901",
+   "border": "canada",
+   "state": "VT",
+   "tz": "America/New_York",
+   "name": "Derby Line",
+   "crossing": "Derby Line I-91",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05021201",
+   "port": "021201",
+   "border": "canada",
+   "state": "VT",
+   "tz": "America/New_York",
+   "name": "Highgate Springs",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "05021101",
+   "port": "021101",
+   "border": "canada",
+   "state": "VT",
+   "tz": "America/New_York",
+   "name": "Norton",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "02300401",
+   "port": "300401",
+   "border": "canada",
+   "state": "WA",
+   "tz": "America/Los_Angeles",
+   "name": "Blaine",
+   "crossing": "Pacific Highway",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "02300402",
+   "port": "300402",
+   "border": "canada",
+   "state": "WA",
+   "tz": "America/Los_Angeles",
+   "name": "Blaine",
+   "crossing": "Peace Arch",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "300403",
+   "border": "canada",
+   "state": "WA",
+   "tz": "America/Los_Angeles",
+   "name": "Blaine",
+   "crossing": "Point Roberts",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "02302301",
+   "port": "302301",
+   "border": "canada",
+   "state": "WA",
+   "tz": "America/Los_Angeles",
+   "name": "Lynden",
+   "crossing": null,
+   "hours": "8 am-Midnight"
+  },
+  {
+   "id": "02300901",
+   "port": "300901",
+   "border": "canada",
+   "state": "WA",
+   "tz": "America/Los_Angeles",
+   "name": "Sumas",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "08260101",
+   "port": "260101",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Douglas (Raul Hector Castro)",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "08260201",
+   "port": "260201",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Lukeville",
+   "crossing": null,
+   "hours": "6 am-8 pm"
+  },
+  {
+   "id": null,
+   "port": "260305",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Naco",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "08260301",
+   "port": "260301",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Naco",
+   "crossing": null,
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "08260401",
+   "port": "260401",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Nogales",
+   "crossing": "Deconcini",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "08260402",
+   "port": "260402",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Nogales",
+   "crossing": "Mariposa",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": null,
+   "port": "260403",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "Nogales",
+   "crossing": "Morley Gate",
+   "hours": "10 am-6 pm"
+  },
+  {
+   "id": "08260801",
+   "port": "260801",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "San Luis",
+   "crossing": "San Luis I",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "260802",
+   "border": "mexico",
+   "state": "AZ",
+   "tz": "America/Phoenix",
+   "name": "San Luis",
+   "crossing": "San Luis II",
+   "hours": "9 am-5 pm"
+  },
+  {
+   "id": "09250201",
+   "port": "250201",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Andrade",
+   "crossing": null,
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "09250301",
+   "port": "250301",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Calexico",
+   "crossing": "East",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "09250302",
+   "port": "250302",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Calexico",
+   "crossing": "West",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "250609",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Otay Mesa",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "250602",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Otay Mesa",
+   "crossing": "Commercial",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "09250601",
+   "port": "250601",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Otay Mesa",
+   "crossing": "Passenger",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "250608",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Otay Mesa Port of Entry",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "09250401",
+   "port": "250401",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "San Ysidro",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "250409",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "San Ysidro",
+   "crossing": "Cross Border Express",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "250407",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "San Ysidro",
+   "crossing": "PedWest",
+   "hours": "6 am-2 pm"
+  },
+  {
+   "id": "09250501",
+   "port": "250501",
+   "border": "mexico",
+   "state": "CA",
+   "tz": "America/Los_Angeles",
+   "name": "Tecate",
+   "crossing": null,
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "06240601",
+   "port": "240601",
+   "border": "mexico",
+   "state": "NM",
+   "tz": "America/Denver",
+   "name": "Columbus",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "06240801",
+   "port": "240801",
+   "border": "mexico",
+   "state": "NM",
+   "tz": "America/Denver",
+   "name": "Santa Teresa",
+   "crossing": "Santa Teresa Port of Entry",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": null,
+   "port": "230106",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "B&M Bridge",
+   "crossing": "B&M Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "240215",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Bota Cargo Facility",
+   "crossing": "Bridge Of Americas Cargo Facility",
+   "hours": "6 am-2 pm"
+  },
+  {
+   "id": null,
+   "port": "240207",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Bridge of the Americas Port of Entry",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07535501",
+   "port": "535501",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Brownsville",
+   "crossing": "B&M",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07535504",
+   "port": "535504",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Brownsville",
+   "crossing": "Gateway",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07535503",
+   "port": "535503",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Brownsville",
+   "crossing": "Los Indios",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "07535502",
+   "port": "535502",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Brownsville",
+   "crossing": "Veterans International",
+   "hours": "6 am-Midnight"
+  },
+  {
+   "id": "07230201",
+   "port": "230201",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Del Rio",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230301",
+   "port": "230301",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Eagle Pass",
+   "crossing": "Bridge I",
+   "hours": "7 am-11 pm"
+  },
+  {
+   "id": "07230302",
+   "port": "230302",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Eagle Pass",
+   "crossing": "Bridge II",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "240221",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "El Paso",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "06240201",
+   "port": "240201",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "El Paso",
+   "crossing": "Bridge of the Americas (BOTA)",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "06240202",
+   "port": "240202",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "El Paso",
+   "crossing": "Paso Del Norte (PDN)",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "240204",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "El Paso",
+   "crossing": "Stanton DCL",
+   "hours": "6 am-Midnight"
+  },
+  {
+   "id": "06240203",
+   "port": "240203",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "El Paso",
+   "crossing": "Ysleta",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "06l24501",
+   "port": "l24501",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Fort Hancock",
+   "crossing": "Fort Hancock",
+   "hours": "6 am-6 pm"
+  },
+  {
+   "id": null,
+   "port": "230103",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Gateway",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230503",
+   "port": "230503",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Hidalgo/Pharr",
+   "crossing": "Anzalduas International Bridge",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "07230501",
+   "port": "230501",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Hidalgo/Pharr",
+   "crossing": "Hidalgo",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230502",
+   "port": "230502",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Hidalgo/Pharr",
+   "crossing": "Pharr",
+   "hours": "6 am-Midnight"
+  },
+  {
+   "id": "07230401",
+   "port": "230401",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Laredo",
+   "crossing": "Bridge I",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230402",
+   "port": "230402",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Laredo",
+   "crossing": "Bridge II",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230403",
+   "port": "230403",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Laredo",
+   "crossing": "Colombia Solidarity",
+   "hours": "8 am-Midnight"
+  },
+  {
+   "id": null,
+   "port": "230404",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Laredo",
+   "crossing": "World Trade Bridge",
+   "hours": "7 am-Midnight"
+  },
+  {
+   "id": "06240401",
+   "port": "240401",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Marcelino Serna",
+   "crossing": "Tornillo",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": null,
+   "port": "202401",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Paso Del Norte",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "06240301",
+   "port": "240301",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Presidio",
+   "crossing": "Presidio Port Of Entry",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230902",
+   "port": "230902",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Progreso",
+   "crossing": "Donna International Bridge",
+   "hours": "6 am-10 pm"
+  },
+  {
+   "id": "07230901",
+   "port": "230901",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Progreso",
+   "crossing": "Progreso International Bridge",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": "07230701",
+   "port": "230701",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Rio Grande City",
+   "crossing": null,
+   "hours": "7 am-11 pm"
+  },
+  {
+   "id": "07231001",
+   "port": "231001",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Roma",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "231002",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Chicago",
+   "name": "Roma Texas",
+   "crossing": "Roma Texas",
+   "hours": "24 hrs/day"
+  },
+  {
+   "id": null,
+   "port": "240104",
+   "border": "mexico",
+   "state": "TX",
+   "tz": "America/Denver",
+   "name": "Ysleta",
+   "crossing": null,
+   "hours": "24 hrs/day"
+  }
+ ]
+}

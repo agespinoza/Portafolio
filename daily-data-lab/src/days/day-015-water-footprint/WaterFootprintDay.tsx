@@ -157,7 +157,7 @@ export default function WaterFootprintDay() {
           {family ? tr(language, "familyOff", "Show all charts") : tr(language, "familyOn", "Family mode")}
         </button>
         <p className="muted fw-scope">{tr(language, "scopeNote", "Water footprints are model estimates by Mekonnen & Hoekstra for {p}: litres of water per kilo of product, and cubic metres per person per year of national consumption. Green is rainwater, blue is river and groundwater, grey is water needed to dilute pollution.", { p: PERIOD })}</p>
-        {(cat !== "all" || region !== "all") && <button type="button" className="gw-reset" onClick={() => { setCat("all"); setRegion("all"); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(cat !== "all" || region !== "all")} onClick={() => { setCat("all"); setRegion("all"); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

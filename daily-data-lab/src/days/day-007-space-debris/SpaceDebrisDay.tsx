@@ -142,7 +142,7 @@ export default function SpaceDebrisDay() {
           </select>
         </label>
         <p className="muted fw-scope">{tr(language, "scopeNote", "SATCAT as of {date}. Every chart, number and fact below recomputes for the orbit and owner you pick; the owner you pick is highlighted in copper.", { date: fmtDate(AS_OF, language) })}</p>
-        {!all && <button type="button" className="gw-reset" onClick={() => { setOrbit("all"); setOwner(""); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={all} onClick={() => { setOrbit("all"); setOwner(""); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

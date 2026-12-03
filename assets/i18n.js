@@ -360,8 +360,8 @@ export const MESSAGES = {
     ],
     labDays: {
       "border-wait-times": {
-        title: "¿Cuál es el mejor horario para cruzar desde Mexicali?",
-        summary: "Tiempos de espera actuales e históricos en los cruces de Calexico, con los mejores y peores horarios para cruzar según el día de la semana.",
+        title: "¿Cuál es el mejor momento para cruzar la frontera hacia Estados Unidos?",
+        summary: "Tiempos de espera actuales e históricos en 64 cruces terrestres desde México y Canadá hacia Estados Unidos, con los mejores y peores horarios para cruzar según el día de la semana y el carril.",
         topic: "Movilidad",
       },
       "waitomo-glowworms": {
@@ -810,8 +810,8 @@ export const MESSAGES = {
     ],
     labDays: {
       "border-wait-times": {
-        title: "メヒカリから渡るなら何時がよい？",
-        summary: "Calexicoの国境検問所における現在と過去の待ち時間を、曜日別の最適・最混雑時間とともに表示します。",
+        title: "米国への国境は何時に渡るのがよい？",
+        summary: "メキシコとカナダから米国に入る64か所の陸路検問所の現在と過去の待ち時間を、曜日・車線別の最適・最混雑時間とともに表示します。",
         topic: "移動",
       },
       "waitomo-glowworms": {
@@ -1260,8 +1260,8 @@ export const MESSAGES = {
     ],
     labDays: {
       "border-wait-times": {
-        title: "Qual è l'orario migliore per attraversare da Mexicali?",
-        summary: "Tempi di attesa attuali e storici ai valichi di Calexico, con gli orari migliori e peggiori per giorno della settimana.",
+        title: "Qual è il momento migliore per attraversare il confine verso gli Stati Uniti?",
+        summary: "Tempi di attesa attuali e storici in 64 valichi terrestri dal Messico e dal Canada verso gli Stati Uniti, con le ore migliori e peggiori per giorno della settimana e corsia.",
         topic: "Mobilità",
       },
       "waitomo-glowworms": {
@@ -1710,8 +1710,8 @@ export const MESSAGES = {
     ],
     labDays: {
       "border-wait-times": {
-        title: "À quelle heure vaut-il mieux traverser depuis Mexicali ?",
-        summary: "Temps d'attente actuels et historiques aux postes de Calexico, avec les meilleurs et pires horaires selon le jour de la semaine.",
+        title: "Quel est le meilleur moment pour passer la frontière vers les États-Unis ?",
+        summary: "Temps d’attente actuels et historiques à 64 postes terrestres depuis le Mexique et le Canada vers les États-Unis, avec les meilleures et pires heures selon le jour de la semaine et la voie.",
         topic: "Mobilité",
       },
       "waitomo-glowworms": {

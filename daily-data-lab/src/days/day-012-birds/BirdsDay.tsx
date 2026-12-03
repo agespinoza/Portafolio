@@ -147,7 +147,7 @@ export default function BirdsDay() {
           </div>
         </div>
         <p className="muted fw-scope">{tr(language, "scopeNote", "GBIF records 2000–2025 (CC0 and CC BY 4.0), 25 migratory species. The Arctic tern opens first; Sonora–Arizona has its own map view and heatmap.")}</p>
-        {(sp !== "arctic-tern" || month !== 6 || mode !== "count" || view !== "world") && <button type="button" className="gw-reset" onClick={() => { setSp("arctic-tern"); setMonth(6); setMode("count"); setView("world"); setCell(null); setPlaying(false); }}>{tr(language, "reset", "Reset")}</button>}
+        <button type="button" className="gw-reset" disabled={!(sp !== "arctic-tern" || month !== 6 || mode !== "count" || view !== "world")} onClick={() => { setSp("arctic-tern"); setMonth(6); setMode("count"); setView("world"); setCell(null); setPlaying(false); }}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

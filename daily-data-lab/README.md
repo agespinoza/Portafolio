@@ -4,7 +4,7 @@ One small, interactive data visualization a day, each on a different everyday to
 
 | Day | Topic | Visualization | Data |
 | --- | --- | --- | --- |
-| 001 | Mobility | [When is the best time to cross from Mexicali?](https://agespinoza.github.io/Portafolio/lab/#/day/1) | U.S. Customs and Border Protection, [Border Wait Times](https://bwt.cbp.gov/) |
+| 001 | Mobility | [When is the best time to cross the border into the United States?](https://agespinoza.github.io/Portafolio/lab/#/day/1) | U.S. Customs and Border Protection, [Border Wait Times](https://bwt.cbp.gov/) |
 | 002 | Nature | [Where do New Zealand's glowworms shine?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/2) | [GBIF.org](https://www.gbif.org/species/1564326) occurrences and [Open-Meteo](https://open-meteo.com/) weather |
 | 003 | Atmosphere | [Where and when do light pillars appear?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/3) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Halo_phenomena) photos, [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) weather via [Open-Meteo](https://open-meteo.com/), and [Natural Earth](https://www.naturalearthdata.com/) |
 | 004 | Climate | [How fast are winters warming at Abraham Lake?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/4) | [HydroSHEDS · HydroLAKES](https://www.hydrosheds.org/products/hydrolakes) (CC-BY 4.0) and ERA5 air temperature via [Open-Meteo](https://open-meteo.com/) |
@@ -32,7 +32,7 @@ npm run build        # runs check:days and the library tests first; a new day wi
 
 The generator builds the day from the shared kit in [`src/days/kit`](src/days/kit/): a table that sorts, searches, filters and pages (`DataTable`), the 3-D globe (`DataGlobe`), bar, donut, scatter and line charts, KPI cards, curious facts, research blocks and a one-line text helper (`dayText`). Shared, tested helpers live in [`src/lib`](src/lib/) (statistics, formatting, geography, scales) and [`scripts/lib`](scripts/lib/) (cached downloads, World Bank, Wikidata, Crossref, JSON snapshots, preview images).
 
-## Day 001: When is the best time to cross from Mexicali?
+## Day 001: When is the best time to cross the border into the United States?
 
 The page shows northbound wait times at the Calexico West and Calexico East ports of entry:
 

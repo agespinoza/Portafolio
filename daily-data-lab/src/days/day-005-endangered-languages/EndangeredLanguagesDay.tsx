@@ -101,7 +101,7 @@ export default function EndangeredLanguagesDay() {
             {MACROAREAS.map((m, i) => <option key={m} value={i}>{tr(language, `macro${i}`, m)}</option>)}
           </select>
         </label>
-        {filtersOn ? <button type="button" className="gw-reset" onClick={reset}>{tr(language, "reset", "Reset")}</button> : null}
+        <button type="button" className="gw-reset" disabled={!filtersOn} onClick={reset}>{tr(language, "reset", "Reset")}</button>
         {(family != null || country != null || cell) && (
           <p className="el-chips" aria-live="polite">
             {family != null && <button type="button" onClick={() => setFamily(null)}>{FAMILIES[family].name} ×</button>}

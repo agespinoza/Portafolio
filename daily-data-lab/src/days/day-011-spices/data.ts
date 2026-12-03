@@ -3,6 +3,7 @@
 // population, and a cited historical layer (scripts/day-011/history.json). One JSON bundled with the page: no network
 // calls in the browser.
 import SNAPSHOT from "../../../data/day-011-spices/day-011.json";
+import { highlightSet } from "../kit/home";
 
 export type SpiceId = "pepper" | "chillies" | "ginger" | "seeds" | "nutmeg" | "cinnamon" | "cloves" | "vanilla";
 export interface Spice { id: SpiceId; code: number; cpc: string; name: string; short: string }
@@ -63,7 +64,8 @@ export const yi = (y: number) => y - FIRST;
 export const BY_ISO = new Map(COUNTRIES.map((c) => [c.iso3, c]));
 export const SPICE = Object.fromEntries(SPICES.map((s) => [s.id, s])) as Record<SpiceId, Spice>;
 /** Mexico (vanilla's homeland) and black pepper stay highlighted, as the brief asks. */
-export const HIGHLIGHT = new Set(["MEX"]);
+/** Highlighted countries, plus the visitor's own ("Your country", src/days/kit/home.tsx). */
+export const HIGHLIGHT = highlightSet(["MEX"]);
 export const COLOR: Record<SpiceId, string> = Object.fromEntries(SPICE_IDS.map((id) => [id, `var(--sp-${id})`])) as Record<SpiceId, string>;
 /** HHI bands of the US merger guidelines (2010): below 1,500 unconcentrated, above 2,500 highly concentrated. */
 export const hhiBand = (h: number) => (h < 1500 ? "low" : h <= 2500 ? "moderate" : "high");

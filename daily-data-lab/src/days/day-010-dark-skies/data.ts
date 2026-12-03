@@ -3,6 +3,7 @@
 // point samples and two small images of the World Atlas 2015 raster (scripts/day-010/raster.py). One JSON bundled with
 // the page: no network calls in the browser.
 import SNAPSHOT from "../../../data/day-010-dark-skies/day-010.json";
+import { highlightSet } from "../kit/home";
 import SKY_WORLD from "./sky-world.png";
 import SKY_AZSON from "./sky-azson.png";
 
@@ -71,7 +72,8 @@ export const IMG = { world: SKY_WORLD as string, azson: SKY_AZSON as string };
 export const PLACE_TYPES: PlaceType[] = ["park", "reserve", "sanctuary", "community"];
 export const TYPE_COLOR: Record<PlaceType, string> = { park: "#6fe3a0", reserve: "#8aa8ff", sanctuary: "#f4d35e", community: "#f08a7b" };
 /** Mexico and the United States stay highlighted, as on earlier days. */
-export const HIGHLIGHT = new Set(["MEX", "USA"]);
+/** Highlighted countries, plus the visitor's own ("Your country", src/days/kit/home.tsx). */
+export const HIGHLIGHT = highlightSet(["MEX", "USA"]);
 export const REGION_IDS = [...new Set(COUNTRIES.map((c) => c.region))].sort((a, b) => (a === "Not classified" ? 1 : b === "Not classified" ? -1 : a.localeCompare(b)));
 
 /** Published figures quoted, not recomputed (darksky.org blocks automated requests, so its list is not downloaded). */

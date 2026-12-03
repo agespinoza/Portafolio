@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { project } from "../day-003-light-pillars/WorldMap";
 import { LAND_RINGS } from "../day-003-light-pillars/data";
-import { type Flow, type HistoryEvent, type SpiceId, BY_ISO, COLOR, EVENTS, FLOWS } from "./data";
+import { type Flow, type HistoryEvent, type SpiceId, BY_ISO, COLOR, EVENTS, FLOWS, HIGHLIGHT } from "./data";
 import { tr, usd, tonnes, countryName } from "./text";
 import DataGlobe, { type GArc, type GLine, type GPoint, viewOf } from "../globe/DataGlobe";
 
@@ -130,7 +130,7 @@ export default function FlowMap({ spice, year, view, history, event, onEvent, co
           const r = 1.6 + 4 * Math.sqrt(Math.max(n.exp, n.imp) / maxNode), exporter = n.exp >= n.imp;
           const text = tr(language, "nodeReadout", "{c}: exports {x} and imports {m} within these {n} flows. Click for its profile.", { c: cName(n.iso3, language), x: usd(n.exp, language), m: usd(n.imp, language), n: flows.length });
           return (
-            <g key={n.iso3} className={`sp-node${n.iso3 === country ? " sp-node--on" : ""}${n.iso3 === "MEX" ? " sp-node--hl" : ""}`} tabIndex={0} role="button" aria-label={text}
+            <g key={n.iso3} className={`sp-node${n.iso3 === country ? " sp-node--on" : ""}${HIGHLIGHT.has(n.iso3) ? " sp-node--hl" : ""}`} tabIndex={0} role="button" aria-label={text}
               onClick={() => onCountry(n.iso3)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onCountry(n.iso3); } }}
               onMouseEnter={() => setHover(text)} onMouseLeave={() => setHover("")} onFocus={() => setHover(text)} onBlur={() => setHover("")}>
               <circle cx={n.p![0]} cy={n.p![1]} r={r} className={exporter ? "sp-node__exp" : "sp-node__imp"} style={exporter ? { fill: COLOR[spice] } : { stroke: COLOR[spice] }} />

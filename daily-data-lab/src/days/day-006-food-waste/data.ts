@@ -2,6 +2,7 @@
 // FAOSTAT undernourishment, World Bank region / income group / population, and CCKP mean temperature.
 // Built with DuckDB (scripts/day-006/build.sql + snapshot.mjs) into one JSON bundled with the page: no network.
 import SNAPSHOT from "../../../data/day-006-food-waste/day-006.json";
+import { highlightSet } from "../kit/home";
 
 export type Confidence = "High" | "Medium" | "Low" | "Very low" | "Eurostat";
 export interface Country {
@@ -36,7 +37,8 @@ export const FLI = S.foodLossIndex;
 export const COUNTRIES = S.countries;
 
 /** Mexico and the United States are highlighted everywhere (the lab's home crossing, Day 001). */
-export const HIGHLIGHT = new Set(["MEX", "USA"]);
+/** Highlighted countries, plus the visitor's own ("Your country", src/days/kit/home.tsx). */
+export const HIGHLIGHT = highlightSet(["MEX", "USA"]);
 export const REGIONS = BY_REGION.map((r) => r.key).filter((k) => k !== "Not classified");
 export const INCOMES = ["Low income", "Lower middle income", "Upper middle income", "High income"];
 export const CONFIDENCES: Confidence[] = ["High", "Medium", "Eurostat", "Low", "Very low"];

@@ -1,6 +1,8 @@
 // Day 015 panels: the country table (shared kit DataTable). Charts and KPI cards are reused from Days 005–006.
 import { useMemo } from "react";
-import { type Column, DataTable, filterFrom } from "../kit";
+import { type Column, DataTable, filterFrom, highlightSet } from "../kit";
+
+const HOME_HL = highlightSet(["MEX", "USA"]);
 import type { Country } from "./data";
 import { tr, num, pc } from "./text";
 
@@ -22,6 +24,6 @@ export function CountryTable({ list, regionLabel, language }: { list: Country[];
   const filters = useMemo(() => [filterFrom(list, "region", tr(language, "colRegion", "Region"), (c) => c.region, (r) => regionLabel(r), language)], [list, language, regionLabel]);
   return (
     <DataTable rows={list} columns={columns} rowKey={(c) => c.iso} language={language} sort={{ key: "total" }}
-      search={(c) => `${c.name} ${c.iso}`} filters={filters} highlight={(c) => c.iso === "MEX" || c.iso === "USA"} />
+      search={(c) => `${c.name} ${c.iso}`} filters={filters} highlight={(c) => HOME_HL.has(c.iso)} pin={(c) => HOME_HL.has(c.iso)} />
   );
 }

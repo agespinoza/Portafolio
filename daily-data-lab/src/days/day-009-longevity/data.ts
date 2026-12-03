@@ -2,6 +2,7 @@
 // (World Bank WDI), and blue zones from the cited literature. Built with DuckDB (scripts/day-009/snapshot.mjs) into one
 // JSON bundled with the page: no network calls in the browser.
 import SNAPSHOT from "../../../data/day-009-longevity/day-009.json";
+import { highlightSet } from "../kit/home";
 
 export interface Country {
   iso3: string; iso2: string; name: string; region: string; income: string | null; pop: number;
@@ -48,7 +49,8 @@ export const RECORD = S.recordFemaleE0;
 export const BLUE_ZONES = S.blueZones;
 export const REGION_IDS = REGIONS.map((r) => r.region).sort((a, b) => (a === "Not classified" ? 1 : b === "Not classified" ? -1 : a.localeCompare(b)));
 /** Blue-zone countries plus Mexico and the United States stay highlighted, as in earlier days. */
-export const HIGHLIGHT = new Set(["JPN", "ITA", "CRI", "GRC", "MEX", "USA"]);
+/** Highlighted countries, plus the visitor's own ("Your country", src/days/kit/home.tsx). */
+export const HIGHLIGHT = highlightSet(["JPN", "ITA", "CRI", "GRC", "MEX", "USA"]);
 export const TREND_KEYS = ["JPN", "ITA", "CRI", "GRC", "MEX", "USA"] as const;
 /** Fewer than this many people: centenarian rates rest on a handful of people, so they are faded and not ranked. */
 export const SMALL_POP = 1_000_000;

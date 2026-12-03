@@ -151,7 +151,7 @@ export default function AbrahamLakeDay() {
             ))}
           </div>
         </div>
-        {filtersOn ? <button type="button" className="gw-reset" onClick={reset}>{tr(language, "reset", "Reset")}</button> : null}
+        <button type="button" className="gw-reset" disabled={!filtersOn} onClick={reset}>{tr(language, "reset", "Reset")}</button>
       </div>
 
       {/* Key numbers */}

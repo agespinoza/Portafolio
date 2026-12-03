@@ -144,7 +144,7 @@ export default function DataTable<T>({ rows, columns, rowKey, language, sort, se
               </select>
             </label>
           ))}
-          {active && <button type="button" className="dt__clear" onClick={() => { setQuery(""); setChosen({}); }}>{ui.clear}</button>}
+          <button type="button" className="dt__clear" disabled={!active} onClick={() => { setQuery(""); setChosen({}); }}>{ui.clear}</button>
           {toolbar && <div className="dt__tools">{toolbar}</div>}
         </div>
       )}

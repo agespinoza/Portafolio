@@ -4,6 +4,7 @@ import { DAYS } from "./days/index.js";
 import StudyArchive from "./StudyArchive.jsx";
 import { ShareStudy, StudyIcon, StudyNavigation } from "./StudyActions.jsx";
 import ContributionCalendar from "./ContributionCalendar.jsx";
+import { HomeCountryPicker, useHome } from "./days/kit/home";
 import { LAB_INSIGHT, insightText } from "../../assets/daily-data-lab-insights.js";
 import { LanguageContext } from "./language.jsx";
 import { effectiveTheme, toggleTheme } from "../../assets/theme.js";
@@ -43,6 +44,7 @@ const fmt = (iso, language) =>
 export default function App() {
   const language = getLanguage(languageFromSearch(window.location.search));
   const hash = useHashRoute();
+  const home = useHome(); // re-render every study when the visitor picks another country
   const match = hash.match(/^#\/day\/(\d+)(\/article)?$/);
   const current = match ? DAYS.find((d) => d.day === Number(match[1])) : null;
 
@@ -93,7 +95,7 @@ export default function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {current ? <DayPage key={current.day} day={current} language={language} /> : <Gallery language={language} />}
+        {current ? <DayPage key={current.day} day={current} language={language} home={home} /> : <Gallery language={language} />}
       </main>
       <footer className="foot">
         <div className="wrap foot__inner">
@@ -116,6 +118,7 @@ function Gallery({ language }) {
         <div><strong>{new Set(DAYS.map((d) => d.topic)).size}</strong><span>{t(language, "lab.topics", "topics")}</span></div>
         <div><strong>{fmt(DAYS.reduce((earliest, d) => d.date < earliest.date ? d : earliest, DAYS[0]).date, language)}</strong><span>{t(language, "lab.started", "started")}</span></div>
       </div>
+      <HomeCountryPicker language={language} className="home-picker--gallery" />
       <ContributionCalendar language={language} />
       <StudyArchive language={language} />
       <CrossDayInsight language={language} />
@@ -123,7 +126,7 @@ function Gallery({ language }) {
   );
 }
 
-function DayPage({ day, language }) {
+function DayPage({ day, language, home }) {
   const Component = day.component;
   const index = chronological.indexOf(day);
   const title = dayText(language, day.slug, "title", day.title);
@@ -139,9 +142,12 @@ function DayPage({ day, language }) {
         </p>
         <h1 tabIndex={-1}>{title}</h1>
         <p className="lead">{dayText(language, day.slug, "summary", day.summary)}</p>
-        <ShareStudy day={day} title={title} language={language} />
+        <div className="study-header__tools">
+          <ShareStudy day={day} title={title} language={language} />
+          <HomeCountryPicker language={language} />
+        </div>
       </header>
-      <Component />
+      <Component key={home} />
       <div className="study-nav-footer">{navigation}</div>
     </article>
   );

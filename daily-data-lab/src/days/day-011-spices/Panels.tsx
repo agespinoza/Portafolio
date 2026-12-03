@@ -1,6 +1,6 @@
 // Day 011 panels: treemap of producers, exporter/importer ranking, spice and country profiles, and the cited timeline.
 import { useMemo, useState } from "react";
-import { type SpiceId, type TradeRank, BY_ISO, COLOR, EVENTS, LATEST, PROD_FLAG, SPICE, SPICES, SUMMARY, WORLD, YEARS, hhiBand, prodOf, producers, squarify, tradeOf, traders, usdPerKg, yi } from "./data";
+import { type SpiceId, type TradeRank, BY_ISO, COLOR, EVENTS, HIGHLIGHT, LATEST, PROD_FLAG, SPICE, SPICES, SUMMARY, WORLD, YEARS, hhiBand, prodOf, producers, squarify, tradeOf, traders, usdPerKg, yi } from "./data";
 import { cName } from "./FlowMap";
 import { CITES } from "./Research";
 import { tr, num, pc, usd, tonnes, big } from "./text";
@@ -34,7 +34,7 @@ export function Treemap({ spice, year = LATEST, focus, onPick, language }: { spi
             + (flag ? ` · ${flag === "I" ? tr(language, "flagI", "FAO imputed") : flag === "E" ? tr(language, "flagE", "FAO estimate") : tr(language, "flagX", "external source")}` : "");
           const fit = c.w > 46 && c.h > 26;
           return (
-            <g key={c.id} tabIndex={0} role={other ? "img" : "button"} aria-label={text} className={`sp-cell${c.id === focus ? " sp-cell--on" : ""}${c.id === "MEX" ? " sp-cell--hl" : ""}`}
+            <g key={c.id} tabIndex={0} role={other ? "img" : "button"} aria-label={text} className={`sp-cell${c.id === focus ? " sp-cell--on" : ""}${HIGHLIGHT.has(c.id) ? " sp-cell--hl" : ""}`}
               onClick={() => !other && onPick(c.id)} onKeyDown={(e) => { if (!other && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onPick(c.id); } }}
               onMouseEnter={() => setHover(text)} onMouseLeave={() => setHover("")} onFocus={() => setHover(text)} onBlur={() => setHover("")}>
               <rect x={c.x + 1} y={c.y + 1} width={Math.max(0, c.w - 2)} height={Math.max(0, c.h - 2)} rx={3}
@@ -53,7 +53,7 @@ export function Treemap({ spice, year = LATEST, focus, onPick, language }: { spi
 /* ---------- ranking: exporters or importers ---------- */
 export function RankingTable({ spice, year, side, focus, onPick, language }: { spice: SpiceId; year: number; side: "export" | "import"; focus?: string | null; onPick: (iso3: string) => void; language: string }) {
   const rows = useMemo(() => traders(spice, side, year), [spice, side, year]);
-  const on = (iso3: string) => iso3 === "MEX" || iso3 === focus;
+  const on = (iso3: string) => HIGHLIGHT.has(iso3) || iso3 === focus;
   const columns: Column<TradeRank>[] = [
     { key: "name", label: tr(language, "colCountry", "Country"), header: true, value: (r) => cName(r.iso3, language),
       render: (r) => <button type="button" className="ds-link" onClick={() => onPick(r.iso3)}>{cName(r.iso3, language)}</button> },
