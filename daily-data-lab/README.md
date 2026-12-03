@@ -19,6 +19,7 @@ One small, interactive data visualization a day, each on a different everyday to
 | 013 | Languages | [How many writing systems exist, of what type, how many people read each, and when did each reach Unicode?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/13) | [Unicode Character Database 18.0](https://www.unicode.org/ucd/), [UAX #31](https://www.unicode.org/reports/tr31/), [CLDR 49](https://cldr.unicode.org/downloads/cldr-49), [ISO 15924](https://www.unicode.org/iso15924/) and [Wikidata](https://www.wikidata.org/wiki/Property:P506) (CC0) |
 | 014 | Infrastructure | [How are the world's countries connected by submarine cables, and what breaks them?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/14) | [TeleGeography](https://resources.telegeography.com/submarine-cables-over-time-through-the-years) (published totals only), [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass (ODbL), [World Bank](https://data.worldbank.org/indicator/IT.NET.USER.ZS) (CC BY 4.0), [Natural Earth](https://github.com/nvkelso/natural-earth-vector), [Wikidata](https://www.wikidata.org/) (CC0), [Carter et al. 2009](https://digitallibrary.un.org/record/681380) |
 | 015 | Water | [How much water is hidden in what we eat and wear, and how much does each country consume?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/15) | Mekonnen & Hoekstra on [4TU.ResearchData](https://doi.org/10.4121/uuid:dc22b665-8c86-4ab4-b3ed-d4eb084b4c6e) (Reports 47, 48, 50; attribution, non-commercial), [World Bank WDI](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) (CC BY 4.0) |
+| 016 | Planetary science | [Where do meteorites fall, and where are they found?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/16) | [NASA Meteorite Landings](https://data.nasa.gov/dataset/meteorite-landings) (The Meteoritical Society; public access, license not specified), [Natural Earth](https://www.naturalearthdata.com/) (public domain), [World Bank WDI](https://data.worldbank.org/indicator/AG.LND.TOTL.K2) (CC BY 4.0) |
 
 ## Adding a day quickly
 
@@ -349,6 +350,29 @@ The water footprint of 46 everyday products (litres per kilo, green / blue / gre
 - A per-serving view (a cup of coffee, a pair of jeans) with cited product weights.
 - Monthly blue water scarcity by river basin, to show where a blue footprint hurts.
 - Newer national footprints from a comparable model, to see the change since 2005.
+
+## Day 016: Where do meteorites fall, and where are they found?
+
+Every valid meteorite in NASA's Meteorite Landings table (45,641, from The Meteoritical Society, to 2013), placed in 124 countries and areas and in a collection setting (Antarctica, hot deserts, elsewhere), with composition, mass, year of fall or find, a 3-D globe of 2° cells and the reader's country highlighted. Mode: SIMPLE (Thursday). Brief and data model in Spanish: [`src/days/day-016-meteorites/SPEC.md`](src/days/day-016-meteorites/SPEC.md).
+
+- **Data pipeline (`scripts/day-016/`):** `build.mjs` downloads the CSV once (cached in `raw/day-016-meteorites/`), assigns a country to every coordinate with the new shared helper `scripts/lib/geo.mjs` (Natural Earth outlines from `src/lib/world.json`, 250 km coast fallback), places rows without coordinates by the country of same-named rows (≥ 95% agreement) or a list of named Antarctic ice fields, groups classes into 8 composition groups, joins World Bank land area and population, and writes `data/day-016-meteorites/day-016.json` (≈ 125 KB); `preview.mjs` draws the previews. Rebuild with `npm run day -- 16`.
+- **Checks:** the build stops unless the table has 45,716 records and 45,641 valid meteorites, and unless settings and groups add up to the total. Allende and Canyon Diablo are looked up by name. All five DOIs pass `npm run check:refs -- --day 16`.
+- **Finding:** 67% of known meteorites were found in Antarctica and 25% in hot deserts, none seen falling; 1,107 are witnessed falls, about 5.9 a year in 1950–2009 with no upward trend since the 1940s. Irons are 2.3% of meteorites but 85% of the 605 t recorded, and 27.5% of finds outside ice and desert against 4.4% of falls. Witnessed falls per km² rise with population density (Spearman's ρ = 0.64, 104 countries). The H-chondrite share is 42% in falls, 44% in Antarctic finds and 46% in desert finds (Hutzler et al. 2016 report a hot-desert excess).
+- **Brief deviations:** the brief asked for Recharts, DuckDB and `public/data/`; the lab draws hand-built SVG, the pipeline is plain Node (45,716 rows), and data lives in `data/day-016-meteorites/`. The NASA table stops in 2013; the current Meteoritical Bulletin Database has no bulk export with clear terms. Its license is "not specified" on data.nasa.gov (public access level).
+- **Local model delegation:** the local Ollama model (small profile) drafted `scripts/lib/geo.mjs`; review found four defects (wrong `dirname` import, inverted latitude filter, first-not-nearest country, swallowed errors), fixed by hand. It also located the quoted figures in five OpenAlex abstracts; every quote matched the text. Translations were written by hand.
+
+### Sprint 1
+
+- [x] Meteorite data pipeline: NASA CSV + Natural Earth + World Bank → day-016.json (#57)
+- [x] Dashboard: recovery and setting filters, 5 KPIs, 3-D globe, 11 charts, country table (#58)
+- [x] Research blocks, translations, previews, cross-day insight (#59)
+
+### Follow-up ideas
+
+- Update to the current Meteoritical Bulletin Database (many meteorites approved after 2013) once a bulk export with clear terms exists.
+- Pair fragments of the same fall to stop inflating Antarctic and desert counts.
+- A climate-based desert mask instead of the country-level proxy.
+- CNEOS fireballs (NASA/JPL, US government sensors) to measure entry frequency without observer bias. On hold: the data.nasa.gov record says "License not specified" and the JPL use policy covers images only, not data (checked 2026-12-03).
 
 ## Languages and publication calendar
 

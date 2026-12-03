@@ -206,4 +206,18 @@ export const DAILY_DATA_LAB_DAYS = [
     previewLight: "assets/img/lab-day-015-light.svg",
     previewAlt: "Preview: litres of water per kilo of everyday products, from roasted coffee to tomatoes, split into green, blue and grey water, next to the water footprint per person of the world, Mexico and the United States.",
   },
+  {
+    day: 16,
+    slug: "meteorites",
+    date: "2026-12-03",
+    title: "Where do meteorites fall, and where are they found?",
+    summary:
+      "45,641 known meteorites: 67% were picked up on Antarctic ice and 25% in hot deserts, none of them seen falling. Only 1,107 are witnessed falls, about 5.9 a year since 1950, and irons are 2.3% of meteorites but 85% of the recorded mass. Mexico's Allende and Arizona's Canyon Diablo as worked examples, with your country highlighted.",
+    topic: "Planetary science",
+    tags: ["React", "TypeScript", "3-D globe", "NASA", "World Bank"],
+    source: "NASA Meteorite Landings (The Meteoritical Society), Natural Earth, World Bank WDI",
+    preview: "assets/img/lab-day-016.svg",
+    previewLight: "assets/img/lab-day-016-light.svg",
+    previewAlt: "Preview: a world dot map of meteorite recoveries in 2-degree cells, Antarctica in teal and hot deserts in copper, next to three numbers: 67% found in Antarctica, 25% in hot deserts and 5.9 witnessed falls a year.",
+  },
 ];

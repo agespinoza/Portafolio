@@ -499,6 +499,12 @@ export const PT = {
       "summary": "A pegada hídrica de 46 produtos do dia a dia, do café torrado (18.925 litros por quilo) ao tomate (214), dividida em água da chuva, de rios e poluída, e a pegada por pessoa de 174 países: 1.385 m³ por ano em média, 1.978 no México e 2.842 nos Estados Unidos, com o algodão de Sonora e do Arizona irrigado por rios e aquíferos.",
       "topic": "Água",
       "previewAlt": "Prévia: litros de água por quilo de produtos do dia a dia, do café torrado ao tomate, divididos em água verde, azul e cinza, ao lado da pegada hídrica por pessoa do mundo, do México e dos Estados Unidos."
+    },
+    "meteorites": {
+      "title": "Onde caem os meteoritos e onde eles são encontrados?",
+      "summary": "45.641 meteoritos conhecidos: 67% foram recolhidos no gelo antártico e 25% em desertos quentes, sem que ninguém os visse cair. Só 1.107 são quedas testemunhadas, cerca de 5,9 por ano desde 1950, e os meteoritos de ferro são 2,3% do total, mas 85% da massa registrada. Allende (México) e Canyon Diablo (Arizona) como exemplos, com o seu país em destaque.",
+      "topic": "Ciências planetárias",
+      "previewAlt": "Prévia: mapa-múndi de pontos com os meteoritos recuperados em células de 2 graus, a Antártida em verde-azulado e os desertos quentes em cobre, ao lado de três números: 67% encontrados na Antártida, 25% em desertos quentes e 5,9 quedas testemunhadas por ano."
     }
   },
   "lab": {

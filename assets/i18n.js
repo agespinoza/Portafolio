@@ -447,6 +447,12 @@ export const MESSAGES = {
         topic: "Agua",
         previewAlt: "Vista previa: litros de agua por kilo de productos cotidianos, del café tostado al jitomate, divididos en agua verde, azul y gris, junto a la huella hídrica por persona del mundo, México y Estados Unidos.",
       },
+      meteorites: {
+        title: "¿Dónde caen los meteoritos y dónde se encuentran?",
+        summary: "45,641 meteoritos conocidos: el 67% se recogió sobre el hielo antártico y el 25% en desiertos cálidos, sin que nadie los viera caer. Solo 1,107 son caídas presenciadas, unas 5.9 al año desde 1950, y los metálicos son el 2.3% de los meteoritos pero el 85% de la masa registrada. Allende (México) y Cañón del Diablo (Arizona) como ejemplos, con tu país resaltado.",
+        topic: "Ciencias planetarias",
+        previewAlt: "Vista previa: mapa mundial de puntos con los meteoritos recuperados en celdas de 2 grados, la Antártida en verde azulado y los desiertos cálidos en cobre, junto a tres cifras: 67% encontrados en la Antártida, 25% en desiertos cálidos y 5.9 caídas presenciadas al año.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -896,6 +902,12 @@ export const MESSAGES = {
         summary: "身近な 46 製品のウォーターフットプリント（焙煎コーヒー 1 kg 18,925 リットルからトマト 214 リットルまで）を雨水・河川水・汚染の水に分け、174 か国の 1 人あたりフットプリントを比較：世界平均は年 1,385 m³、メキシコ 1,978、米国 2,842。ソノラとアリゾナの綿は灌漑水に頼っています。",
         topic: "水",
         previewAlt: "プレビュー：焙煎コーヒーからトマトまで、身近な製品 1 kg あたりの水をグリーン・ブルー・グレーに分けたグラフと、世界・メキシコ・米国の 1 人あたりウォーターフットプリント。",
+      },
+      meteorites: {
+        title: "隕石はどこに落ち、どこで見つかるのか？",
+        summary: "知られている隕石は45,641個。67%は南極の氷の上で、25%は暑い砂漠で拾われ、落下を見た人はいません。目撃された落下は1,107個だけで、1950年以降は年に約5.9個。鉄隕石は数では2.3%ですが、記録された質量の85%を占めます。メキシコのアジェンデとアリゾナのキャニオン・ディアブロを例に、あなたの国も強調表示。",
+        topic: "惑星科学",
+        previewAlt: "プレビュー：2度のセルごとに回収された隕石を示す世界の点地図（南極は青緑、暑い砂漠は銅色）と3つの数字：南極で67%、暑い砂漠で25%、目撃された落下は年5.9個。",
       },
     },
     lab: {
@@ -1347,6 +1359,12 @@ export const MESSAGES = {
         topic: "Acqua",
         previewAlt: "Anteprima: litri d'acqua per chilo di prodotti quotidiani, dal caffè tostato al pomodoro, divisi in acqua verde, blu e grigia, accanto all'impronta idrica a persona del mondo, del Messico e degli Stati Uniti.",
       },
+      meteorites: {
+        title: "Dove cadono le meteoriti e dove si trovano?",
+        summary: "45.641 meteoriti conosciute: il 67% è stato raccolto sui ghiacci antartici e il 25% nei deserti caldi, senza che nessuno le vedesse cadere. Solo 1.107 sono cadute osservate, circa 5,9 l'anno dal 1950, e le meteoriti ferrose sono il 2,3% del totale ma l'85% della massa registrata. Allende (Messico) e Canyon Diablo (Arizona) come esempi, con il tuo paese evidenziato.",
+        topic: "Scienze planetarie",
+        previewAlt: "Anteprima: mappa mondiale a punti delle meteoriti recuperate in celle di 2 gradi, l'Antartide in verde acqua e i deserti caldi in rame, accanto a tre numeri: 67% trovate in Antartide, 25% nei deserti caldi e 5,9 cadute osservate l'anno.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -1796,6 +1814,12 @@ export const MESSAGES = {
         summary: "L'empreinte eau de 46 produits du quotidien, du café torréfié (18 925 litres par kilo) à la tomate (214), répartie entre eau de pluie, eau des rivières et eau polluée, et l'empreinte par personne de 174 pays : 1 385 m³ par an en moyenne, 1 978 au Mexique et 2 842 aux États-Unis, avec le coton du Sonora et de l'Arizona irrigué par les rivières et les nappes.",
         topic: "Eau",
         previewAlt: "Aperçu : litres d'eau par kilo de produits du quotidien, du café torréfié à la tomate, répartis en eau verte, bleue et grise, à côté de l'empreinte eau par personne du monde, du Mexique et des États-Unis.",
+      },
+      meteorites: {
+        title: "Où tombent les météorites, et où les trouve-t-on ?",
+        summary: "45 641 météorites connues : 67 % ont été ramassées sur la glace antarctique et 25 % dans les déserts chauds, sans que personne ne les voie tomber. Seules 1 107 sont des chutes observées, environ 5,9 par an depuis 1950, et les météorites de fer sont 2,3 % du total mais 85 % de la masse enregistrée. Allende (Mexique) et Canyon Diablo (Arizona) en exemples, avec votre pays mis en avant.",
+        topic: "Sciences planétaires",
+        previewAlt: "Aperçu : carte mondiale en points des météorites récupérées par cellules de 2 degrés, l'Antarctique en bleu-vert et les déserts chauds en cuivre, à côté de trois chiffres : 67 % trouvées en Antarctique, 25 % dans les déserts chauds et 5,9 chutes observées par an.",
       },
     },
     lab: {

@@ -13,6 +13,7 @@ import BirdsDay from "./day-012-birds/BirdsDay.tsx";
 import ScriptsDay from "./day-013-scripts/ScriptsDay.tsx";
 import SubmarineCablesDay from "./day-014-submarine-cables/SubmarineCablesDay.tsx";
 import WaterFootprintDay from "./day-015-water-footprint/WaterFootprintDay.tsx";
+import MeteoritesDay from "./day-016-meteorites/MeteoritesDay.tsx";
 import { DAILY_DATA_LAB_DAYS } from "../../../assets/daily-data-lab-days.js";
 
 const COMPONENTS = {
@@ -31,6 +32,7 @@ const COMPONENTS = {
   "writing-systems": ScriptsDay,
   "submarine-cables": SubmarineCablesDay,
   "water-footprint": WaterFootprintDay,
+  meteorites: MeteoritesDay,
 };
 
 export const DAYS = DAILY_DATA_LAB_DAYS.map((day) => ({

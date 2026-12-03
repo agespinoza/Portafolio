@@ -5,8 +5,17 @@
   <link href="https://agespinoza.github.io/Portafolio/lab/"/>
   <link rel="self" type="application/atom+xml" href="https://agespinoza.github.io/Portafolio/lab/feed.xml"/>
   <id>https://agespinoza.github.io/Portafolio/lab/</id>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>Alicia Espinoza</name></author>
+  <entry>
+    <title>Day 016: Where do meteorites fall, and where are they found?</title>
+    <link href="https://agespinoza.github.io/Portafolio/lab/studies/meteorites.html"/>
+    <id>https://agespinoza.github.io/Portafolio/lab/studies/meteorites.html</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <category term="Planetary science"/>
+    <summary>45,641 known meteorites: 67% were picked up on Antarctic ice and 25% in hot deserts, none of them seen falling. Only 1,107 are witnessed falls, about 5.9 a year since 1950, and irons are 2.3% of meteorites but 85% of the recorded mass. Mexico&#39;s Allende and Arizona&#39;s Canyon Diablo as worked examples, with your country highlighted.</summary>
+  </entry>
   <entry>
     <title>Day 015: How much water is hidden in what we eat and wear, and how much does each country consume?</title>
     <link href="https://agespinoza.github.io/Portafolio/lab/studies/water-footprint.html"/>

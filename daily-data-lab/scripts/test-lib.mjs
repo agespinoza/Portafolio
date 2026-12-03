@@ -127,3 +127,15 @@ test("data helpers", () => {
   const latest = D.latestByCountry([{ countryiso3code: "MEX", date: "2023", value: 1 }, { countryiso3code: "MEX", date: "2024", value: 2 }, { countryiso3code: "MEX", date: "2025", value: null }]);
   assert.deepEqual(latest.get("MEX"), { value: 2, year: 2024 });
 });
+
+test("scripts/lib/geo.mjs: country of a coordinate", async () => {
+  const G = await import(pathToFileURL(join(LAB, "scripts/lib/geo.mjs")).href);
+  const at = G.countryLocator(250);
+  assert.equal(at(-99.13, 19.43), "MEX"); // Mexico City
+  assert.equal(at(-112.07, 33.45), "USA"); // Phoenix
+  assert.equal(at(-110.97, 29.07), "MEX"); // Hermosillo
+  assert.equal(at(-150, 0), null); // open Pacific
+  assert.equal(at(NaN, 10), null);
+  assert.ok(Math.abs(G.kmBetween(0, 0, 0, 1) - 111.19) < 0.1);
+  assert.equal(G.inRing([[0, 0], [2, 0], [2, 2], [0, 2]], 1, 1), true);
+});
