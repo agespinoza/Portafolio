@@ -1,8 +1,8 @@
 // Résumé page: renders assets/resume-data.js in the visitor's language (?lang=xx, English by default)
 // and shares the portfolio's navigation, language selector and print-to-PDF.
-import { languageFromSearch, localeFor, t, projectText } from "./i18n.js?v=20261202a";
-import { syncLanguageMeta } from "./seo.js?v=20261202a";
-import { CERTIFICATIONS, EARLIER, EDUCATION, LINKS, MEXICO_ROLES, PUBLICATIONS, ROLES, SELECTED_PROJECTS, SKILLS, TEXT } from "./resume-data.js?v=20261202a";
+import { languageFromSearch, localeFor, t, projectText } from "./i18n.js?v=20261202b";
+import { syncLanguageMeta } from "./seo.js?v=20261202b";
+import { CERTIFICATIONS, EARLIER, EDUCATION, LINKS, MEXICO_ROLES, PUBLICATIONS, ROLES, SELECTED_PROJECTS, SKILLS, TEXT } from "./resume-data.js?v=20261202b";
 
 const language = languageFromSearch(window.location.search);
 const L = TEXT[language] || TEXT.en;
