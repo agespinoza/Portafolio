@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { type Iucn, type Species, BY_ID, IUCN_COLOR, MONTHS, SPECIES, cellCentre, cellYear, globalRate, peakOf, sonAzRate, sum } from "./data";
 import { tr, num, pc, monthName } from "./text";
 import { type Column, DataTable } from "../kit";
+import { SpeciesPhoto, SpeciesThumb } from "./Photo";
 
 export { KpiCard } from "../day-005-endangered-languages/Panels";
 
@@ -41,6 +42,7 @@ export function SpeciesProfile({ s, month, language }: { s: Species; month: numb
       <p className="mono lp-eyebrow">{tr(language, "profileEyebrow", "Species profile")}</p>
       <h3>{spName(s, language)}</h3>
       <p className="bd-sci"><i>{s.sciName}</i> · {s.family}</p>
+      <SpeciesPhoto id={s.id} name={spName(s, language)} language={language} />
       <p className="bd-iucn"><span className="bd-badge" style={{ background: IUCN_COLOR[s.iucnStatus] }}>{s.iucnStatus}</span> {iucnLabel(s.iucnStatus, language)}{s.iucnYear ? ` · IUCN ${s.iucnYear}` : ""}</p>
       <ul className="ds-facts">
         <li>{tr(language, "profRecords", "{n} GBIF records, 2000–2025 (CC0 and CC BY only)", { n: num(s.total, language) })}</li>
@@ -112,7 +114,7 @@ const IUCN_RANK: Record<Iucn, number> = { CR: 5, EN: 4, VU: 3, NT: 2, LC: 1, DD:
 export function RankingTable({ selected, onPick, language }: { selected: string; onPick: (id: string) => void; language: string }) {
   const columns: Column<Species>[] = [
     { key: "name", label: tr(language, "colSpecies", "Species"), header: true, value: (s) => spName(s, language), text: (s) => s.sciName,
-      render: (s) => <><button type="button" className="ds-link" onClick={() => onPick(s.id)}>{spName(s, language)}</button> <small className="bd-sci"><i>{s.sciName}</i></small></> },
+      render: (s) => <><SpeciesThumb id={s.id} /><button type="button" className="ds-link" onClick={() => onPick(s.id)}>{spName(s, language)}</button> <small className="bd-sci"><i>{s.sciName}</i></small></> },
     { key: "iucn", label: tr(language, "colIucn", "IUCN"), numeric: true, value: (s) => IUCN_RANK[s.iucnStatus], filter: (s) => iucnLabel(s.iucnStatus, language),
       render: (s) => <span className="bd-badge" style={{ background: IUCN_COLOR[s.iucnStatus] }} title={iucnLabel(s.iucnStatus, language)}>{s.iucnStatus}</span> },
     { key: "shiftKm", label: tr(language, "colShift", "Seasonal shift, km"), numeric: true, value: (s) => s.shiftKm, render: (s) => (s.shiftKm == null ? "—" : num(s.shiftKm, language)) },

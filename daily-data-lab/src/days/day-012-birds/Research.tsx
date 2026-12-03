@@ -14,6 +14,7 @@ import { MESSAGES_RESEARCH } from "./messages.research";
 export const REFS: Reference[] = [
   { text: "GBIF.org (2026). GBIF occurrence search and maps APIs, records of 25 bird species and of class Aves, 2000–2025, CC0 1.0 and CC BY 4.0 only, accessed 29 November 2026. Contributing datasets are listed with their DOIs on the page.", url: "https://techdocs.gbif.org/en/openapi/v1/occurrence" },
   { text: "IUCN (2026). The IUCN Red List of Threatened Species, checklist dataset in GBIF. Licence: CC BY 4.0.", doi: "10.15468/0qnb58" },
+  { text: "iNaturalist (2026). Species photos, one per species, CC0, CC BY 4.0 or CC BY-SA 4.0 only; author and licence credited under each photo. Accessed 2 December 2026.", url: "https://www.inaturalist.org" },
   { text: "Rosenberg, K. V., Dokter, A. M., Blancher, P. J., et al. (2019). Decline of the North American avifauna. Science, 366(6461), 120–124.", doi: "10.1126/science.aaw1313" },
   { text: "Egevang, C., Stenhouse, I. J., Phillips, R. A., Petersen, A., Fox, J. W., & Silk, J. R. D. (2010). Tracking of Arctic terns Sterna paradisaea reveals longest animal migration. Proceedings of the National Academy of Sciences, 107(5), 2078–2081.", doi: "10.1073/pnas.0909493107" },
   { text: "Fijn, R. C., Hiemstra, D., Phillips, R. A., & van der Winden, J. (2013). Arctic Terns Sterna paradisaea from the Netherlands migrate record distances across three oceans to Wilkes Land, East Antarctica. Ardea, 101(1), 3–12.", doi: "10.5253/078.101.0102" },

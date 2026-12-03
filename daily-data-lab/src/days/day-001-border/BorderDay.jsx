@@ -10,6 +10,7 @@ import { formatDate, hourLabel as localHourLabel, monthNames, weekdayNames } fro
 import { makeTr } from "../tr.js";
 import { MESSAGES } from "./messages.js";
 import { BorderQuality, BorderQuestions, BorderSources } from "./Research.tsx";
+import BorderMap from "./BorderMap.tsx";
 
 const tr = makeTr("border", MESSAGES);
 
@@ -298,6 +299,26 @@ export default function BorderDay() {
           note={insights?.bestDay ? tr(language, "windowAverage", "{minutes} average · {from}–{to}", {
             minutes: mins(insights.bestDay.v, language), from: formatHour(hourFrom), to: formatHour(hourTo),
           }) : ""} />
+      </section>
+
+      {/* Map: where every crossing is, coloured by the live wait */}
+      <section className="card">
+        <div className="card__head">
+          <div>
+            <h2>{tr(language, "mapTitle", "Where the crossings are")}</h2>
+            <p className="muted">{tr(language, "mapLead", "Every crossing with CBP history on the {border} border, raised and coloured by the live wait for {lane}. Click a point to select it; click again for the other crossings of the same port.", {
+              border: borderOf === "mexico" ? tr(language, "borderMexicoName", "Mexico–United States") : tr(language, "borderCanadaName", "Canada–United States"), lane: laneLabel(lane) })}</p>
+          </div>
+          <Legend steps={STEPS} language={language} />
+        </div>
+        <BorderMap crossings={CROSSINGS} border={borderOf} selected={crossing} onPick={setCrossing} live={liveFor}
+          color={(v) => colorFor(v, "wait")}
+          labels={{
+            aria: tr(language, "mapAria", "3-D map of the {n} crossings on this border, raised by the live wait", { n: CROSSINGS.filter((c) => c.border === borderOf).length }),
+            hint: tr(language, "mapHint", "Drag to turn the map, hover a point to read its live wait, click to select it. Grey points have no live wait right now."),
+            closed: tr(language, "closed", "Closed"), noLive: tr(language, "mapNoLive", "no live wait"), minutes: (v) => mins(v, language),
+          }}
+          fallback={<p className="muted pad">{tr(language, "mapFallback", "This map needs WebGL. Use the border, state and crossing menus above.")}</p>} />
       </section>
 
       <StudyFacts language={language} facts={[

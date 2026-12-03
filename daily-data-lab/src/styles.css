@@ -1385,6 +1385,11 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .bd-key--fw { width: 18px !important; height: 0 !important; border-top: 2px dashed var(--bd-flyway); border-radius: 0 !important; background: transparent !important; }
 .bd-profile h3 { font: 400 24px/1.15 var(--serif); margin: 2px 0 4px; }
 .bd-sci { color: var(--ink-3); font-size: 13px; margin: 0 0 6px; }
+.bd-photo { margin: 8px 0 10px; }
+.bd-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--paper-2, rgba(127,127,127,.12)); }
+.bd-photo figcaption { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; overflow-wrap: anywhere; }
+.bd-photo figcaption a { color: inherit; }
+.bd-thumb { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 8px; background: rgba(127,127,127,.12); }
 .bd-iucn { font-size: 13.5px; margin: 0 0 4px; }
 .bd-badge { display: inline-block; min-width: 26px; text-align: center; padding: 1px 6px; border-radius: 6px; font: 600 11px var(--mono); color: #fff; }
 :root[data-theme="dark"] .bd-badge { color: #0b1424; }

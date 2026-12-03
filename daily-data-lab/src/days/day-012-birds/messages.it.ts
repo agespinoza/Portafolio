@@ -71,6 +71,7 @@ export const IT: Record<string, string> = {
   dsTitle: "Dataset GBIF che forniscono più segnalazioni ({n})", dsName: "Dataset", dsPublisher: "Editore", dsRecords: "Segnalazioni", dsLicense: "Licenza",
   dsNote: "I primi dieci dataset per specie per numero di segnalazioni (faccetta di GBIF); insieme contengono la maggior parte delle segnalazioni, non tutte.",
   profileEyebrow: "Scheda della specie",
+  photoBy: "Foto: {who}",
   profRecords: "{n} segnalazioni GBIF, 2000–2025 (solo CC0 e CC BY)",
   profRegions: "Americhe {a} · Africa–Eurasia {e} · Asia–Pacifico {p} delle segnalazioni in mappa",
   profShiftNone: "Troppe poche segnalazioni in alcuni mesi per misurare uno spostamento stagionale.",

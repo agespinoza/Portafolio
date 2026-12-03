@@ -71,6 +71,7 @@ export const FR: Record<string, string> = {
   dsTitle: "Jeux de données GBIF qui apportent le plus d'observations ({n})", dsName: "Jeu de données", dsPublisher: "Éditeur", dsRecords: "Observations", dsLicense: "Licence",
   dsNote: "Les dix premiers jeux par espèce selon le nombre d'observations (facette GBIF) ; ensemble, ils réunissent la plupart des observations, pas toutes.",
   profileEyebrow: "Fiche de l'espèce",
+  photoBy: "Photo : {who}",
   profRecords: "{n} observations GBIF, 2000–2025 (CC0 et CC BY uniquement)",
   profRegions: "Amériques {a} · Afrique–Eurasie {e} · Asie–Pacifique {p} des observations cartographiées",
   profShiftNone: "Trop peu d'observations certains mois pour mesurer un déplacement saisonnier.",

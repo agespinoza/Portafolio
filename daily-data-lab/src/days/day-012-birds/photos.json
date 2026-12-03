@@ -1,0 +1,206 @@
+{
+ "source": "iNaturalist (inaturalist.org)",
+ "photos": {
+  "arctic-tern": {
+   "taxonId": 4449,
+   "photoId": 437768,
+   "license": "cc-by",
+   "attribution": "(c) Brian Gratwicke, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/437768",
+   "observation": 351193
+  },
+  "bar-tailed-godwit": {
+   "taxonId": 3951,
+   "photoId": 408063602,
+   "license": "cc-by",
+   "attribution": "(c) Настя Бухвалова, some rights reserved (CC BY), uploaded by Настя Бухвалова",
+   "page": "https://www.inaturalist.org/photos/408063602",
+   "observation": null
+  },
+  "short-tailed-shearwater": {
+   "taxonId": 475116,
+   "photoId": 17696,
+   "license": "cc-by",
+   "attribution": "(c) Mike Baird, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/17696",
+   "observation": null
+  },
+  "red-knot": {
+   "taxonId": 3845,
+   "photoId": 50582305,
+   "license": "cc-by",
+   "attribution": "(c) Paolo Zucca, some rights reserved (CC BY), uploaded by Paolo Zucca",
+   "page": "https://www.inaturalist.org/photos/50582305",
+   "observation": null
+  },
+  "swainsons-hawk": {
+   "taxonId": 5196,
+   "photoId": 213208697,
+   "license": "cc-by",
+   "attribution": "(c) Jonathan Eisen, some rights reserved (CC BY), uploaded by Jonathan Eisen",
+   "page": "https://www.inaturalist.org/photos/213208697",
+   "observation": null
+  },
+  "rufous-hummingbird": {
+   "taxonId": 6363,
+   "photoId": 603413538,
+   "license": "cc-by",
+   "attribution": "(c) Amber M. King, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/603413538",
+   "observation": 332490066
+  },
+  "barn-swallow": {
+   "taxonId": 11901,
+   "photoId": 635249690,
+   "license": "cc-by",
+   "attribution": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
+   "page": "https://www.inaturalist.org/photos/635249690",
+   "observation": null
+  },
+  "sandhill-crane": {
+   "taxonId": 508048,
+   "photoId": 153610636,
+   "license": "cc-by",
+   "attribution": "(c) Matt Muir, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/153610636",
+   "observation": 92744148
+  },
+  "western-sandpiper": {
+   "taxonId": 3855,
+   "photoId": 563998986,
+   "license": "cc-by",
+   "attribution": "(c) Pete Lypkie, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/563998986",
+   "observation": 312384835
+  },
+  "wilsons-phalarope": {
+   "taxonId": 144497,
+   "photoId": 418561768,
+   "license": "cc0",
+   "attribution": "no rights reserved",
+   "page": "https://www.inaturalist.org/photos/418561768",
+   "observation": 235361643
+  },
+  "elegant-tern": {
+   "taxonId": 144542,
+   "photoId": 19981,
+   "license": "cc-by",
+   "attribution": "(c) marlin harms, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/19981",
+   "observation": null
+  },
+  "chimney-swift": {
+   "taxonId": 6571,
+   "photoId": 143746829,
+   "license": "cc0",
+   "attribution": "no rights reserved, uploaded by Chrissy McClarren and Andy Reago",
+   "page": "https://www.inaturalist.org/photos/143746829",
+   "observation": null
+  },
+  "bobolink": {
+   "taxonId": 10487,
+   "photoId": 4836761,
+   "license": "cc-by-sa",
+   "attribution": "(c) Fyn Kynd, some rights reserved (CC BY-SA), uploaded by Fyn Kynd",
+   "page": "https://www.inaturalist.org/photos/4836761",
+   "observation": null
+  },
+  "bank-swallow": {
+   "taxonId": 11941,
+   "photoId": 28082067,
+   "license": "cc-by",
+   "attribution": "(c) Вячеслав Юсупов, some rights reserved (CC BY), uploaded by Вячеслав Юсупов",
+   "page": "https://www.inaturalist.org/photos/28082067",
+   "observation": null
+  },
+  "wilsons-warbler": {
+   "taxonId": 145276,
+   "photoId": 905,
+   "license": "cc-by",
+   "attribution": "(c) Michael Woodruff, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/905",
+   "observation": null
+  },
+  "western-tanager": {
+   "taxonId": 9919,
+   "photoId": 414074727,
+   "license": "cc-by",
+   "attribution": "(c) Spencer Hurt, some rights reserved (CC BY), uploaded by Spencer Hurt",
+   "page": "https://www.inaturalist.org/photos/414074727",
+   "observation": null
+  },
+  "swainsons-thrush": {
+   "taxonId": 12878,
+   "photoId": 4883525,
+   "license": "cc-by-sa",
+   "attribution": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+   "page": "https://www.inaturalist.org/photos/4883525",
+   "observation": null
+  },
+  "western-kingbird": {
+   "taxonId": 16791,
+   "photoId": 123007,
+   "license": "cc-by-sa",
+   "attribution": "(c) Bill Bouton, some rights reserved (CC BY-SA)",
+   "page": "https://www.inaturalist.org/photos/123007",
+   "observation": null
+  },
+  "white-stork": {
+   "taxonId": 4733,
+   "photoId": 269104502,
+   "license": "cc-by-sa",
+   "attribution": "(c) xulescu_g, some rights reserved (CC BY-SA)",
+   "page": "https://www.inaturalist.org/photos/269104502",
+   "observation": null
+  },
+  "common-cuckoo": {
+   "taxonId": 1907,
+   "photoId": 241715354,
+   "license": "cc0",
+   "attribution": "no rights reserved, uploaded by Юрий Носков",
+   "page": "https://www.inaturalist.org/photos/241715354",
+   "observation": null
+  },
+  "turtle-dove": {
+   "taxonId": 2938,
+   "photoId": 130528188,
+   "license": "cc-by",
+   "attribution": "(c) Mourad Harzallah, some rights reserved (CC BY), uploaded by Mourad Harzallah",
+   "page": "https://www.inaturalist.org/photos/130528188",
+   "observation": null
+  },
+  "northern-wheatear": {
+   "taxonId": 12822,
+   "photoId": 188138096,
+   "license": "cc-by",
+   "attribution": "(c) Paul Lewis, some rights reserved (CC BY), uploaded by Paul Lewis",
+   "page": "https://www.inaturalist.org/photos/188138096",
+   "observation": null
+  },
+  "amur-falcon": {
+   "taxonId": 4686,
+   "photoId": 136673626,
+   "license": "cc-by",
+   "attribution": "(c) egorbirder, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/136673626",
+   "observation": null
+  },
+  "far-eastern-curlew": {
+   "taxonId": 3898,
+   "photoId": 175257943,
+   "license": "cc-by",
+   "attribution": "(c) Tim, some rights reserved (CC BY), uploaded by Tim",
+   "page": "https://www.inaturalist.org/photos/175257943",
+   "observation": null
+  },
+  "spoon-billed-sandpiper": {
+   "taxonId": 979640,
+   "photoId": 447560527,
+   "license": "cc-by",
+   "attribution": "(c) Валерия Ковалева, some rights reserved (CC BY)",
+   "page": "https://www.inaturalist.org/photos/447560527",
+   "observation": 250269226
+  }
+ },
+ "capturedAt": "2026-12-03"
+}

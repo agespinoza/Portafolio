@@ -71,6 +71,7 @@ export const ES: Record<string, string> = {
   dsTitle: "Conjuntos de datos de GBIF que aportan más registros ({n})", dsName: "Conjunto de datos", dsPublisher: "Publicador", dsRecords: "Registros", dsLicense: "Licencia",
   dsNote: "Los diez conjuntos con más registros por especie (faceta de conjuntos de GBIF); juntos reúnen la mayoría de los registros, no todos.",
   profileEyebrow: "Perfil de la especie",
+  photoBy: "Foto: {who}",
   profRecords: "{n} registros de GBIF, 2000–2025 (solo CC0 y CC BY)",
   profRegions: "América {a} · África–Eurasia {e} · Asia–Pacífico {p} de los registros en el mapa",
   profShiftNone: "Hay muy pocos registros en algunos meses para medir un desplazamiento estacional.",

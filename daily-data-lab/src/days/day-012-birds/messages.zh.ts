@@ -71,6 +71,7 @@ export const ZH: Record<string, string> = {
   dsTitle: "贡献记录最多的GBIF数据集（{n}）", dsName: "数据集", dsPublisher: "发布者", dsRecords: "记录", dsLicense: "许可",
   dsNote: "每个物种记录最多的前十个数据集（GBIF数据集分面）；它们合计包含大部分记录，但不是全部。",
   profileEyebrow: "物种简介",
+  photoBy: "照片：{who}",
   profRecords: "{n}条GBIF记录，2000–2025年（仅CC0和CC BY）",
   profRegions: "地图记录中 美洲{a} · 非洲—欧亚{e} · 亚太{p}",
   profShiftNone: "部分月份记录太少，无法测量季节位移。",

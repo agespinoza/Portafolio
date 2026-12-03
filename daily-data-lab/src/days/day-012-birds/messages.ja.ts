@@ -71,6 +71,7 @@ export const JA: Record<string, string> = {
   dsTitle: "記録の多いGBIFデータセット（{n}）", dsName: "データセット", dsPublisher: "公開者", dsRecords: "記録", dsLicense: "ライセンス",
   dsNote: "種ごとに記録数の多い上位10データセット（GBIFのファセット）。合わせると記録の大部分を占めますが、すべてではありません。",
   profileEyebrow: "種のプロフィール",
+  photoBy: "写真：{who}",
   profRecords: "GBIFの記録{n}件、2000〜2025年（CC0とCC BYのみ）",
   profRegions: "地図化した記録のうち 南北アメリカ {a} · アフリカ・ユーラシア {e} · アジア太平洋 {p}",
   profShiftNone: "記録が少ない月があり、季節移動を測れません。",
