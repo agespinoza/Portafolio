@@ -1,5 +1,11 @@
 // Day 013 strings in Italian (English next to each call in ScriptsDay.tsx, Panels.tsx and text.ts; research in Research.tsx).
 export const IT: Record<string, string> = {
+  mapEyebrow: "Dove è nata la scrittura",
+  mapTitle: "Dove è nata ogni scrittura",
+  mapLead: "{n} delle {t} scritture in vista ({scope}) hanno un luogo di origine in Wikidata, mostrato con il paese attuale. Contorno rame: il tuo paese.",
+  mapReadout: "{c}: {n} scritture sono nate qui ({list})",
+  mapAria: "Mappa dei sistemi di scrittura per paese di origine",
+  mapHint: "Passa il cursore o tocca un paese per leggerlo; trascina per ruotare il globo.",
   allTypes: "tutti i tipi",
   f1Head: "Più di metà di Unicode è cinese",
   f1: "La scrittura han contiene {n} dei {t} caratteri di Unicode {v}, il {p} di tutto ciò che è codificato. Il latino, letto da più persone di qualsiasi altra scrittura, ne usa {l}.",

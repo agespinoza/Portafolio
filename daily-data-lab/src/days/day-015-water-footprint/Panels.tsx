@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { type Column, DataTable, filterFrom, highlightSet } from "../kit";
 
-const HOME_HL = highlightSet(["MEX", "USA"]);
+export const HOME_HL = highlightSet(["MEX", "USA"]);
 import type { Country } from "./data";
 import { tr, num, pc } from "./text";
 

@@ -1,6 +1,11 @@
 // Day 006 translations. English is written next to each call (see text.ts); these hold the rest.
 // Spanish is Mexican Spanish: decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 const ES: Record<string, string> = {
+  mapTitle: "Desperdicio de comida en casa por persona, en todo el mundo",
+  mapSub: "kg por persona al año, 2022 (PNUMA). Contorno cobre: México, Estados Unidos y tu país. Haz clic en un país para ver sus números.",
+  mapReadout: "{c}: {kg} kg por persona al año en casa",
+  mapAria: "Mapa del desperdicio de comida en casa por persona, por país",
+  mapHint: "Pasa el cursor o toca un país para leerlo; arrastra para girar el globo.",
   colRegion: "Región", colIncome: "Grupo de ingreso",
   kpiHungryNoteCountry: "{p}% de la población, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "sin estimación de FAOSTAT",
@@ -72,6 +77,11 @@ const ES: Record<string, string> = {
 };
 
 const FR: Record<string, string> = {
+  mapTitle: "Gaspillage alimentaire à la maison par personne, dans le monde",
+  mapSub: "kg par personne et par an, 2022 (PNUE). Contour cuivre : Mexique, États-Unis et votre pays. Cliquez sur un pays pour voir ses chiffres.",
+  mapReadout: "{c} : {kg} kg par personne et par an à la maison",
+  mapAria: "Carte du gaspillage alimentaire des ménages par personne, par pays",
+  mapHint: "Survolez ou touchez un pays pour le lire ; faites glisser pour tourner le globe.",
   colRegion: "Région", colIncome: "Groupe de revenu",
   kpiHungryNoteCountry: "{p} % de la population, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "pas d'estimation FAOSTAT",
@@ -143,6 +153,11 @@ const FR: Record<string, string> = {
 };
 
 const IT: Record<string, string> = {
+  mapTitle: "Spreco alimentare in casa a persona, nel mondo",
+  mapSub: "kg a persona all'anno, 2022 (UNEP). Contorno rame: Messico, Stati Uniti e il tuo paese. Fai clic su un paese per vederne i numeri.",
+  mapReadout: "{c}: {kg} kg a persona all'anno in casa",
+  mapAria: "Mappa dello spreco alimentare domestico a persona, per paese",
+  mapHint: "Passa il cursore o tocca un paese per leggerlo; trascina per ruotare il globo.",
   colRegion: "Regione", colIncome: "Fascia di reddito",
   kpiHungryNoteCountry: "{p}% della popolazione, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "nessuna stima FAOSTAT",
@@ -214,6 +229,11 @@ const IT: Record<string, string> = {
 };
 
 const PT: Record<string, string> = {
+  mapTitle: "Desperdício de alimentos em casa por pessoa, no mundo todo",
+  mapSub: "kg por pessoa por ano, 2022 (PNUMA). Contorno cobre: México, Estados Unidos e o seu país. Clique em um país para ver os números dele.",
+  mapReadout: "{c}: {kg} kg por pessoa por ano em casa",
+  mapAria: "Mapa do desperdício de alimentos em casa por pessoa, por país",
+  mapHint: "Passe o cursor ou toque em um país para ler; arraste para girar o globo.",
   colRegion: "Região", colIncome: "Grupo de renda",
   kpiHungryNoteCountry: "{p}% da população, FAOSTAT 2021–2023",
   kpiHungryNoteNone: "sem estimativa da FAOSTAT",
@@ -285,6 +305,11 @@ const PT: Record<string, string> = {
 };
 
 const JA: Record<string, string> = {
+  mapTitle: "家庭の食品ロス（1人あたり）を世界地図で",
+  mapSub: "1人あたり年間kg、2022年（UNEP）。銅色の輪郭：メキシコ、米国、あなたの国。国をクリックすると数値が表示されます。",
+  mapReadout: "{c}：家庭で1人あたり年間{kg} kg",
+  mapAria: "国別の家庭の食品ロス（1人あたり）の地図",
+  mapHint: "国にカーソルを合わせるかタップすると数値が表示されます。ドラッグで地球儀を回せます。",
   colRegion: "地域", colIncome: "所得グループ",
   kpiHungryNoteCountry: "人口の{p}%、FAOSTAT 2021〜2023年",
   kpiHungryNoteNone: "FAOSTATの推計なし",
@@ -356,6 +381,11 @@ const JA: Record<string, string> = {
 };
 
 const ZH: Record<string, string> = {
+  mapTitle: "全球各国家庭人均食物浪费",
+  mapSub: "每人每年千克，2022 年（联合国环境规划署）。铜色轮廓：墨西哥、美国和你的国家。点击国家可查看其数据。",
+  mapReadout: "{c}：家庭每人每年 {kg} kg",
+  mapAria: "各国家庭人均食物浪费地图",
+  mapHint: "将鼠标悬停或点按某个国家即可查看数值；拖动可旋转地球。",
   colRegion: "地区", colIncome: "收入组别",
   kpiHungryNoteCountry: "人口的 {p}%，FAOSTAT 2021–2023",
   kpiHungryNoteNone: "无 FAOSTAT 估计",

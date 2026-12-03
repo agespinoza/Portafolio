@@ -1,5 +1,11 @@
 // Day 013 strings in Simplified Chinese (English next to each call in ScriptsDay.tsx, Panels.tsx and text.ts; research in Research.tsx).
 export const ZH: Record<string, string> = {
+  mapEyebrow: "文字的诞生地",
+  mapTitle: "每种文字诞生在哪里",
+  mapLead: "当前显示的 {t} 种文字（{scope}）中，有 {n} 种在 Wikidata 中有起源地，按今天的国家显示。铜色轮廓：你的国家。",
+  mapReadout: "{c}：{n} 种文字诞生于此（{list}）",
+  mapAria: "按起源国显示的文字体系地图",
+  mapHint: "将鼠标悬停或点按某个国家即可查看数值；拖动可旋转地球。",
   allTypes: "全部类型",
   f1Head: "Unicode 一半以上是汉字",
   f1: "汉字占 Unicode {v} 全部 {t} 个字符中的 {n} 个，即已编码字符的 {p}。读者最多的拉丁字母只需要 {l} 个。",

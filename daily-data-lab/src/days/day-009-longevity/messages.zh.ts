@@ -1,5 +1,12 @@
 // Day 009 · Simplified Chinese.
 export const ZH: Record<string, string> = {
+  mapTitle: "全球出生时预期寿命",
+  mapSub: "年，{y} 年（联合国《世界人口展望 2024》）。白点：五个蓝区。铜色轮廓：本研究关注的国家和你的国家。点击国家可查看其数据。",
+  mapReadout: "{c}：出生时预期寿命 {e} 岁{h}",
+  mapReadoutHale: "，其中健康 {h} 年",
+  mapBlueZone: "蓝区：{n}（{t}）",
+  mapAria: "各国出生时预期寿命地图，标出蓝区",
+  mapHint: "将鼠标悬停或点按某个国家即可查看数值；拖动可旋转地球。",
   world: "世界",
   haleReadout: "{name}：健康预期寿命{h}岁（95%不确定区间{lo}–{hi}）· 预期寿命{e}（世卫组织）· {n}国中第{r}位",
   gapReadout: "{name}：预期寿命{e}岁（世卫组织），其中健康{h}年，非完全健康{g}年（{p}）",

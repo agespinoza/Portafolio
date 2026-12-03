@@ -10,6 +10,11 @@ import { type BarRow, BarChartCard, ColumnChartCard, DonutCard, LineChartCard, P
 import { DataTable, KpiCard, cName, continentName } from "./Panels";
 import { tr, num, pct, fmtDate, compact } from "./text";
 import { SeedQuality, SeedQuestions, SeedSources } from "./Research";
+import { CountryMap, capitalOf, type GArc } from "../kit";
+
+/** Svalbard Global Seed Vault, near Longyearbyen. */
+const VAULT: [number, number] = [15.49, 78.24];
+const SV_MAX = Math.max(...COUNTRIES.map((c) => c.svalbardSamples));
 
 const ORIGIN_COLORS: Record<string, string> = {
   Asia: "var(--sb-o0)", "North America": "var(--sb-o1)", Africa: "var(--sb-o2)", Europe: "var(--sb-o3)",
@@ -209,6 +214,22 @@ export default function SeedBanksDay() {
       </section>
 
       <StudyFacts facts={facts} language={language} />
+
+      <section className="card">
+        <div className="card__head"><div>
+          <h2>{tr(language, "mapTitle", "Seeds sent to Svalbard, country by country")}</h2>
+          <p className="muted">{tr(language, "mapSub", "Samples deposited by each country's national genebanks (international centres not counted); each arc runs from the country's capital to the vault. Copper outlines: Mexico, the United States and your country. Click a country to see its numbers.")}</p>
+        </div></div>
+        <CountryMap language={language} highlight={HIGHLIGHT} selected={country?.iso3 ?? null}
+          rows={COUNTRIES.map((c) => ({ iso3: c.iso3, value: c.svalbardSamples, label: tr(language, "mapReadout", "{c}: {n} samples in Svalbard", { c: cName(c, language), n: num(c.svalbardSamples, language) }) }))}
+          breaks={[1, 1000, 10000, 50000]} legend={["0", "1–1,000", "1,000–10,000", "10,000–50,000", "50,000+"]}
+          arcs={COUNTRIES.filter((c) => c.svalbardSamples > 0 && capitalOf(c.iso3)).map((c): GArc => ({
+            id: `sv-${c.iso3}`, from: capitalOf(c.iso3)!, to: VAULT, color: "var(--copper)", width: 0.1 + (0.4 * Math.log10(c.svalbardSamples)) / Math.log10(SV_MAX),
+            dim: country ? country.iso3 !== c.iso3 : !HIGHLIGHT.has(c.iso3), label: tr(language, "mapReadout", "{c}: {n} samples in Svalbard", { c: cName(c, language), n: num(c.svalbardSamples, language) }) }))}
+          points={[{ id: "vault", lon: VAULT[0], lat: VAULT[1], color: "#ffffff", size: 4, ring: true, label: tr(language, "mapVault", "Svalbard Global Seed Vault") }]}
+          onPick={(iso) => { const c = COUNTRIES.find((x) => x.iso3 === iso); if (c && !inScope(scope, c.continent)) setScope("all"); setCountryId(iso); }}
+          ariaLabel={tr(language, "mapAria", "Map of seed samples in Svalbard by country")} hint={tr(language, "mapHint", "Hover or tap a country to read it; drag to turn the globe.")} />
+      </section>
 
       <div className="fw-grid">
         <section className="card fw-wide">

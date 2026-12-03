@@ -1,5 +1,12 @@
 // Day 009 · Japanese.
 export const JA: Record<string, string> = {
+  mapTitle: "世界の出生時平均余命",
+  mapSub: "年、{y}年（国連 World Population Prospects 2024）。白い点：5つのブルーゾーン。銅色の輪郭：この研究で追う国とあなたの国。国をクリックすると数値が表示されます。",
+  mapReadout: "{c}：出生時平均余命 {e}年{h}",
+  mapReadoutHale: "（うち健康な期間 {h}年）",
+  mapBlueZone: "ブルーゾーン：{n}（{t}）",
+  mapAria: "国別の出生時平均余命とブルーゾーンの地図",
+  mapHint: "国にカーソルを合わせるかタップすると数値が表示されます。ドラッグで地球儀を回せます。",
   world: "世界",
   haleReadout: "{name}：健康寿命 {h}年（95%不確実性区間 {lo}–{hi}）· 平均寿命 {e}（WHO）· {n}か国中{r}位",
   gapReadout: "{name}：平均寿命{e}年（WHO）、うち健康な期間{h}年、健康でない期間{g}年（{p}）",

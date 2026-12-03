@@ -1,5 +1,11 @@
 // Day 013 strings in Brazilian Portuguese (English next to each call in ScriptsDay.tsx, Panels.tsx and text.ts; research in Research.tsx).
 export const PT: Record<string, string> = {
+  mapEyebrow: "Onde a escrita nasceu",
+  mapTitle: "Onde cada escrita nasceu",
+  mapLead: "{n} das {t} escritas em vista ({scope}) têm local de origem no Wikidata, mostrado pelo país atual. Contorno cobre: o seu país.",
+  mapReadout: "{c}: {n} escritas nasceram aqui ({list})",
+  mapAria: "Mapa dos sistemas de escrita por país de origem",
+  mapHint: "Passe o cursor ou toque em um país para ler; arraste para girar o globo.",
   allTypes: "todos os tipos",
   f1Head: "Mais da metade do Unicode é chinês",
   f1: "A escrita han tem {n} dos {t} caracteres do Unicode {v}, {p} de tudo o que foi codificado. O latim, lido por mais pessoas do que qualquer outra escrita, precisa de {l}.",

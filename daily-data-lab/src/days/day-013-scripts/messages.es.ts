@@ -1,6 +1,12 @@
 // Day 013 strings in Mexican Spanish (English next to each call in ScriptsDay.tsx, Panels.tsx and text.ts; research in Research.tsx).
 // Decimal point and comma thousands: numbers are formatted by Intl (es-MX), never written with a decimal comma.
 export const ES: Record<string, string> = {
+  mapEyebrow: "Dónde nació la escritura",
+  mapTitle: "Dónde nació cada escritura",
+  mapLead: "{n} de las {t} escrituras en vista ({scope}) tienen lugar de origen en Wikidata, mostrado con el país actual. Contorno cobre: tu país.",
+  mapReadout: "{c}: aquí nacieron {n} escrituras ({list})",
+  mapAria: "Mapa de los sistemas de escritura por país de origen",
+  mapHint: "Pasa el cursor o toca un país para leerlo; arrastra para girar el globo.",
   allTypes: "todos los tipos",
   f1Head: "Más de la mitad de Unicode es chino",
   f1: "La escritura han tiene {n} de los {t} caracteres de Unicode {v}, el {p} de todo lo codificado. El latín, que lee más gente que cualquier otra escritura, necesita {l}.",

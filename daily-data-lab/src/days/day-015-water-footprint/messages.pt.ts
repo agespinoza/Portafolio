@@ -1,5 +1,11 @@
 // Day 015 strings in Brazilian Portuguese (English next to each call).
 export const PT: Record<string, string> = {
+  mapEyebrow: "No mundo todo",
+  mapTitle: "Quanta água o consumo de cada país usa",
+  mapLead: "Pegada hídrica do consumo nacional, m³ por pessoa por ano, {p}, incluindo a água usada no exterior para produzir as importações. Contorno cobre: México, Estados Unidos e o seu país.",
+  mapReadout: "{c}: {m} m³ por pessoa por ano ({d} L por dia), {e} do exterior",
+  mapAria: "Mapa da pegada hídrica por pessoa, por país",
+  mapHint: "Passe o cursor ou toque em um país para ler; arraste para girar o globo.",
   regionOther: "Fora da lista do Banco Mundial",
   green: "Verde (chuva)", blue: "Azul (rios, aquíferos)", grey: "Cinza (poluição)",
   allRegions: "todas as regiões", allProducts: "todos os produtos",

@@ -1,5 +1,12 @@
 // Day 009 · Spanish (Mexico): decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 export const ES: Record<string, string> = {
+  mapTitle: "Esperanza de vida al nacer en todo el mundo",
+  mapSub: "Años, {y} (ONU, World Population Prospects 2024). Puntos blancos: las cinco zonas azules. Contorno cobre: los países que sigue este estudio y tu país. Haz clic en un país para ver sus números.",
+  mapReadout: "{c}: {e} años al nacer{h}",
+  mapReadoutHale: ", {h} con buena salud",
+  mapBlueZone: "Zona azul: {n} ({t})",
+  mapAria: "Mapa de la esperanza de vida al nacer por país, con las zonas azules",
+  mapHint: "Pasa el cursor o toca un país para leerlo; arrastra para girar el globo.",
   world: "Mundo",
   haleReadout: "{name}: esperanza de vida saludable {h} años (IU 95% {lo}–{hi}) · esperanza de vida {e} (OMS) · lugar {r} de {n}",
   gapReadout: "{name}: {e} años de esperanza de vida (OMS), {h} con plena salud y {g} con salud no plena ({p})",

@@ -1,5 +1,11 @@
 // Day 013 strings in French (English next to each call in ScriptsDay.tsx, Panels.tsx and text.ts; research in Research.tsx).
 export const FR: Record<string, string> = {
+  mapEyebrow: "Là où l’écriture est née",
+  mapTitle: "Où chaque écriture est née",
+  mapLead: "{n} des {t} écritures affichées ({scope}) ont un lieu d’origine dans Wikidata, indiqué par le pays actuel. Contour cuivre : votre pays.",
+  mapReadout: "{c} : {n} écritures sont nées ici ({list})",
+  mapAria: "Carte des systèmes d’écriture par pays d’origine",
+  mapHint: "Survolez ou touchez un pays pour le lire ; faites glisser pour tourner le globe.",
   allTypes: "tous types",
   f1Head: "Plus de la moitié d’Unicode est chinoise",
   f1: "L’écriture han compte {n} des {t} caractères d’Unicode {v}, soit {p} de tout ce qui est codé. Le latin, lu par plus de monde que toute autre écriture, en utilise {l}.",

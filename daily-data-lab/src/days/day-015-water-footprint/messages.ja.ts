@@ -1,5 +1,11 @@
 // Day 015 strings in Japanese (English next to each call).
 export const JA: Record<string, string> = {
+  mapEyebrow: "世界全体",
+  mapTitle: "各国の消費が使う水の量",
+  mapLead: "国内消費のウォーターフットプリント、1人あたり年間m³、{p}。輸入品を作るために国外で使われた水を含みます。銅色の輪郭：メキシコ、米国、あなたの国。",
+  mapReadout: "{c}：1人あたり年間{m} m³（1日{d} L）、うち国外分{e}",
+  mapAria: "国別の1人あたりウォーターフットプリントの地図",
+  mapHint: "国にカーソルを合わせるかタップすると数値が表示されます。ドラッグで地球儀を回せます。",
   regionOther: "世界銀行の一覧にない",
   green: "グリーン（雨水）", blue: "ブルー（河川・帯水層）", grey: "グレー（汚染）",
   allRegions: "全地域", allProducts: "すべての製品",

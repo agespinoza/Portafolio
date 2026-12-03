@@ -1515,3 +1515,15 @@ path.sc-c0 { fill: var(--sc-0); } path.sc-c1 { fill: var(--sc-1); } path.sc-c2 {
 :root[data-theme="dark"] { --wf-green: #8fcf7a; --wf-blue: #6cb8d6; --wf-grey: #a7a29a; }
 /* Like Days 013–014, Day 015 sits on the night page of Day 003 (.lp) unless the visitor picks light. */
 :root:not([data-theme="light"]):has(.wf) { --wf-green: #8fcf7a; --wf-blue: #6cb8d6; --wf-grey: #a7a29a; }
+
+/* ---------- Kit CountryMap (choropleth on the globe; flat fallback) ---------- */
+/* One night palette in both themes: the globe is always a night scene, so low = dark, high = bright, and the legend matches. */
+:root { --cm-0: #283244; --cm-1: #24474e; --cm-2: #2f6e73; --cm-3: #3f9a9b; --cm-4: #6cc6c0; --cm-5: #b6ece4; --cm-sea: #0e1626; --cm-edge: #0b111c; }
+.cmap__flat { width: 100%; height: auto; display: block; }
+.cmap__sea { fill: var(--cm-sea); stroke: var(--line); stroke-width: .6; }
+.cmap__c { stroke: var(--cm-edge); stroke-width: .35; cursor: pointer; }
+.cmap__c--hl { stroke: var(--copper); stroke-width: 1.1; }
+.cmap__c--on { stroke: var(--ink); stroke-width: 1.4; }
+.cmap__c:focus { outline: none; stroke: var(--ink); stroke-width: 1.2; }
+.cmap__pt { stroke: var(--cm-edge); stroke-width: .4; }
+.cmap__legend { margin-top: 8px; }

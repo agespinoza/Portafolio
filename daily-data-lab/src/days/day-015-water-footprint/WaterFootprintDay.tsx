@@ -7,7 +7,8 @@ import {
 } from "./data";
 import { type BarRow, type Point, type Slice, BarChartCard, DonutCard, ScatterCard } from "../day-006-food-waste/Charts";
 import { spearman } from "../day-014-submarine-cables/SubmarineCablesDay";
-import { CountryTable, KpiCard } from "./Panels";
+import { CountryTable, HOME_HL, KpiCard } from "./Panels";
+import { CountryMap, homeName } from "../kit";
 import { tr, num, pc, fmtDate } from "./text";
 import { WaterQuality, WaterQuestions, WaterSources } from "./Research";
 
@@ -180,6 +181,13 @@ export default function WaterFootprintDay() {
         tr(language, "prodLead", "Global averages for {scope} ({n} products), green + blue + grey. Copper: roasted coffee, cotton fabric and beef. 1 m³ per ton = 1 litre per kilo.", { scope: catScope, n: products.length }),
         <BarChartCard rows={productRows} colors={COLOURS} legend={colourLegend} labelWidth={190} scroll={productRows.length > 24} fmt={litre}
           ariaLabel={tr(language, "prodAria", "Water footprint per kilo of each product, litres")} hint={barHint} />, true)}
+
+      {card("map", tr(language, "mapEyebrow", "Around the world"), tr(language, "mapTitle", "How much water each country's consumption uses"),
+        tr(language, "mapLead", "Water footprint of national consumption, m³ per person a year, {p}, including water used abroad to make imports. Copper outlines: Mexico, the United States and your country.", { p: PERIOD }),
+        <CountryMap language={language} highlight={HOME_HL}
+          rows={COUNTRIES.map((c) => ({ iso3: c.iso, value: c.total, label: tr(language, "mapReadout", "{c}: {m} m³ per person a year ({d} L a day), {e} from abroad", { c: homeName(c.iso, language), m: L(c.total), d: L(Math.round(perDay(c.total))), e: pc(c.externalPct, language) }) }))}
+          breaks={[1200, 1400, 1700, 2100]} legend={["< 1,200 m³", "1,200–1,400", "1,400–1,700", "1,700–2,100", "2,100+"]}
+          ariaLabel={tr(language, "mapAria", "Map of water footprint per person by country")} hint={tr(language, "mapHint", "Hover or tap a country to read it; drag to turn the globe.")} />, true)}
 
       {!family && (
         <div className="fw-grid">

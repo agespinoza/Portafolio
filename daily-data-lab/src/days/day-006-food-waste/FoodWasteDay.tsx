@@ -8,6 +8,7 @@ import {
 import { type BarRow, BarChartCard, DonutCard, LineChartCard, ScatterCard } from "./Charts";
 import { DataTable, FoodFacts, KpiCard, cName, confName, incomeName, regionName } from "./Panels";
 import { tr, num, pct, fmtDate, mt } from "./text";
+import { CountryMap } from "../kit";
 import { FoodWasteQuality, FoodWasteQuestions, FoodWasteSources } from "./Research";
 
 const SECTORS = ["household", "foodService", "retail"] as const;
@@ -158,6 +159,18 @@ export default function FoodWasteDay() {
       </section>
 
       <FoodFacts list={list} mealsPerDay={k.meals} incomeKg={{ hi: inc("High income").householdKgCap, lmi: inc("Lower middle income").householdKgCap }} language={language} />
+
+      <section className="card">
+        <div className="card__head"><div>
+          <h2>{tr(language, "mapTitle", "Household food waste per person, around the world")}</h2>
+          <p className="muted">{tr(language, "mapSub", "kg per person a year, 2022 (UNEP). Copper outlines: Mexico, the United States and your country. Click a country to see its numbers.")}</p>
+        </div></div>
+        <CountryMap language={language} highlight={HIGHLIGHT} selected={country?.iso3 ?? null}
+          rows={COUNTRIES.map((c) => ({ iso3: c.iso3, value: c.householdKgCap, label: tr(language, "mapReadout", "{c}: {kg} kg per person a year at home", { c: cName(c, language), kg: num(c.householdKgCap, language) }) }))}
+          breaks={[70, 80, 90, 100]} legend={["< 70 kg", "70–80", "80–90", "90–100", "100+"]}
+          onPick={(iso) => { const c = COUNTRIES.find((x) => x.iso3 === iso); if (c && !world && c.region !== region) setRegion("all"); setCountryId(iso); }}
+          ariaLabel={tr(language, "mapAria", "Map of household food waste per person by country")} hint={tr(language, "mapHint", "Hover or tap a country to read it; drag to turn the globe.")} />
+      </section>
 
       <div className="fw-grid">
         <section className="card">

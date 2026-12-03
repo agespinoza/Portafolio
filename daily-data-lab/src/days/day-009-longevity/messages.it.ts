@@ -1,5 +1,12 @@
 // Day 009 · Italian.
 export const IT: Record<string, string> = {
+  mapTitle: "Speranza di vita alla nascita nel mondo",
+  mapSub: "Anni, {y} (ONU, World Population Prospects 2024). Punti bianchi: le cinque zone blu. Contorno rame: i paesi seguiti da questo studio e il tuo paese. Fai clic su un paese per vederne i numeri.",
+  mapReadout: "{c}: {e} anni alla nascita{h}",
+  mapReadoutHale: ", {h} in buona salute",
+  mapBlueZone: "Zona blu: {n} ({t})",
+  mapAria: "Mappa della speranza di vita alla nascita per paese, con le zone blu",
+  mapHint: "Passa il cursore o tocca un paese per leggerlo; trascina per ruotare il globo.",
   world: "Mondo",
   haleReadout: "{name}: speranza di vita in buona salute {h} anni (IU 95% {lo}–{hi}) · speranza di vita {e} (OMS) · posizione {r} su {n}",
   gapReadout: "{name}: {e} anni di speranza di vita (OMS), {h} in piena salute e {g} in salute non piena ({p})",

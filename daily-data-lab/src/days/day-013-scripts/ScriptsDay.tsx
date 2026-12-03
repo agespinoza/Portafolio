@@ -9,6 +9,11 @@ import { type BarRow, type Point, type Slice, BarChartCard, DonutCard, ScatterCa
 import { GlyphSamplesCard, KpiCard, ScriptsTable, StepLineCard, regionLabel, statusLabel, typeLabel } from "./Panels";
 import { tr, num, pc, big, fmtDate, year } from "./text";
 import { ScriptsQuality, ScriptsQuestions, ScriptsSources } from "./Research";
+import { CountryMap, type MapRow, HOME_COUNTRIES, highlightSet, homeName } from "../kit";
+
+/** Countries are outlined only for the visitor's own ("Your country"); ISO alpha-2 → alpha-3 for origins. */
+const COUNTRY_HL = highlightSet([]);
+const ISO3_OF = new Map(HOME_COUNTRIES.map((c) => [c.iso2, c.iso3]));
 
 type Filter = ScriptType | "all";
 const med = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
@@ -20,6 +25,13 @@ export default function ScriptsDay() {
   const inType = <T extends { type: ScriptType }>(s: T) => type === "all" || s.type === type;
   const list = useMemo(() => SCRIPTS.filter(inType), [type]); // eslint-disable-line react-hooks/exhaustive-deps
   const enc = list.filter((s) => s.encoded);
+  // Map: scripts in view by the present-day country where they began (Wikidata place of origin).
+  const mapRows = useMemo<MapRow[]>(() => {
+    const by = new Map<string, string[]>();
+    for (const s of list) { const iso = s.originTerritory && ISO3_OF.get(s.originTerritory); if (iso) by.set(iso, [...(by.get(iso) ?? []), s.name]); }
+    return [...by].map(([iso3, names]) => ({ iso3, value: names.length, label: tr(language, "mapReadout", "{c}: {n} scripts began here ({list})", {
+      c: homeName(iso3, language), n: names.length, list: names.slice(0, 6).join(", ") + (names.length > 6 ? ", …" : "") }) }));
+  }, [list, language]);
   const tl = (t: ScriptType) => typeLabel(t, language);
   const scopeName = type === "all" ? tr(language, "allTypes", "all types") : tl(type);
   const pick = (code: string) => { setPicked(code); document.getElementById("ws-table")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -138,6 +150,17 @@ export default function ScriptsDay() {
           <p className="lp-sub">{tr(language, "glyphLead", "The sample character CLDR uses for each script, drawn with Google's Noto fonts (only these six glyphs are downloaded). Select one to find it in the table.")}</p>
         </div></div>
         <GlyphSamplesCard list={HIGHLIGHT.map((c) => BY_CODE.get(c)!)} active={type} onPick={pick} language={language} />
+      </section>
+
+      {/* Map: where scripts began */}
+      <section className="card lp-panel">
+        <div className="card__head"><div>
+          <p className="mono lp-eyebrow">{tr(language, "mapEyebrow", "Where writing began")}</p>
+          <h2>{tr(language, "mapTitle", "Where each script was born")}</h2>
+          <p className="lp-sub">{tr(language, "mapLead", "{n} of the {t} scripts in view ({scope}) have a place of origin in Wikidata, shown by today's country. Copper outline: your country.", { n: mapRows.reduce((a, r) => a + (r.value ?? 0), 0), t: list.length, scope: scopeName })}</p>
+        </div></div>
+        <CountryMap language={language} rows={mapRows} highlight={COUNTRY_HL} breaks={[1, 2, 4, 8]} legend={["1", "2", "3–4", "5–8", "9+"]}
+          ariaLabel={tr(language, "mapAria", "Map of writing systems by country of origin")} hint={tr(language, "mapHint", "Hover or tap a country to read it; drag to turn the globe.")} />
       </section>
 
       <div className="fw-grid">

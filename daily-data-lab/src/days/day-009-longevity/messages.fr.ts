@@ -1,5 +1,12 @@
 // Day 009 · French.
 export const FR: Record<string, string> = {
+  mapTitle: "L’espérance de vie à la naissance dans le monde",
+  mapSub: "Années, {y} (ONU, World Population Prospects 2024). Points blancs : les cinq zones bleues. Contour cuivre : les pays suivis par cette étude et votre pays. Cliquez sur un pays pour voir ses chiffres.",
+  mapReadout: "{c} : {e} ans à la naissance{h}",
+  mapReadoutHale: ", dont {h} en bonne santé",
+  mapBlueZone: "Zone bleue : {n} ({t})",
+  mapAria: "Carte de l’espérance de vie à la naissance par pays, avec les zones bleues",
+  mapHint: "Survolez ou touchez un pays pour le lire ; faites glisser pour tourner le globe.",
   world: "Monde",
   haleReadout: "{name} : espérance de vie en bonne santé {h} ans (IU 95 % {lo}–{hi}) · espérance de vie {e} (OMS) · rang {r} sur {n}",
   gapReadout: "{name} : {e} ans d'espérance de vie (OMS), dont {h} en pleine santé et {g} en santé non optimale ({p})",

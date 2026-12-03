@@ -1,6 +1,12 @@
 // Day 015 strings in Mexican Spanish (English next to each call in WaterFootprintDay.tsx, Panels.tsx and Research.tsx).
 // Decimal point and comma thousands: numbers are formatted by Intl (es-MX), never written with a decimal comma.
 export const ES: Record<string, string> = {
+  mapEyebrow: "En todo el mundo",
+  mapTitle: "Cuánta agua usa el consumo de cada país",
+  mapLead: "Huella hídrica del consumo nacional, m³ por persona al año, {p}, incluida el agua usada en otros países para producir las importaciones. Contorno cobre: México, Estados Unidos y tu país.",
+  mapReadout: "{c}: {m} m³ por persona al año ({d} L al día), {e} del extranjero",
+  mapAria: "Mapa de la huella hídrica por persona, por país",
+  mapHint: "Pasa el cursor o toca un país para leerlo; arrastra para girar el globo.",
   regionOther: "No está en la lista del Banco Mundial",
   green: "Verde (lluvia)", blue: "Azul (ríos, acuíferos)", grey: "Gris (contaminación)",
   allRegions: "todas las regiones", allProducts: "todos los productos",

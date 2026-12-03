@@ -1,5 +1,12 @@
 // Day 009 · Brazilian Portuguese.
 export const PT: Record<string, string> = {
+  mapTitle: "Expectativa de vida ao nascer no mundo todo",
+  mapSub: "Anos, {y} (ONU, World Population Prospects 2024). Pontos brancos: as cinco zonas azuis. Contorno cobre: os países que este estudo acompanha e o seu país. Clique em um país para ver os números dele.",
+  mapReadout: "{c}: {e} anos ao nascer{h}",
+  mapReadoutHale: ", {h} com boa saúde",
+  mapBlueZone: "Zona azul: {n} ({t})",
+  mapAria: "Mapa da expectativa de vida ao nascer por país, com as zonas azuis",
+  mapHint: "Passe o cursor ou toque em um país para ler; arraste para girar o globo.",
   world: "Mundo",
   haleReadout: "{name}: expectativa de vida saudável {h} anos (II 95% {lo}–{hi}) · expectativa de vida {e} (OMS) · posição {r} de {n}",
   gapReadout: "{name}: {e} anos de expectativa de vida (OMS), {h} com plena saúde e {g} com saúde não plena ({p})",

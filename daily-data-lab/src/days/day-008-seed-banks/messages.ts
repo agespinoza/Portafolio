@@ -1,6 +1,12 @@
 // Day 008 translations. English is written next to each call (see text.ts); these hold the rest.
 // Spanish is Mexican Spanish: decimal point and comma thousands (numbers are formatted by Intl, es-MX).
 const ES: Record<string, string> = {
+  mapTitle: "Semillas enviadas a Svalbard, país por país",
+  mapSub: "Muestras depositadas por los bancos de germoplasma nacionales de cada país (sin contar los centros internacionales); cada arco va de la capital del país a la bóveda. Contorno cobre: México, Estados Unidos y tu país. Haz clic en un país para ver sus números.",
+  mapReadout: "{c}: {n} muestras en Svalbard",
+  mapVault: "Bóveda Global de Semillas de Svalbard",
+  mapAria: "Mapa de las muestras de semillas en Svalbard por país",
+  mapHint: "Pasa el cursor o toca un país para leerlo; arrastra para girar el globo.",
   f1w: "Cerca de {p} de todas las muestras de semilla en Svalbard son de {a} o {b}.", nameNote: "Los nombres son los del Seed Portal, salvo cuando una especie reúne al menos el 90% de un género: entonces el género toma el nombre de ese cultivo (Pennisetum → mijo perla, Cicer → garbanzo, Eleusine → mijo africano, Cajanus → gandul).",
   world: "Mundo", serHoldings: "Guardadas a fin de año", serAccumulated: "Depositadas en total", serHeldScope: "Aún guardadas",
   openingReadout: "{date}: {n} muestras aún guardadas de {k} depositantes{w}", openingWithdrawn: " · {w} retiradas",
@@ -69,6 +75,12 @@ const ES: Record<string, string> = {
   orig_Asia: "Asia", orig_NorthAmerica: "América del Norte", orig_Africa: "África", orig_Europe: "Europa", orig_SouthAmerica: "América del Sur", orig_Oceania: "Oceanía", orig_Unknown: "Desconocido",
 };
 const PT: Record<string, string> = {
+  mapTitle: "Sementes enviadas a Svalbard, país por país",
+  mapSub: "Amostras depositadas pelos bancos de germoplasma nacionais de cada país (centros internacionais não contam); cada arco vai da capital do país até o cofre. Contorno cobre: México, Estados Unidos e o seu país. Clique em um país para ver os números dele.",
+  mapReadout: "{c}: {n} amostras em Svalbard",
+  mapVault: "Cofre Global de Sementes de Svalbard",
+  mapAria: "Mapa das amostras de sementes em Svalbard por país",
+  mapHint: "Passe o cursor ou toque em um país para ler; arraste para girar o globo.",
   f1w: "Cerca de {p} de todas as amostras de sementes em Svalbard são de {a} ou {b}.", nameNote: "Os nomes são os do Seed Portal, exceto quando uma espécie reúne pelo menos 90% de um gênero: então o gênero leva o nome dessa cultura (Pennisetum → milheto, Cicer → grão-de-bico, Eleusine → painço-africano, Cajanus → feijão-guandu).",
   world: "Mundo", serHoldings: "Guardadas no fim do ano", serAccumulated: "Depositadas no total", serHeldScope: "Ainda guardadas",
   openingReadout: "{date}: {n} amostras ainda guardadas de {k} depositantes{w}", openingWithdrawn: " · {w} retiradas",
@@ -137,6 +149,12 @@ const PT: Record<string, string> = {
   orig_Asia: "Ásia", orig_NorthAmerica: "América do Norte", orig_Africa: "África", orig_Europe: "Europa", orig_SouthAmerica: "América do Sul", orig_Oceania: "Oceania", orig_Unknown: "Desconhecido",
 };
 const FR: Record<string, string> = {
+  mapTitle: "Les semences envoyées au Svalbard, pays par pays",
+  mapSub: "Échantillons déposés par les banques de gènes nationales de chaque pays (centres internationaux non comptés) ; chaque arc va de la capitale du pays à la réserve. Contour cuivre : Mexique, États-Unis et votre pays. Cliquez sur un pays pour voir ses chiffres.",
+  mapReadout: "{c} : {n} échantillons au Svalbard",
+  mapVault: "Réserve mondiale de semences du Svalbard",
+  mapAria: "Carte des échantillons de semences au Svalbard par pays",
+  mapHint: "Survolez ou touchez un pays pour le lire ; faites glisser pour tourner le globe.",
   f1w: "Environ {p} de tous les échantillons de semences à Svalbard sont du {a} ou du {b}.", nameNote: "Les noms sont ceux du Seed Portal, sauf quand une espèce regroupe au moins 90 % d’un genre : le genre prend alors le nom de cette culture (Pennisetum → mil à chandelle, Cicer → pois chiche, Eleusine → éleusine, Cajanus → pois d’Angole).",
   world: "Monde", serHoldings: "Conservés en fin d’année", serAccumulated: "Déposés au total", serHeldScope: "Encore conservés",
   openingReadout: "{date} : {n} échantillons encore conservés, de {k} déposants{w}", openingWithdrawn: " · {w} retirés",
@@ -205,6 +223,12 @@ const FR: Record<string, string> = {
   orig_Asia: "Asie", orig_NorthAmerica: "Amérique du Nord", orig_Africa: "Afrique", orig_Europe: "Europe", orig_SouthAmerica: "Amérique du Sud", orig_Oceania: "Océanie", orig_Unknown: "Inconnu",
 };
 const IT: Record<string, string> = {
+  mapTitle: "Semi inviati alle Svalbard, paese per paese",
+  mapSub: "Campioni depositati dalle banche genetiche nazionali di ogni paese (centri internazionali esclusi); ogni arco va dalla capitale del paese al deposito. Contorno rame: Messico, Stati Uniti e il tuo paese. Fai clic su un paese per vederne i numeri.",
+  mapReadout: "{c}: {n} campioni alle Svalbard",
+  mapVault: "Deposito globale di semi delle Svalbard",
+  mapAria: "Mappa dei campioni di semi alle Svalbard per paese",
+  mapHint: "Passa il cursore o tocca un paese per leggerlo; trascina per ruotare il globo.",
   f1w: "Circa {p} di tutti i campioni di semi a Svalbard sono di {a} o {b}.", nameNote: "I nomi sono quelli del Seed Portal, tranne quando una specie raccoglie almeno il 90% di un genere: allora il genere prende il nome di quella coltura (Pennisetum → miglio perlato, Cicer → cece, Eleusine → miglio africano, Cajanus → pisello d’Angola).",
   world: "Mondo", serHoldings: "Conservati a fine anno", serAccumulated: "Depositati in totale", serHeldScope: "Ancora conservati",
   openingReadout: "{date}: {n} campioni ancora conservati da {k} depositanti{w}", openingWithdrawn: " · {w} ritirati",
@@ -273,6 +297,12 @@ const IT: Record<string, string> = {
   orig_Asia: "Asia", orig_NorthAmerica: "America del Nord", orig_Africa: "Africa", orig_Europe: "Europa", orig_SouthAmerica: "America del Sud", orig_Oceania: "Oceania", orig_Unknown: "Sconosciuto",
 };
 const JA: Record<string, string> = {
+  mapTitle: "スバールバルに送られた種子、国別",
+  mapSub: "各国の国立ジーンバンクが預けたサンプル数（国際機関は含まない）。弧は各国の首都から貯蔵庫へ向かいます。銅色の輪郭：メキシコ、米国、あなたの国。国をクリックすると数値が表示されます。",
+  mapReadout: "{c}：スバールバルに{n}サンプル",
+  mapVault: "スバールバル世界種子貯蔵庫",
+  mapAria: "国別のスバールバル保管種子サンプルの地図",
+  mapHint: "国にカーソルを合わせるかタップすると数値が表示されます。ドラッグで地球儀を回せます。",
   f1w: "スバールバルの全種子サンプルの約{p}が{a}か{b}です。", nameNote: "名称はSeed Portalのものですが、1つの種が属のサンプルの90%以上を占める場合は、その作物名を使います（Pennisetum→トウジンビエ、Cicer→ヒヨコマメ、Eleusine→シコクビエ、Cajanus→キマメ）。",
   world: "世界", serHoldings: "年末の保有", serAccumulated: "累計寄託", serHeldScope: "現在も保有",
   openingReadout: "{date}：{k}寄託者の{n}サンプルを現在も保有{w}", openingWithdrawn: " · 引き出し{w}",
@@ -341,6 +371,12 @@ const JA: Record<string, string> = {
   orig_Asia: "アジア", orig_NorthAmerica: "北アメリカ", orig_Africa: "アフリカ", orig_Europe: "ヨーロッパ", orig_SouthAmerica: "南アメリカ", orig_Oceania: "オセアニア", orig_Unknown: "不明",
 };
 const ZH: Record<string, string> = {
+  mapTitle: "各国送往斯瓦尔巴的种子",
+  mapSub: "各国国家基因库存入的样本（不含国际中心）；每条弧线从该国首都连到种子库。铜色轮廓：墨西哥、美国和你的国家。点击国家可查看其数据。",
+  mapReadout: "{c}：斯瓦尔巴存有 {n} 份样本",
+  mapVault: "斯瓦尔巴全球种子库",
+  mapAria: "各国存于斯瓦尔巴的种子样本地图",
+  mapHint: "将鼠标悬停或点按某个国家即可查看数值；拖动可旋转地球。",
   f1w: "斯瓦尔巴全部种子样本中约{p}是{a}或{b}。", nameNote: "名称采用种子门户的名称；若某一物种占一个属样本的90%以上，则该属使用这种作物的名称（Pennisetum→珍珠粟，Cicer→鹰嘴豆，Eleusine→䅟子，Cajanus→木豆）。",
   world: "世界", serHoldings: "年末库存", serAccumulated: "累计存入", serHeldScope: "仍在库中",
   openingReadout: "{date}：{k}个存放机构的{n}份样本仍在库中{w}", openingWithdrawn: " · 取出{w}份",

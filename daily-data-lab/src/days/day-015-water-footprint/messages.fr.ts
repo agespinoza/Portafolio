@@ -1,5 +1,11 @@
 // Day 015 strings in French (English next to each call).
 export const FR: Record<string, string> = {
+  mapEyebrow: "Dans le monde",
+  mapTitle: "L’eau utilisée par la consommation de chaque pays",
+  mapLead: "Empreinte eau de la consommation nationale, m³ par personne et par an, {p}, y compris l’eau utilisée à l’étranger pour produire les importations. Contour cuivre : Mexique, États-Unis et votre pays.",
+  mapReadout: "{c} : {m} m³ par personne et par an ({d} L par jour), {e} venant de l’étranger",
+  mapAria: "Carte de l’empreinte eau par personne, par pays",
+  mapHint: "Survolez ou touchez un pays pour le lire ; faites glisser pour tourner le globe.",
   regionOther: "Absent de la liste de la Banque mondiale",
   green: "Verte (pluie)", blue: "Bleue (rivières, nappes)", grey: "Grise (pollution)",
   allRegions: "toutes les régions", allProducts: "tous les produits",

@@ -9,6 +9,7 @@ import { type BarRow, type Point, BarChartCard, DivergingBarCard, LineChartCard,
 import { BlueZonesTable, DataTable, KpiCard, cName, regionName } from "./Panels";
 import { tr, num, yrs, pct, fmtDate, signed, usd } from "./text";
 import { LongevityQuality, LongevityQuestions, LongevitySources } from "./Research";
+import { CountryMap } from "../kit";
 
 const REGION_COLOR: Record<string, string> = Object.fromEntries(REGION_IDS.map((r, i) => [r, `var(--lg-r${i})`]));
 const TREND_COLOR: Record<string, string> = { JPN: "var(--lg-l0)", ITA: "var(--lg-l1)", CRI: "var(--lg-l2)", GRC: "var(--lg-l3)", MEX: "var(--lg-l4)", USA: "var(--lg-l5)" };
@@ -190,6 +191,19 @@ export default function LongevityDay() {
       </section>
 
       <StudyFacts facts={facts} language={language} />
+
+      <section className="card">
+        <div className="card__head"><div>
+          <h2>{tr(language, "mapTitle", "Life expectancy at birth around the world")}</h2>
+          <p className="muted">{tr(language, "mapSub", "Years, {y} (UN World Population Prospects 2024). White points: the five Blue Zones. Copper outlines: the countries this study follows and your country. Click a country to see its numbers.", { y: YEAR })}</p>
+        </div></div>
+        <CountryMap language={language} highlight={HIGHLIGHT} selected={country?.iso3 ?? null}
+          rows={COUNTRIES.map((c) => ({ iso3: c.iso3, value: c.e0, label: tr(language, "mapReadout", "{c}: {e} years at birth{h}", { c: cName(c, language), e: num(c.e0, language, 1), h: c.hale == null ? "" : tr(language, "mapReadoutHale", ", {h} in good health", { h: num(c.hale, language, 1) }) }) }))}
+          breaks={[65, 70, 75, 80]} legend={["< 65", "65–70", "70–75", "75–80", "80+"]}
+          points={BLUE_ZONES.map((z) => ({ id: `bz-${z.id}`, lon: z.lon, lat: z.lat, color: "#ffffff", size: 3.6, ring: true, label: tr(language, "mapBlueZone", "Blue Zone: {n} ({t})", { n: z.name, t: z.town }) }))}
+          onPick={(iso) => { const c = COUNTRIES.find((x) => x.iso3 === iso); if (c && !inRegion(region, c)) setRegion("all"); setCountryId(iso); }}
+          ariaLabel={tr(language, "mapAria", "Map of life expectancy at birth by country, with the Blue Zones")} hint={tr(language, "mapHint", "Hover or tap a country to read it; drag to turn the globe.")} />
+      </section>
 
       <div className="fw-grid">
         <section className="card fw-wide">

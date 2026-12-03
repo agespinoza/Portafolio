@@ -1,5 +1,11 @@
 // Day 013 strings in Japanese (English next to each call in ScriptsDay.tsx, Panels.tsx and text.ts; research in Research.tsx).
 export const JA: Record<string, string> = {
+  mapEyebrow: "文字が生まれた場所",
+  mapTitle: "それぞれの文字体系が生まれた場所",
+  mapLead: "表示中の{t}の文字体系（{scope}）のうち{n}はWikidataに起源地があり、現在の国で示しています。銅色の輪郭：あなたの国。",
+  mapReadout: "{c}：ここで生まれた文字体系 {n}（{list}）",
+  mapAria: "起源国別の文字体系の地図",
+  mapHint: "国にカーソルを合わせるかタップすると数値が表示されます。ドラッグで地球儀を回せます。",
   allTypes: "すべての類型",
   f1Head: "Unicodeの半分以上は漢字",
   f1: "漢字はUnicode {v}の{t}文字のうち{n}文字を占め、符号化されたもの全体の{p}にあたります。最も多くの人が読むラテン文字は{l}文字です。",

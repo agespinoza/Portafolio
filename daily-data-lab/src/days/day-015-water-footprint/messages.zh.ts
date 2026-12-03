@@ -1,5 +1,11 @@
 // Day 015 strings in Simplified Chinese (English next to each call).
 export const ZH: Record<string, string> = {
+  mapEyebrow: "全球",
+  mapTitle: "各国消费用掉多少水",
+  mapLead: "国家消费的水足迹，每人每年立方米，{p}，包括为生产进口商品而在国外使用的水。铜色轮廓：墨西哥、美国和你的国家。",
+  mapReadout: "{c}：每人每年 {m} m³（每天 {d} L），{e} 来自国外",
+  mapAria: "各国人均水足迹地图",
+  mapHint: "将鼠标悬停或点按某个国家即可查看数值；拖动可旋转地球。",
   regionOther: "不在世界银行名单中",
   green: "绿水（雨水）", blue: "蓝水（河流、含水层）", grey: "灰水（污染）",
   allRegions: "所有地区", allProducts: "所有产品",
