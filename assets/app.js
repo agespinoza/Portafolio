@@ -432,7 +432,8 @@ function renderContributionCalendar(language) {
   if (!D) return;
   var courses = D.courses.map(function (c) {
     var descriptions = window.LEARNING_DESCRIPTIONS || {};
-    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: c[5] || "", description: descriptions[c[0]] || "" };
+    var pdfs = window.LEARNING_CERTIFICATES || {};
+    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: pdfs[c[0]] || c[5] || "", description: descriptions[c[0]] || "" };
   });
   var categories = D.categories.map(function (category) {
     return Object.assign({}, category, {
