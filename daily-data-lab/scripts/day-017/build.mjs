@@ -6,7 +6,7 @@
 // Raw files are cached in raw/day-017-instruments/ (not versioned). The API (collectionapi.metmuseum.org) blocks bulk
 // downloads after ~90 requests, so the build reads the Open Access CSV (github.com/metmuseum/openaccess) with DuckDB.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LAB, check, download, rawDir, writeSnapshot } from "../lib/data.mjs";
 
@@ -39,40 +39,6 @@ if (existsSync(API_JSONL)) {
     if (r.isPublicDomain && r.primaryImageSmall?.startsWith(IMG_BASE)) IMAGES.set(Number(r.objectID), r.primaryImageSmall.slice(IMG_BASE.length));
   }
 }
-
-/* ---------- recordings by instrument type (scripts/day-017/sounds.mjs), when built ---------- */
-// An object gets the recording of its type when a type name appears as whole words in its name. Generic names (flute, drum,
-// bell…) never match: each culture has its own, and a pre-Columbian clay flute must not play a Western concert flute.
-const SOUNDS_FILE = join(RAW, "sounds.json");
-const SOUND_LIST = existsSync(SOUNDS_FILE) ? JSON.parse(readFileSync(SOUNDS_FILE, "utf8")) : [];
-// The Internet Archive is often slow or down, so the hand-checked recordings are served from this site when their first
-// minute has been downloaded (raw/day-017-instruments/audio/<key>.mp3, by audio/fetch.sh). Licenses allow it: public domain,
-// and CC BY-SA for the didjeridu (the excerpt keeps that license and its credit).
-const AUDIO_OUT = join(LAB, "public/data/instruments/audio");
-for (const snd of SOUND_LIST) {
-  const clip = join(RAW, "audio", `${snd.key}.mp3`);
-  if (snd.source !== "Internet Archive" || !existsSync(clip)) continue;
-  mkdirSync(AUDIO_OUT, { recursive: true });
-  copyFileSync(clip, join(AUDIO_OUT, `${snd.key}.mp3`));
-  snd.mp3 = `data/instruments/audio/${snd.key}.mp3`;
-  snd.artist += " · excerpt (first minute) hosted on this site";
-}
-const GENERIC = new Set(["drum", "drums", "flute", "whistle", "bell", "bells", "peal of bells", "rattle", "horn", "trumpet", "pipe", "pipes", "cymbal", "gong", "harp",
-  "lute", "zither", "fiddle", "cymbals", "gongs", "rattles", "whistles", "horns", "trumpets", "harps", "frame drum", "musical bow", "wood block", "whip", "african drum", "talking drum", "slit drum"]);
-const soundIndexOf = (name) => {
-  const n = ` ${name.toLowerCase().replace(/[()[\],.;:"“”]/g, " ").replace(/\s+/g, " ").trim()} `;
-  let best = -1, bestLen = 0;
-  SOUND_LIST.forEach((snd, i) => {
-    // Wikidata aliases cross cultures (xun ← "ocarina", guqin ← "lyre"), so Commons types match by their main name only;
-    // the hand-checked recordings list their own names (didjeridu, didgeridoo, yidaki).
-    const keys = snd.source === "Wikimedia Commons" ? [snd.label.toLowerCase(), `${snd.label.toLowerCase()}s`] : snd.names;
-    for (const k of keys) {
-      const ok = !GENERIC.has(k) && n.includes(` ${k} `);
-      if (ok && k.length > bestLen) { best = i; bestLen = k.length; }
-    }
-  });
-  return best;
-};
 
 /* ---------- countries ---------- */
 const WB = JSON.parse(readFileSync(join(LAB, "src/lib/countries.json"), "utf8"));
@@ -172,7 +138,7 @@ for (const r of RAWROWS) {
   objects.push({
     id: Number(r.id), name: (r.name || r.title || "").trim(), culture: (r.culture || "").trim(), iso, region: iso ? countryInfo(iso)?.region ?? null : null,
     year: y != null && Number.isFinite(y) ? y : null, family, sound: soundOf(r.cls, family), mats: matsOf(r.medium), medium: (r.medium || "").trim(),
-    named: !!(r.maker && r.maker.trim()), pd: r.pd === "True", img: IMAGES.get(Number(r.id)) ?? "", snd: /accessor/i.test(r.cls || "") || /\bbows?\b|glass harmonica/i.test(r.name || "") ? -1 : soundIndexOf(`${r.name || ""} ${r.title && r.title !== r.name ? `(${r.title})` : ""}`), crosby: /crosby brown/i.test(r.credit || ""), acc: Number(String(r.acc || "").slice(0, 4)) || null,
+    named: !!(r.maker && r.maker.trim()), pd: r.pd === "True", img: IMAGES.get(Number(r.id)) ?? "", crosby: /crosby brown/i.test(r.credit || ""), acc: Number(String(r.acc || "").slice(0, 4)) || null,
   });
 }
 const N = objects.length;
@@ -238,7 +204,7 @@ const FEATURED = [
 const byId = new Map(objects.map((o) => [o.id, o]));
 const featured = FEATURED.map(({ id, key }) => {
   const o = byId.get(id); check(o, `featured object ${id} missing`);
-  return { key, id, name: o.name, culture: o.culture, iso: o.iso, year: o.year, family: o.family, sound: o.sound, medium: o.medium, pd: o.pd, img: o.img, snd: o.snd, lat: o.iso ? countryInfo(o.iso)?.lat ?? null : null, lon: o.iso ? countryInfo(o.iso)?.lon ?? null : null };
+  return { key, id, name: o.name, culture: o.culture, iso: o.iso, year: o.year, family: o.family, sound: o.sound, medium: o.medium, pd: o.pd, img: o.img, lat: o.iso ? countryInfo(o.iso)?.lat ?? null : null, lon: o.iso ? countryInfo(o.iso)?.lon ?? null : null };
 });
 
 /* ---------- totals and checks ---------- */
@@ -251,7 +217,7 @@ const meta = {
   sounds: Object.fromEntries(SOUNDS.map((s) => [s, count(objects, (o) => o.family !== "unclassified" && o.sound === s)])),
   mats: Object.fromEntries(MATERIALS.map((m) => [m, count(objects, (o) => o.mats.includes(m))])),
   plantOnly: count(objects, (o) => o.mats.length && o.mats.every((m) => m === "wood" || m === "bamboo" || m === "gourd" || m === "fiber")),
-  unplacedNamed: count(unplaced, (o) => o.named), apiRecords, withImage: count(objects, (o) => o.img), withSound: count(objects, (o) => o.snd >= 0),
+  unplacedNamed: count(unplaced, (o) => o.named), apiRecords, withImage: count(objects, (o) => o.img),
 };
 check(RAWROWS.length === 5270, `the Met lists 5,270 objects in the department (API total on 2026-12-04); the CSV has ${RAWROWS.length}`);
 check(meta.crosby > 3000, "Crosby Brown share looks wrong");
@@ -259,16 +225,15 @@ console.log(`${N} instruments · ${isoList.length} countries · ${meta.withRegio
 console.log("named %", REGIONS.map((r) => { const x = regions.find((g) => g.key === r); return `${r.slice(0, 12)} ${Math.round(pct(x.named, x.n))}`; }).join(" · "));
 
 writeSnapshot(FOLDER, "day-017.json", { meta, families: FAMILIES, sounds: SOUNDS, materials: MATERIALS, regions, countries, eras, accYears, oldest, featured,
-  unplaced: { n: unplaced.length, named: meta.unplacedNamed },
-  recordings: SOUND_LIST.map(({ names, ...s }) => s) }, { digits: 2 });
+  unplaced: { n: unplaced.length, named: meta.unplacedNamed } }, { digits: 2 });
 
 /* ---------- every instrument, for the table (fetched on demand) ---------- */
 // [id, name, culture, iso3 | "", year | null, family index, sound index, materials bitmask, flags (1 named, 2 public domain, 4 Crosby Brown),
-//  image path after CRDImages/ | "", recording index in day-017.json recordings | -1]
+//  image path after CRDImages/ | ""]
 const OUT = join(LAB, "public/data/instruments");
 mkdirSync(OUT, { recursive: true });
 const compact = objects.map((o) => [o.id, o.name, o.culture, o.iso ?? "", o.year, FAMILIES.indexOf(o.family), SOUNDS.indexOf(o.sound),
-  o.mats.reduce((a, m) => a | (1 << MATERIALS.indexOf(m)), 0), (o.named ? 1 : 0) | (o.pd ? 2 : 0) | (o.crosby ? 4 : 0), o.img, o.snd]);
+  o.mats.reduce((a, m) => a | (1 << MATERIALS.indexOf(m)), 0), (o.named ? 1 : 0) | (o.pd ? 2 : 0) | (o.crosby ? 4 : 0), o.img]);
 const text = JSON.stringify(compact);
 writeFileSync(join(OUT, "objects.json"), text + "\n");
 console.log(`✓ public/data/instruments/objects.json · ${(text.length / 1024).toFixed(1)} KB`);

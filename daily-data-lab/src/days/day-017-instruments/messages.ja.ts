@@ -1,11 +1,5 @@
 // Day 017 strings in Japanese. Written by hand (the local model's Japanese draft was used only as a checklist).
 export const JA: Record<string, string> = {
-  recError: "この録音を置いているサーバーが現在応答していません。後でもう一度お試しください。",
-  recCredit: "録音：ウィキメディア・コモンズとインターネット・アーカイブ（パブリックドメイン、CC0、CC BY、CC BY-SA。作者とライセンスは各プレーヤーの下に表示）",
-  recTitle: "聴く：{t}（この資料ではなく、楽器の種類の録音）",
-  noRec: "この種類の楽器の公開録音は見つかりませんでした。",
-  simNote: "発音方法ごとの振る舞いを示すため、ブラウザ内で合成しています：弾いた弦は消えていき、弓で弾く弦は持続し、鐘は非整数倍音で響きます。これは録音ではなくシミュレーションです。実際の録音は楽器のカードにあります。",
-  simTitle: "シミュレーションを聴く",
   pickHint: "地球儀の国をタップまたはクリックすると、ここにその国の楽器が表示されます。",
   pickNote: "楽器 {n} 点：弦 {c}、管 {a}、体鳴 {i}、太鼓 {m}。製作者判明 {nm}。最古：{o}。多いもの：{t}。",
   noThumb: "写真なし",
@@ -116,9 +110,6 @@ export const JA: Record<string, string> = {
   reg_MiddleEastNorthAfricaAfghanistanPakistan: "中東・北アフリカ", reg_NorthAmerica: "北米", reg_SouthAsia: "南アジア", reg_SubSaharanAfrica: "サハラ以南アフリカ",
 };
 export const JA_R: Record<string, string> = {
-  useRec: "用途：楽器カードのプレーヤー",
-  limRec: "資料ではなく楽器の種類の録音。一般的な名称（フルート、太鼓、鐘）は対応付けない",
-  srcRec: "公開録音のある92種類の楽器を、名称で676点の資料に対応付け",
   title: "6つの研究課題",
   lead: "各回答には根拠の種類を示しています。データはひとつの美術館のコレクションを表すので、音楽と同じくらい収集のあり方を測っています。",
   q1: "ひとつの美術館のコレクションは世界の楽器を表しているか？",

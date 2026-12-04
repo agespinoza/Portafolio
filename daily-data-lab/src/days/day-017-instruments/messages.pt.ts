@@ -1,11 +1,5 @@
 // Day 017 strings in Brazilian Portuguese. First draft by the local model (small profile), reviewed and corrected by hand.
 export const PT: Record<string, string> = {
-  recError: "O servidor que hospeda esta gravação não está respondendo agora. Tente mais tarde.",
-  recCredit: "Gravações: Wikimedia Commons e Internet Archive (domínio público, CC0, CC BY, CC BY-SA; autor e licença sob cada player)",
-  recTitle: "Ouça: {t} (gravação do tipo de instrumento, não desta peça)",
-  noRec: "Não foi encontrada uma gravação aberta deste tipo de instrumento.",
-  simNote: "Sintetizado no seu navegador para mostrar como se comporta cada forma de produzir som: uma corda dedilhada se apaga, uma friccionada se sustenta, um sino soa com harmônicos inarmônicos. São simulações, não gravações; as gravações reais estão nas fichas dos instrumentos.",
-  simTitle: "Ouça uma simulação",
   pickHint: "Toque ou clique em um país do globo para ver aqui seus instrumentos.",
   pickNote: "{n} instrumentos: cordas {c}, sopro {a}, idiofones {i}, tambores {m}; fabricante conhecido em {nm}; o mais antigo: {o}; os mais comuns: {t}.",
   noThumb: "sem foto",
@@ -116,9 +110,6 @@ export const PT: Record<string, string> = {
   reg_MiddleEastNorthAfricaAfghanistanPakistan: "Oriente Médio e Norte da África", reg_NorthAmerica: "América do Norte", reg_SouthAsia: "Sul da Ásia", reg_SubSaharanAfrica: "África Subsaariana",
 };
 export const PT_R: Record<string, string> = {
-  useRec: "uso: players nas fichas dos instrumentos",
-  limRec: "é uma gravação do tipo, não da peça do museu; nomes genéricos (flauta, tambor, sino) não são ligados",
-  srcRec: "92 tipos de instrumento com uma gravação aberta, ligados a 676 peças pelo nome",
   title: "Seis perguntas de pesquisa",
   lead: "Cada resposta indica de onde vem. Os dados descrevem a coleção de um museu, então medem o colecionismo tanto quanto a música.",
   q1: "A coleção de um museu mostra os instrumentos do mundo?",

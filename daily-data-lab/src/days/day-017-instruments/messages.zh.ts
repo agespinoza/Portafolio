@@ -1,11 +1,5 @@
 // Day 017 strings in Simplified Chinese. Written by hand (the local model's draft was used only as a checklist).
 export const ZH: Record<string, string> = {
-  recError: "存放这段录音的服务器目前没有响应。请稍后再试。",
-  recCredit: "录音：维基共享资源和互联网档案馆（公有领域、CC0、CC BY、CC BY-SA；作者和许可显示在每个播放器下方）",
-  recTitle: "试听：{t}（乐器类型的录音，并非这件藏品）",
-  noRec: "没有找到这种乐器的开放录音。",
-  simNote: "在你的浏览器中合成，用来展示每种发声方式的特点：拨弦会逐渐消失，拉弦能持续，钟声带有非谐泛音。这些是模拟，不是录音；真实录音在乐器卡片中。",
-  simTitle: "听一段模拟",
   pickHint: "点按或点击地球仪上的国家，即可在此查看其乐器。",
   pickNote: "{n} 件乐器：弦乐 {c}、管乐 {a}、体鸣 {i}、鼓 {m}；{nm} 记有制作者；最古老：{o}；最常见：{t}。",
   noThumb: "无照片",
@@ -116,9 +110,6 @@ export const ZH: Record<string, string> = {
   reg_MiddleEastNorthAfricaAfghanistanPakistan: "中东和北非", reg_NorthAmerica: "北美", reg_SouthAsia: "南亚", reg_SubSaharanAfrica: "撒哈拉以南非洲",
 };
 export const ZH_R: Record<string, string> = {
-  useRec: "用途：乐器卡片中的播放器",
-  limRec: "录音属于乐器类型而非这件藏品；通用名称（笛、鼓、钟）不做对应",
-  srcRec: "92 种有开放录音的乐器类型，按名称对应到 676 件藏品",
   title: "六个研究问题",
   lead: "每个回答都标明了依据来源。数据描述的是一家博物馆的收藏，因此它衡量收藏行为，也衡量音乐本身。",
   q1: "一家博物馆的收藏能代表世界的乐器吗？",

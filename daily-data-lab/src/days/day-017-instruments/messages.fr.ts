@@ -1,11 +1,5 @@
 // Day 017 strings in French. First draft by the local model (small profile), reviewed and corrected by hand.
 export const FR: Record<string, string> = {
-  recError: "Le serveur qui héberge cet enregistrement ne répond pas pour le moment. Réessayez plus tard.",
-  recCredit: "Enregistrements : Wikimedia Commons et Internet Archive (domaine public, CC0, CC BY, CC BY-SA ; auteur et licence sous chaque lecteur)",
-  recTitle: "Écouter : {t} (enregistrement du type d'instrument, pas de cet objet)",
-  noRec: "Aucun enregistrement libre de ce type d'instrument n'a été trouvé.",
-  simNote: "Synthétisé dans votre navigateur pour montrer comment se comporte chaque mode de production du son : une corde pincée s'éteint, une corde frottée se maintient, une cloche sonne avec des partiels inharmoniques. Ce sont des simulations, pas des enregistrements ; les enregistrements réels sont dans les fiches des instruments.",
-  simTitle: "Écouter une simulation",
   pickHint: "Touchez ou cliquez sur un pays du globe pour voir ses instruments ici.",
   pickNote: "{n} instruments : cordes {c}, vents {a}, idiophones {i}, tambours {m} ; facteur nommé pour {nm} ; le plus ancien : {o} ; les plus courants : {t}.",
   noThumb: "pas de photo",
@@ -116,9 +110,6 @@ export const FR: Record<string, string> = {
   reg_MiddleEastNorthAfricaAfghanistanPakistan: "Moyen-Orient et Afrique du Nord", reg_NorthAmerica: "Amérique du Nord", reg_SouthAsia: "Asie du Sud", reg_SubSaharanAfrica: "Afrique subsaharienne",
 };
 export const FR_R: Record<string, string> = {
-  useRec: "usage : lecteurs dans les fiches des instruments",
-  limRec: "enregistrement du type, pas de l'objet du musée ; les noms génériques (flûte, tambour, cloche) ne sont pas reliés",
-  srcRec: "92 types d'instruments avec un enregistrement libre, reliés à 676 objets par leur nom",
   title: "Six questions de recherche",
   lead: "Chaque réponse indique sa provenance. Les données décrivent la collection d'un musée : elles mesurent la collecte autant que la musique.",
   q1: "La collection d'un musée montre-t-elle les instruments du monde ?",

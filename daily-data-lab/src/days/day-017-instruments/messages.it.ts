@@ -1,11 +1,5 @@
 // Day 017 strings in Italian. First draft by the local model (small profile), reviewed and corrected by hand.
 export const IT: Record<string, string> = {
-  recError: "Il server che ospita questa registrazione non risponde al momento. Riprova più tardi.",
-  recCredit: "Registrazioni: Wikimedia Commons e Internet Archive (pubblico dominio, CC0, CC BY, CC BY-SA; autore e licenza sotto ogni lettore)",
-  recTitle: "Ascolta: {t} (registrazione del tipo di strumento, non di questo oggetto)",
-  noRec: "Non è stata trovata una registrazione libera di questo tipo di strumento.",
-  simNote: "Sintetizzato nel tuo browser per mostrare come si comporta ogni modo di produrre il suono: una corda pizzicata si spegne, una ad arco si sostiene, una campana suona con parziali inarmoniche. Sono simulazioni, non registrazioni; le registrazioni reali sono nelle schede degli strumenti.",
-  simTitle: "Ascolta una simulazione",
   pickHint: "Tocca o clicca un paese sul globo per vedere qui i suoi strumenti.",
   pickNote: "{n} strumenti: corde {c}, fiati {a}, idiofoni {i}, tamburi {m}; costruttore noto per il {nm}; il più antico: {o}; i più comuni: {t}.",
   noThumb: "nessuna foto",
@@ -116,9 +110,6 @@ export const IT: Record<string, string> = {
   reg_MiddleEastNorthAfricaAfghanistanPakistan: "Medio Oriente e Nord Africa", reg_NorthAmerica: "Nord America", reg_SouthAsia: "Asia meridionale", reg_SubSaharanAfrica: "Africa subsahariana",
 };
 export const IT_R: Record<string, string> = {
-  useRec: "uso: lettori nelle schede degli strumenti",
-  limRec: "registrazione del tipo, non dell'oggetto del museo; i nomi generici (flauto, tamburo, campana) non sono collegati",
-  srcRec: "92 tipi di strumento con una registrazione libera, collegati a 676 oggetti per nome",
   title: "Sei domande di ricerca",
   lead: "Ogni risposta indica da dove viene. I dati descrivono la collezione di un museo, quindi misurano il collezionismo quanto la musica.",
   q1: "La collezione di un museo mostra gli strumenti del mondo?",
