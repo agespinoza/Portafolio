@@ -16,14 +16,14 @@ export interface Country {
   oldest: { id: number; name: string; year: number } | null; top: { name: string; n: number }[];
 }
 export interface Featured {
-  key: string; id: number; name: string; culture: string; iso: string | null; year: number | null; family: Family; sound: Sound; medium: string; pd: boolean;
+  key: string; id: number; name: string; culture: string; iso: string | null; year: number | null; family: Family; sound: Sound; medium: string; pd: boolean; img: string;
   lat: number | null; lon: number | null;
 }
 export interface Old { id: number; name: string; culture: string; iso: string | null; year: number; family: Family; mats: Material[] }
 interface Snapshot {
   capturedAt: string;
   meta: {
-    records: number; instruments: number; leftOut: number; placedCountry: number; placedCulture: number; unmatched: number; noPlace: number; withRegion: number; copies: number; centuryFixed: number; unknownYear: number;
+    records: number; instruments: number; leftOut: number; placedCountry: number; placedCulture: number; unmatched: number; noPlace: number; withRegion: number; apiRecords: number; withImage: number; copies: number; centuryFixed: number; unknownYear: number;
     countries: number; dated: number; bce: number; withMedium: number; named: number; pd: number; crosby: number; crosby1889: number; highlights: number;
     families: Record<Family, number>; sounds: Record<Sound, number>; mats: Record<Material, number>; plantOnly: number; unplacedNamed: number;
   };
@@ -61,25 +61,39 @@ export const MATERIAL_COLOR: Record<Material, string> = {
 };
 
 /** One instrument of public/data/instruments/objects.json. */
-export interface Instrument { id: number; name: string; culture: string; iso: string; year: number | null; family: Family; sound: Sound; mats: Material[]; named: boolean; pd: boolean; crosby: boolean }
-type Packed = [number, string, string, string, number | null, number, number, number, number];
+export interface Instrument { id: number; name: string; culture: string; iso: string; year: number | null; family: Family; sound: Sound; mats: Material[]; named: boolean; pd: boolean; crosby: boolean; img: string }
+type Packed = [number, string, string, string, number | null, number, number, number, number, string?];
 export async function loadInstruments(): Promise<Instrument[]> {
   const res = await fetch("data/instruments/objects.json");
   if (!res.ok) throw new Error(String(res.status));
   const rows = (await res.json()) as Packed[];
-  return rows.map(([id, name, culture, iso, year, f, s, m, flags]) => ({
+  return rows.map(([id, name, culture, iso, year, f, s, m, flags, img]) => ({
     id, name, culture, iso, year, family: FAMILIES[f], sound: SOUNDS[s], mats: MATERIALS.filter((_, i) => m & (1 << i)),
-    named: !!(flags & 1), pd: !!(flags & 2), crosby: !!(flags & 4),
+    named: !!(flags & 1), pd: !!(flags & 2), crosby: !!(flags & 4), img: img ?? "",
   }));
 }
 
 /** Live record from The Met Collection API (CORS open; called only when a reader asks for one object). */
 export interface MetObject { title: string; objectDate: string; culture: string; medium: string; dimensions: string; primaryImageSmall: string; isPublicDomain: boolean; objectURL: string; creditLine: string }
-export async function fetchMet(id: number, signal?: AbortSignal): Promise<MetObject> {
-  const res = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`, { signal });
+/** The met-cache microservice (services/met-cache, a Cloudflare Worker that caches The Met's API for a week).
+ *  The page asks it first and falls back to The Met directly if it fails. */
+export const MET_PROXY = "https://met-cache.daily-data-lab.workers.dev";
+async function getJson(url: string, signal?: AbortSignal): Promise<MetObject> {
+  const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(String(res.status));
   return res.json();
 }
+export async function fetchMet(id: number, signal?: AbortSignal): Promise<MetObject> {
+  const direct = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`;
+  if (!MET_PROXY) return getJson(direct, signal);
+  try { return await getJson(`${MET_PROXY}/object/${id}`, signal); } catch (e) {
+    if ((e as Error)?.name === "AbortError") throw e;
+    return getJson(direct, signal);
+  }
+}
+/** Image URL from a stored path (see scripts/day-017/build.mjs); size "mobile-large" (~15 KB) or "web-large" (~30 KB). */
+export const imageUrl = (path: string, size: "mobile-large" | "web-large" = "mobile-large") =>
+  `https://images.metmuseum.org/CRDImages/${path.replace("/web-large/", `/${size}/`)}`;
 export const metPage = (id: number) => `https://www.metmuseum.org/art/collection/search/${id}`;
 
 /** Small photo URL of one instrument (The Met's "mobile-large" size, about 15 KB), or null when it has no public-domain
@@ -93,7 +107,8 @@ function limited<T>(task: () => Promise<T>): Promise<T> {
     if (active < 4) run(); else waiting.push(run);
   });
 }
-export function thumbOf(id: number): Promise<string | null> {
+export function thumbOf(id: number, img = ""): Promise<string | null> {
+  if (img) return Promise.resolve(imageUrl(img)); // downloaded ahead of time: no API call at all
   if (!THUMBS.has(id)) {
     THUMBS.set(id, limited(() => fetchMet(id)).then(
       (o) => (o.isPublicDomain && o.primaryImageSmall ? o.primaryImageSmall.replace("/web-large/", "/mobile-large/") : null),

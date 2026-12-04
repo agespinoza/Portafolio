@@ -1,0 +1,5 @@
+# Cloudflare Workers configuration for met-cache (free plan is enough). Deploy steps in README.md.
+name = "met-cache"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

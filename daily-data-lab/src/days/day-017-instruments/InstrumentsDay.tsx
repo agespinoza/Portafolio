@@ -170,7 +170,7 @@ export default function InstrumentsDay() {
   ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const instColumns = useMemo<Column<Instrument>[]>(() => [
-    { key: "photo", label: tr(language, "colPhoto", "Photo"), sortable: false, render: (o) => <MetThumb id={o.id} pd={o.pd} language={language} /> },
+    { key: "photo", label: tr(language, "colPhoto", "Photo"), sortable: false, render: (o) => <MetThumb id={o.id} pd={o.pd} img={o.img} language={language} /> },
     { key: "name", label: tr(language, "colName", "Instrument"), value: (o) => o.name, header: true },
     { key: "culture", label: tr(language, "colCulture", "Culture"), value: (o) => o.culture || "—" },
     { key: "country", label: tr(language, "colCountry", "Country or area"), value: (o) => (o.iso ? cName(o.iso) : "—") },
@@ -407,14 +407,14 @@ function MetCard({ id, language, note, title }: { id: number; language: string; 
 }
 
 /** A small photo for a table row, fetched only when the row is shown and only when The Met publishes it. */
-function MetThumb({ id, pd, language }: { id: number; pd: boolean; language: string }) {
+function MetThumb({ id, pd, img, language }: { id: number; pd: boolean; img: string; language: string }) {
   const [src, setSrc] = useState<string | null | undefined>(pd ? undefined : null);
   useEffect(() => {
     if (!pd) return;
     let live = true;
-    thumbOf(id).then((u) => { if (live) setSrc(u); });
+    thumbOf(id, img).then((u) => { if (live) setSrc(u); });
     return () => { live = false; };
-  }, [id, pd]);
+  }, [id, pd, img]);
   return (
     <span className="mi-thumb">
       {src ? <img src={src} alt="" loading="lazy" /> : <span>{src === undefined ? "…" : tr(language, "noThumb", "no photo")}</span>}

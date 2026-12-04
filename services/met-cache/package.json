@@ -1,0 +1,13 @@
+{
+  "name": "met-cache",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Caching proxy in front of The Met Collection API for the Daily Data Lab.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "dev": "npx wrangler@4.162.0 dev",
+    "deploy": "npx wrangler@4.162.0 deploy"
+  }
+}

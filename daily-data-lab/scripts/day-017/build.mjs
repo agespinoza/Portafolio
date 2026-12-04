@@ -23,6 +23,23 @@ if (!existsSync(JSONL)) {
 const RAWROWS = JSON.parse(readFileSync(JSONL, "utf8"));
 check(RAWROWS.length > 5000, `expected over 5,000 instruments, got ${RAWROWS.length}`);
 
+/* ---------- image paths from the Collection API records (scripts/day-017/harvest-met.mjs), when downloaded ---------- */
+// Stored as the part after https://images.metmuseum.org/CRDImages/ (e.g. "mi/web-large/130410.jpg"); the page swaps the
+// size folder (web-large → mobile-large for thumbnails). Only public-domain images exist in the API.
+const API_JSONL = join(RAW, "met-api.jsonl");
+const IMG_BASE = "https://images.metmuseum.org/CRDImages/";
+const IMAGES = new Map();
+let apiRecords = 0;
+if (existsSync(API_JSONL)) {
+  for (const line of readFileSync(API_JSONL, "utf8").split("\n")) {
+    if (!line) continue;
+    const r = JSON.parse(line);
+    if (r.missing) continue;
+    apiRecords++;
+    if (r.isPublicDomain && r.primaryImageSmall?.startsWith(IMG_BASE)) IMAGES.set(Number(r.objectID), r.primaryImageSmall.slice(IMG_BASE.length));
+  }
+}
+
 /* ---------- countries ---------- */
 const WB = JSON.parse(readFileSync(join(LAB, "src/lib/countries.json"), "utf8"));
 const WB_BY = new Map(WB.map((c) => [c.iso3, c]));
@@ -121,7 +138,7 @@ for (const r of RAWROWS) {
   objects.push({
     id: Number(r.id), name: (r.name || r.title || "").trim(), culture: (r.culture || "").trim(), iso, region: iso ? countryInfo(iso)?.region ?? null : null,
     year: y != null && Number.isFinite(y) ? y : null, family, sound: soundOf(r.cls, family), mats: matsOf(r.medium), medium: (r.medium || "").trim(),
-    named: !!(r.maker && r.maker.trim()), pd: r.pd === "True", crosby: /crosby brown/i.test(r.credit || ""), acc: Number(String(r.acc || "").slice(0, 4)) || null,
+    named: !!(r.maker && r.maker.trim()), pd: r.pd === "True", img: IMAGES.get(Number(r.id)) ?? "", crosby: /crosby brown/i.test(r.credit || ""), acc: Number(String(r.acc || "").slice(0, 4)) || null,
   });
 }
 const N = objects.length;
@@ -187,7 +204,7 @@ const FEATURED = [
 const byId = new Map(objects.map((o) => [o.id, o]));
 const featured = FEATURED.map(({ id, key }) => {
   const o = byId.get(id); check(o, `featured object ${id} missing`);
-  return { key, id, name: o.name, culture: o.culture, iso: o.iso, year: o.year, family: o.family, sound: o.sound, medium: o.medium, pd: o.pd, lat: o.iso ? countryInfo(o.iso)?.lat ?? null : null, lon: o.iso ? countryInfo(o.iso)?.lon ?? null : null };
+  return { key, id, name: o.name, culture: o.culture, iso: o.iso, year: o.year, family: o.family, sound: o.sound, medium: o.medium, pd: o.pd, img: o.img, lat: o.iso ? countryInfo(o.iso)?.lat ?? null : null, lon: o.iso ? countryInfo(o.iso)?.lon ?? null : null };
 });
 
 /* ---------- totals and checks ---------- */
@@ -200,7 +217,7 @@ const meta = {
   sounds: Object.fromEntries(SOUNDS.map((s) => [s, count(objects, (o) => o.family !== "unclassified" && o.sound === s)])),
   mats: Object.fromEntries(MATERIALS.map((m) => [m, count(objects, (o) => o.mats.includes(m))])),
   plantOnly: count(objects, (o) => o.mats.length && o.mats.every((m) => m === "wood" || m === "bamboo" || m === "gourd" || m === "fiber")),
-  unplacedNamed: count(unplaced, (o) => o.named),
+  unplacedNamed: count(unplaced, (o) => o.named), apiRecords, withImage: count(objects, (o) => o.img),
 };
 check(RAWROWS.length === 5270, `the Met lists 5,270 objects in the department (API total on 2026-12-04); the CSV has ${RAWROWS.length}`);
 check(meta.crosby > 3000, "Crosby Brown share looks wrong");
@@ -211,11 +228,12 @@ writeSnapshot(FOLDER, "day-017.json", { meta, families: FAMILIES, sounds: SOUNDS
   unplaced: { n: unplaced.length, named: meta.unplacedNamed } }, { digits: 2 });
 
 /* ---------- every instrument, for the table (fetched on demand) ---------- */
-// [id, name, culture, iso3 | "", year | null, family index, sound index, materials bitmask, flags (1 named, 2 public domain, 4 Crosby Brown)]
+// [id, name, culture, iso3 | "", year | null, family index, sound index, materials bitmask, flags (1 named, 2 public domain, 4 Crosby Brown),
+//  image path after CRDImages/ | ""]
 const OUT = join(LAB, "public/data/instruments");
 mkdirSync(OUT, { recursive: true });
 const compact = objects.map((o) => [o.id, o.name, o.culture, o.iso ?? "", o.year, FAMILIES.indexOf(o.family), SOUNDS.indexOf(o.sound),
-  o.mats.reduce((a, m) => a | (1 << MATERIALS.indexOf(m)), 0), (o.named ? 1 : 0) | (o.pd ? 2 : 0) | (o.crosby ? 4 : 0)]);
+  o.mats.reduce((a, m) => a | (1 << MATERIALS.indexOf(m)), 0), (o.named ? 1 : 0) | (o.pd ? 2 : 0) | (o.crosby ? 4 : 0), o.img]);
 const text = JSON.stringify(compact);
 writeFileSync(join(OUT, "objects.json"), text + "\n");
 console.log(`✓ public/data/instruments/objects.json · ${(text.length / 1024).toFixed(1)} KB`);
