@@ -1,6 +1,6 @@
 # Continuous Learning
 
-Since 2019 I have completed **873 LinkedIn Learning items** — 856 courses and 17 learning paths. This record complements my professional experience: most of the training maps directly to the skills demonstrated in my [portfolio projects](ROADMAP.md), with the strongest focus on AI, data, and leadership.
+Since 2019 I have completed **875 LinkedIn Learning items** — 858 courses and 17 learning paths. This record complements my professional experience: most of the training maps directly to the skills demonstrated in my [portfolio projects](ROADMAP.md), with the strongest focus on AI, data, and leadership.
 
 The professional course list is available as a [CSV file](learning/linkedin-learning-completed.csv) and on the [portfolio website](https://agespinoza.github.io/Portafolio/#learning).
 
@@ -8,7 +8,7 @@ The professional course list is available as a [CSV file](learning/linkedin-lear
 
 | Skill area | Completed | Related projects |
 | --- | ---: | --- |
-| AI & Generative AI | 123 | [Inspection Duration Model Pipeline](projects/16-inspection-model-mlops/) |
+| AI & Generative AI | 125 | [Inspection Duration Model Pipeline](projects/16-inspection-model-mlops/) |
 | Machine Learning & Data Science | 39 | [Inspection Duration Model Pipeline](projects/16-inspection-model-mlops/), [Inspection Duration Analysis in R](projects/06-inspection-statistics-r/) |
 | Data Engineering & Databases | 34 | [Trajectory Data Preparation](projects/01-trajectory-etl/), [Inspection SQL Performance](projects/03-inspection-sql-performance/), [Inspection Warehouse Migration](projects/04-inspection-warehouse-migration/) |
 | Analytics, BI & Visualization | 53 | [Inspection Trends in Power BI](projects/05-inspection-power-bi/), [Inspection Duration Analysis in R](projects/06-inspection-statistics-r/), [Satellite Operations Console](projects/02-trajectory-visualization/), [Excel Data Cleaning Lesson](projects/15-excel-data-cleaning-lesson/) |
@@ -28,7 +28,7 @@ The professional course list is available as a [CSV file](learning/linkedin-lear
 
 | Year | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Completed | 17 | 23 | 4 | 7 | 22 | 484 | 161 | 155 |
+| Completed | 17 | 23 | 4 | 7 | 22 | 484 | 161 | 157 |
 
 ## Featured training by skill
 
@@ -182,8 +182,10 @@ Applied in: [Excel Data Cleaning Lesson](projects/15-excel-data-cleaning-lesson/
 Expand a skill area to see every completed item, newest first. Personal-development areas are included in the totals above, but their titles are not listed.
 
 <details>
-<summary><strong>AI & Generative AI</strong> (123)</summary>
+<summary><strong>AI & Generative AI</strong> (125)</summary>
 
+- How to Boost Your Productivity with AI Tools — 2026-12-02
+- Vibe Coding from Scratch: A Beginner's Guide to Building and Shipping an App with AI — 2026-11-30
 - Agentic AI: Build Your First Agentic AI System — 2026-11-18
 - How to Be an Agent Boss: Leading AI Agents at Work — 2026-11-16
 - Boost Your Problem-Solving Skills with Generative AI — 2026-11-06

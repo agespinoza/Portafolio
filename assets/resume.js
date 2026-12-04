@@ -54,7 +54,7 @@ function render() {
   document.getElementById("meta-description").content = L.description;
   document.getElementById("back-link").textContent = L.back;
 
-  const count = window.LEARNING_DATA ? window.LEARNING_DATA.courses.length : 873;
+  const count = window.LEARNING_DATA ? window.LEARNING_DATA.courses.length : 875;
   const external = (href, label) => el("a", { href, rel: "noopener", class: "cv__link" }, label, el("span", { "aria-hidden": "true" }, " ↗"));
   const printButton = el("button", { type: "button", class: "btn btn--small cv__print", title: L.pdfHint }, L.pdf);
   printButton.addEventListener("click", () => window.print());

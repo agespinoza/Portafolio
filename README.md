@@ -19,11 +19,11 @@ The [project roadmap](ROADMAP.md) links all 19 demonstrations and explains how t
 
 ## Continuous learning
 
-Since 2019 I have completed 873 LinkedIn Learning courses and learning paths, with the strongest focus on AI, data, and leadership. The [learning record](LEARNING.md) groups them by skill area and links each area to the projects where I applied it. The professional course list is also available as a [CSV file](learning/linkedin-learning-completed.csv).
+Since 2019 I have completed 875 LinkedIn Learning courses and learning paths, with the strongest focus on AI, data, and leadership. The [learning record](LEARNING.md) groups them by skill area and links each area to the projects where I applied it. The professional course list is also available as a [CSV file](learning/linkedin-learning-completed.csv).
 
 | Skill area | Completed |
 | --- | ---: |
-| AI & Generative AI | 123 |
+| AI & Generative AI | 125 |
 | Machine Learning & Data Science | 39 |
 | Data Engineering & Databases | 34 |
 | Analytics, BI & Visualization | 53 |
