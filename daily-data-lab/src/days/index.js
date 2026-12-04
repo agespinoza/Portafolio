@@ -14,6 +14,7 @@ import ScriptsDay from "./day-013-scripts/ScriptsDay.tsx";
 import SubmarineCablesDay from "./day-014-submarine-cables/SubmarineCablesDay.tsx";
 import WaterFootprintDay from "./day-015-water-footprint/WaterFootprintDay.tsx";
 import MeteoritesDay from "./day-016-meteorites/MeteoritesDay.tsx";
+import InstrumentsDay from "./day-017-instruments/InstrumentsDay.tsx";
 import { DAILY_DATA_LAB_DAYS } from "../../../assets/daily-data-lab-days.js";
 
 const COMPONENTS = {
@@ -33,12 +34,13 @@ const COMPONENTS = {
   "submarine-cables": SubmarineCablesDay,
   "water-footprint": WaterFootprintDay,
   meteorites: MeteoritesDay,
+  instruments: InstrumentsDay,
 };
 
 // Days that highlight the visitor's country (kit/home: highlightSet, useHome, homeName). Only these show the
 // "Your country" picker; a study about one place (Day 001, US–Mexico border crossings) or with no countries has none.
 // npm run check:days fails when this list and the day's code disagree.
-export const USES_HOME = new Set([6, 8, 9, 10, 11, 13, 14, 15, 16]);
+export const USES_HOME = new Set([6, 8, 9, 10, 11, 13, 14, 15, 16, 17]);
 
 export const DAYS = DAILY_DATA_LAB_DAYS.map((day) => ({
   ...day,

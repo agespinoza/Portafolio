@@ -453,6 +453,12 @@ export const MESSAGES = {
         topic: "Ciencias planetarias",
         previewAlt: "Vista previa: mapa mundial de puntos con los meteoritos recuperados en celdas de 2 grados, la Antártida en verde azulado y los desiertos cálidos en cobre, junto a tres cifras: 67% encontrados en la Antártida, 25% en desiertos cálidos y 5.9 caídas presenciadas al año.",
       },
+      instruments: {
+        title: "¿De dónde vienen los instrumentos musicales del mundo y de qué están hechos?",
+        summary: "5,009 instrumentos de 118 países en la colección del Met, el 64% de una sola donación de 1889 y el 67% hechos en el siglo XIX. Los materiales siguen al entorno: bambú en el 27% de los instrumentos de Asia Oriental y el Pacífico frente al 2% de los europeos, barro en el 53% de los latinoamericanos, piel en el 42% de los de Medio Oriente y Norte de África. El fabricante se conoce en el 44% de los instrumentos occidentales y en el 6% del resto. El didyeridú, la kora, el shamisen y el charango se cargan en vivo desde el Met, con tu país resaltado.",
+        topic: "Música",
+        previewAlt: "Vista previa: barras con el porcentaje de instrumentos que mencionan bambú, barro o piel en cada región del mundo, junto a tres cifras: 5,009 instrumentos, 64% de una donación de 1889 y fabricante conocido en el 44% de los instrumentos occidentales frente al 6% del resto.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -908,6 +914,12 @@ export const MESSAGES = {
         summary: "知られている隕石は45,641個。67%は南極の氷の上で、25%は暑い砂漠で拾われ、落下を見た人はいません。目撃された落下は1,107個だけで、1950年以降は年に約5.9個。鉄隕石は数では2.3%ですが、記録された質量の85%を占めます。メキシコのアジェンデとアリゾナのキャニオン・ディアブロを例に、あなたの国も強調表示。",
         topic: "惑星科学",
         previewAlt: "プレビュー：2度のセルごとに回収された隕石を示す世界の点地図（南極は青緑、暑い砂漠は銅色）と3つの数字：南極で67%、暑い砂漠で25%、目撃された落下は年5.9個。",
+      },
+      instruments: {
+        title: "世界の楽器はどこから来て、何でできているのか？",
+        summary: "メトロポリタン美術館の118の国と地域の楽器5,009点。64%は1889年の一つの寄贈によるもので、67%は1800年代の製作。素材は土地に従います：竹は東アジア・太平洋の楽器の27%（ヨーロッパは2%）、粘土はラテンアメリカの53%、皮は中東・北アフリカの42%。製作者の名前が残るのは西洋の楽器の44%、それ以外は6%。ディジュリドゥ、コラ、三味線、チャランゴをメトから直接読み込み、あなたの国も強調表示。",
+        topic: "音楽",
+        previewAlt: "プレビュー：世界の各地域で竹・粘土・皮を含む楽器の割合を示す棒グラフと3つの数字：楽器5,009点、64%が1889年の寄贈、製作者が分かるのは西洋の楽器の44%に対しそれ以外は6%。",
       },
     },
     lab: {
@@ -1365,6 +1377,12 @@ export const MESSAGES = {
         topic: "Scienze planetarie",
         previewAlt: "Anteprima: mappa mondiale a punti delle meteoriti recuperate in celle di 2 gradi, l'Antartide in verde acqua e i deserti caldi in rame, accanto a tre numeri: 67% trovate in Antartide, 25% nei deserti caldi e 5,9 cadute osservate l'anno.",
       },
+      instruments: {
+        title: "Da dove vengono gli strumenti musicali del mondo, e di cosa sono fatti?",
+        summary: "5.009 strumenti da 118 paesi nella collezione del Met, il 64% da un'unica donazione del 1889 e il 67% costruiti nell'Ottocento. I materiali seguono il territorio: bambù nel 27% degli strumenti dell'Asia orientale e del Pacifico contro il 2% di quelli europei, argilla nel 53% di quelli latinoamericani, pelle nel 42% di quelli del Medio Oriente e del Nord Africa. Il costruttore è noto per il 44% degli strumenti occidentali e per il 6% degli altri. Didgeridoo, kora, shamisen e charango si caricano dal vivo dal Met, con il tuo paese evidenziato.",
+        topic: "Musica",
+        previewAlt: "Anteprima: barre con la quota di strumenti che citano bambù, argilla o pelle in ogni regione del mondo, accanto a tre numeri: 5.009 strumenti, il 64% da una donazione del 1889 e un costruttore noto per il 44% degli strumenti occidentali contro il 6% degli altri.",
+      },
     },
     lab: {
       brand: "Daily Data Lab",
@@ -1820,6 +1838,12 @@ export const MESSAGES = {
         summary: "45 641 météorites connues : 67 % ont été ramassées sur la glace antarctique et 25 % dans les déserts chauds, sans que personne ne les voie tomber. Seules 1 107 sont des chutes observées, environ 5,9 par an depuis 1950, et les météorites de fer sont 2,3 % du total mais 85 % de la masse enregistrée. Allende (Mexique) et Canyon Diablo (Arizona) en exemples, avec votre pays mis en avant.",
         topic: "Sciences planétaires",
         previewAlt: "Aperçu : carte mondiale en points des météorites récupérées par cellules de 2 degrés, l'Antarctique en bleu-vert et les déserts chauds en cuivre, à côté de trois chiffres : 67 % trouvées en Antarctique, 25 % dans les déserts chauds et 5,9 chutes observées par an.",
+      },
+      instruments: {
+        title: "D'où viennent les instruments de musique du monde, et de quoi sont-ils faits ?",
+        summary: "5 009 instruments de 118 pays dans la collection du Met, dont 64 % issus d'un seul don de 1889 et 67 % fabriqués au XIXe siècle. Les matériaux suivent le territoire : bambou dans 27 % des instruments d'Asie de l'Est et du Pacifique contre 2 % des européens, argile dans 53 % des latino-américains, peau dans 42 % de ceux du Moyen-Orient et d'Afrique du Nord. Le facteur est nommé pour 44 % des instruments occidentaux et 6 % des autres. Didjeridoo, kora, shamisen et charango se chargent en direct depuis le Met, avec votre pays mis en évidence.",
+        topic: "Musique",
+        previewAlt: "Aperçu : barres de la part des instruments citant le bambou, l'argile ou la peau dans chaque région du monde, à côté de trois chiffres : 5 009 instruments, 64 % issus d'un don de 1889 et un facteur nommé pour 44 % des instruments occidentaux contre 6 % des autres.",
       },
     },
     lab: {

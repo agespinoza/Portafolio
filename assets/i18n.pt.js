@@ -505,6 +505,12 @@ export const PT = {
       "summary": "45.641 meteoritos conhecidos: 67% foram recolhidos no gelo antártico e 25% em desertos quentes, sem que ninguém os visse cair. Só 1.107 são quedas testemunhadas, cerca de 5,9 por ano desde 1950, e os meteoritos de ferro são 2,3% do total, mas 85% da massa registrada. Allende (México) e Canyon Diablo (Arizona) como exemplos, com o seu país em destaque.",
       "topic": "Ciências planetárias",
       "previewAlt": "Prévia: mapa-múndi de pontos com os meteoritos recuperados em células de 2 graus, a Antártida em verde-azulado e os desertos quentes em cobre, ao lado de três números: 67% encontrados na Antártida, 25% em desertos quentes e 5,9 quedas testemunhadas por ano."
+    },
+    "instruments": {
+      "title": "De onde vêm os instrumentos musicais do mundo, e do que são feitos?",
+      "summary": "5.009 instrumentos de 118 países na coleção do Met, 64% deles de uma única doação de 1889 e 67% feitos no século XIX. Os materiais seguem o ambiente: bambu em 27% dos instrumentos do Leste Asiático e Pacífico contra 2% dos europeus, barro em 53% dos latino-americanos, pele em 42% dos do Oriente Médio e Norte da África. O fabricante é conhecido em 44% dos instrumentos ocidentais e em 6% dos demais. Didjeridu, kora, shamisen e charango carregam ao vivo do Met, com o seu país em destaque.",
+      "topic": "Música",
+      "previewAlt": "Prévia: barras com a parcela de instrumentos que citam bambu, barro ou pele em cada região do mundo, ao lado de três números: 5.009 instrumentos, 64% de uma doação de 1889 e fabricante conhecido em 44% dos instrumentos ocidentais contra 6% dos demais."
     }
   },
   "lab": {

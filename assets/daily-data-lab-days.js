@@ -220,4 +220,18 @@ export const DAILY_DATA_LAB_DAYS = [
     previewLight: "assets/img/lab-day-016-light.svg",
     previewAlt: "Preview: a world dot map of meteorite recoveries in 2-degree cells, Antarctica in teal and hot deserts in copper, next to three numbers: 67% found in Antarctica, 25% in hot deserts and 5.9 witnessed falls a year.",
   },
+  {
+    day: 17,
+    slug: "instruments",
+    date: "2026-12-04",
+    title: "Where do the world's musical instruments come from, and what are they made of?",
+    summary:
+      "5,009 instruments from 118 countries in The Met's collection, 64% of them from a single 1889 gift and 67% made in the 1800s. Materials follow the land: bamboo in 27% of East Asian and Pacific instruments against 2% of European ones, clay in 53% of Latin American ones, skin in 42% of those from the Middle East and North Africa. The maker is named for 44% of Western instruments and 6% of the rest. Didjeridu, kora, shamisen and charango load live from The Met, with your country highlighted.",
+    topic: "Music",
+    tags: ["React", "TypeScript", "3-D globe", "DuckDB", "The Met API", "World Bank"],
+    source: "The Metropolitan Museum of Art Open Access (CC0) and Collection API, Natural Earth, World Bank",
+    preview: "assets/img/lab-day-017.svg",
+    previewLight: "assets/img/lab-day-017-light.svg",
+    previewAlt: "Preview: bars of the share of instruments naming bamboo, clay or skin in each world region, next to three numbers: 5,009 instruments, 64% from one 1889 gift and a named maker for 44% of Western instruments against 6% of the rest.",
+  },
 ];

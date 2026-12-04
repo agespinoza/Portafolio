@@ -5,8 +5,17 @@
   <link href="https://agespinoza.github.io/Portafolio/lab/"/>
   <link rel="self" type="application/atom+xml" href="https://agespinoza.github.io/Portafolio/lab/feed.xml"/>
   <id>https://agespinoza.github.io/Portafolio/lab/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Alicia Espinoza</name></author>
+  <entry>
+    <title>Day 017: Where do the world&#39;s musical instruments come from, and what are they made of?</title>
+    <link href="https://agespinoza.github.io/Portafolio/lab/studies/instruments.html"/>
+    <id>https://agespinoza.github.io/Portafolio/lab/studies/instruments.html</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <category term="Music"/>
+    <summary>5,009 instruments from 118 countries in The Met&#39;s collection, 64% of them from a single 1889 gift and 67% made in the 1800s. Materials follow the land: bamboo in 27% of East Asian and Pacific instruments against 2% of European ones, clay in 53% of Latin American ones, skin in 42% of those from the Middle East and North Africa. The maker is named for 44% of Western instruments and 6% of the rest. Didjeridu, kora, shamisen and charango load live from The Met, with your country highlighted.</summary>
+  </entry>
   <entry>
     <title>Day 016: Where do meteorites fall, and where are they found?</title>
     <link href="https://agespinoza.github.io/Portafolio/lab/studies/meteorites.html"/>

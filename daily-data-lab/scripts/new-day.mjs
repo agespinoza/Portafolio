@@ -324,7 +324,10 @@ let index = readFileSync(INDEX, "utf8");
 const imports = [...index.matchAll(/^import .*from "\.\/day-[^"]+";$/gm)];
 const lastImport = imports[imports.length - 1];
 index = index.slice(0, lastImport.index + lastImport[0].length) + `\nimport ${Comp} from "./${folder}/${Comp}.tsx";` + index.slice(lastImport.index + lastImport[0].length);
-index = index.replace(/\n};\n\nexport const DAYS/, `\n  ${/^[a-z]+$/.test(slug) ? slug : `"${slug}"`}: ${Comp},\n};\n\nexport const DAYS`);
+// Add the component at the end of the COMPONENTS map (the map may be followed by other declarations such as USES_HOME).
+const before = index;
+index = index.replace(/(const COMPONENTS = \{[\s\S]*?)\n\};/, `$1\n  ${/^[a-z]+$/.test(slug) ? slug : `"${slug}"`}: ${Comp},\n};`);
+if (index === before) { console.error("✗ could not find the COMPONENTS map in src/days/index.js"); process.exit(1); }
 writeFileSync(INDEX, index);
 console.log("  ~ src/days/index.js");
 

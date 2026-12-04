@@ -20,12 +20,14 @@ One small, interactive data visualization a day, each on a different everyday to
 | 014 | Infrastructure | [How are the world's countries connected by submarine cables, and what breaks them?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/14) | [TeleGeography](https://resources.telegeography.com/submarine-cables-over-time-through-the-years) (published totals only), [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass (ODbL), [World Bank](https://data.worldbank.org/indicator/IT.NET.USER.ZS) (CC BY 4.0), [Natural Earth](https://github.com/nvkelso/natural-earth-vector), [Wikidata](https://www.wikidata.org/) (CC0), [Carter et al. 2009](https://digitallibrary.un.org/record/681380) |
 | 015 | Water | [How much water is hidden in what we eat and wear, and how much does each country consume?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/15) | Mekonnen & Hoekstra on [4TU.ResearchData](https://doi.org/10.4121/uuid:dc22b665-8c86-4ab4-b3ed-d4eb084b4c6e) (Reports 47, 48, 50; attribution, non-commercial), [World Bank WDI](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) (CC BY 4.0) |
 | 016 | Planetary science | [Where do meteorites fall, and where are they found?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/16) | [NASA Meteorite Landings](https://data.nasa.gov/dataset/meteorite-landings) (The Meteoritical Society; public access, license not specified), [Natural Earth](https://www.naturalearthdata.com/) (public domain), [World Bank WDI](https://data.worldbank.org/indicator/AG.LND.TOTL.K2) (CC BY 4.0) |
+| 017 | Music | [Where do the world's musical instruments come from, and what are they made of?](https://agespinoza.github.io/Portafolio/lab/index.html#/day/17) | [The Met Open Access](https://github.com/metmuseum/openaccess) (CC0) and [Collection API](https://metmuseum.github.io/), [Natural Earth](https://www.naturalearthdata.com/) (public domain), [World Bank](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519) regions (CC BY 4.0) |
 
 ## Adding a day quickly
 
 ```sh
 npm run new-day -- --slug salt-flats --title "Where are the world's salt flats?" --topic Geology --map
 npm run day -- 16    # scripts/day-016/build.mjs (data) + preview.mjs (preview images)
+npm run day -- 17    # scripts/day-017/build.mjs (DuckDB over The Met's CSV) + preview.mjs
 npm run check:refs -- --day 16   # every DOI against Crossref / doi.org
 npm run check:days   # what is left: TODOs, missing translations, Spanish decimal commas, previews
 npm run build        # runs check:days and the library tests first; a new day with anything left is not published
@@ -373,6 +375,31 @@ Every valid meteorite in NASA's Meteorite Landings table (45,641, from The Meteo
 - Pair fragments of the same fall to stop inflating Antarctic and desert counts.
 - A climate-based desert mask instead of the country-level proxy.
 - CNEOS fireballs (NASA/JPL, US government sensors) to measure entry frequency without observer bias. On hold: the data.nasa.gov record says "License not specified" and the JPL use policy covers images only, not data (checked 2026-12-03).
+
+## Day 017: Where do the world's musical instruments come from, and what are they made of?
+
+Every instrument in The Metropolitan Museum of Art's Department of Musical Instruments (5,009 of 5,270 objects; accessories, models and prints left out), placed in 118 countries and areas and in World Bank regions, sorted into Hornbostel–Sachs families and ways of making sound, with materials read from the medium text, dates, named makers and acquisition years. Mode: FULL (Friday). Brief and data model in Spanish: [`src/days/day-017-instruments/SPEC.md`](src/days/day-017-instruments/SPEC.md).
+
+- **Data pipeline (`scripts/day-017/`):** `build.mjs` downloads The Met's Open Access CSV once (341 MB, cached in `raw/day-017-instruments/`), filters the department with DuckDB, maps country strings to ISO3 (68 aliases drafted by the local model and checked by hand; the culture field fills some gaps), and writes `data/day-017-instruments/day-017.json` (≈ 42 KB, bundled) and `public/data/instruments/objects.json` (≈ 280 KB, every instrument, fetched when the page opens). The Met's API blocks bulk downloads after about 90 requests, so the page calls it only for the one record a reader picks. Rebuild with `npm run day -- 17`.
+- **Finding:** 64% of the instruments come from the Crosby Brown gift (mostly 1889) and 67% date from the 1800s. Materials follow the land: bamboo, cane or reed in 27% of East Asian and Pacific entries against 2% of European ones, clay in 53% of Latin American ones, skin or gut in 42% of Middle Eastern and North African ones and 37% of Sub-Saharan ones against 12% in Europe. Idiophones and drums are 60% of Sub-Saharan instruments and 20% of European ones. A maker is named for 44% of instruments from Europe and North America and 6% of the rest.
+- **Brief deviations:** the brief asked for Recharts and DuckDB-WASM; the lab draws hand-built SVG, and 5,009 rows filter instantly in plain JavaScript, so DuckDB runs in the build instead of the browser. Ceremonial use and acoustic measurements are not in the catalogue; they come from the literature (Mehr et al. 2019, Savage et al. 2015, Tarnopolsky et al. 2005).
+- **Local model delegation:** the local Ollama model (small profile) drafted the 68 country aliases (64 right, four corrected by hand) and first drafts of the six translations, which were reviewed and corrected by hand. Two DOIs recalled from memory were wrong and were replaced by the ones Crossref returns.
+
+### Sprint 1
+
+- [x] Instrument data pipeline: Met Open Access CSV + DuckDB → day-017.json and objects.json (#60)
+- [x] Dashboard: region and family filters, 8 KPIs, 3-D country globe, 10 charts, two tables (#61)
+
+### Sprint 2
+
+- [x] Live Met Collection API: featured instruments and table rows with public-domain photos (#62)
+- [x] Research blocks, 7 languages, previews, cross-day insight (#63)
+
+### Follow-up ideas
+
+- Compare with other open instrument collections (MIMO, the Smithsonian) to separate one museum's taste from the world's instruments.
+- An acoustic layer (pitch range, loudness) from an open acoustics dataset; the catalogue has none.
+- Forest and climate data to test the materials hypothesis country by country.
 
 ## Languages and publication calendar
 

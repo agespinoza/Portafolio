@@ -1526,3 +1526,28 @@ path.sc-c0 { fill: var(--sc-0); } path.sc-c1 { fill: var(--sc-1); } path.sc-c2 {
 .cmap__c:focus { outline: none; stroke: var(--ink); stroke-width: 1.2; }
 .cmap__pt { stroke: var(--cm-edge); stroke-width: .4; }
 .cmap__legend { margin-top: 8px; }
+
+/* Day 017 · instruments: featured gallery with a live record from The Met */
+.mi-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .mi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mi-mats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.mi-feature { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; }
+.mi-feature > * { min-width: 0; }
+.mi-chips { display: flex; flex-direction: column; gap: 6px; }
+.mi-chips button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line-2); background: transparent; color: var(--ink); font: 400 14px/1.3 var(--sans); cursor: pointer; }
+.mi-chips button span { font-size: 11px; color: var(--ink-3); }
+.mi-chips button.on, .mi-chips button:hover { border-color: var(--copper); background: color-mix(in srgb, var(--copper) 10%, transparent); }
+.mi-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
+.mi-card > * { min-width: 0; }
+.mi-photo { aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: var(--paper-2, rgba(127,127,127,0.08)); overflow: hidden; }
+.mi-photo img { width: 100%; height: 100%; object-fit: contain; }
+.mi-body h3 { font: 400 26px/1.15 var(--serif); margin: 0 0 8px; }
+.mi-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 13px; margin: 12px 0; }
+.mi-dl dt { font-family: var(--mono); font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.mi-dl dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .mi-feature, .mi-card { grid-template-columns: minmax(0, 1fr); }
+  .mi-chips { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .mi-chips button { flex: 0 0 auto; }
+}
