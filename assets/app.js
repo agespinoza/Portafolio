@@ -432,8 +432,9 @@ function renderContributionCalendar(language) {
   if (!D) return;
   var courses = D.courses.map(function (c) {
     var descriptions = window.LEARNING_DESCRIPTIONS || {};
-    var pdfs = window.LEARNING_CERTIFICATES || {};
-    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: pdfs[c[0]] || c[5] || "", description: descriptions[c[0]] || "" };
+    var certificates = window.LEARNING_CERTIFICATES || {};
+    var preview = certificates[c[0]] ? "learning/certificate-previews/" + certificates[c[0]].split("/").pop().replace(/\.pdf$/, ".jpg") : "";
+    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: c[5] || "", preview: preview, description: descriptions[c[0]] || "" };
   });
   var categories = D.categories.map(function (category) {
     return Object.assign({}, category, {
@@ -585,7 +586,8 @@ function renderContributionCalendar(language) {
         el("td", { text: c.description }),
         el("td", { text: catById[c.cat].label }),
         el("td", { text: fmtDate(c.date) }),
-        el("td", null, [c.certificate ? el("a", { href: c.certificate, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") }) : null])
+        el("td", null, [c.preview ? el("img", { class: "cert-preview", src: c.preview, alt: t(language, "site.certificatePreview", "Certificate preview") + ": " + c.title, loading: "lazy", width: "180", height: "139" })
+          : c.certificate ? el("a", { href: c.certificate, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") }) : null])
       ]));
     });
     countEl.textContent = list.length === listed.length

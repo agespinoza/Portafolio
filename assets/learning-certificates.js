@@ -1,4 +1,4 @@
-/* Local PDF copies of completion certificates, keyed by course title. */
+/* Certificate names by course title. Only the file names are used: the page shows learning/certificate-previews/<name>.jpg, and the full PDFs are not published. */
 window.LEARNING_CERTIFICATES = {
  "More Python Tips, Tricks, and Techniques for Data Science": "learning/certificates/more-python-tips-tricks-and-techniques-for-data-science.pdf",
  "15 ChatGPT Tips for Everyday Data Analysis": "learning/certificates/15-chatgpt-tips-for-everyday-data-analysis.pdf",
