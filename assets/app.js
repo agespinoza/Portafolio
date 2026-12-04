@@ -431,7 +431,8 @@ function renderContributionCalendar(language) {
   var D = window.LEARNING_DATA;
   if (!D) return;
   var courses = D.courses.map(function (c) {
-    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: c[5] || "" };
+    var descriptions = window.LEARNING_DESCRIPTIONS || {};
+    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: c[5] || "", description: descriptions[c[0]] || "" };
   });
   var categories = D.categories.map(function (category) {
     return Object.assign({}, category, {
@@ -579,10 +580,11 @@ function renderContributionCalendar(language) {
     list.slice(0, shown).forEach(function (c) {
       rows.appendChild(el("tr", null, [
         el("td", null, [c.title, c.path ? el("span", { class: "badge", text: t(language, "site.learningPath", "Learning path") }) : null,
-          c.instructor ? el("small", { text: c.instructor }) : null,
-          c.certificate ? el("a", { class: "badge", href: c.certificate, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") }) : null]),
+          c.instructor ? el("small", { text: c.instructor }) : null]),
+        el("td", { text: c.description }),
         el("td", { text: catById[c.cat].label }),
-        el("td", { text: fmtDate(c.date) })
+        el("td", { text: fmtDate(c.date) }),
+        el("td", null, [c.certificate ? el("a", { href: c.certificate, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") }) : null])
       ]));
     });
     countEl.textContent = list.length === listed.length
