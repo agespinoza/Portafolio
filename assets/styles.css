@@ -329,6 +329,10 @@ a.tag:hover { text-decoration: none; border-color: var(--accent); color: var(--a
 .table-wrap { overflow-x: auto; }
 .courses { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 .courses th { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line-2); font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.courses .sort-btn { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.courses .sort-btn:hover, .courses .sort-btn:focus-visible { color: var(--ink); }
+.courses th[aria-sort="ascending"] .sort-btn::after { content: " ↑"; }
+.courses th[aria-sort="descending"] .sort-btn::after { content: " ↓"; }
 .courses td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .courses tbody tr { transition: background .15s; }
 .courses tbody tr:hover { background: var(--paper); }

@@ -573,8 +573,26 @@ function renderContributionCalendar(language) {
         (!term || c.title.toLowerCase().indexOf(term) > -1 || c.instructor.toLowerCase().indexOf(term) > -1);
     });
   }
+  var sortKeys = ["title", "description", "cat", "date", "certificate"];
+  var sortValue = {
+    title: function (c) { return c.title.toLowerCase(); },
+    description: function (c) { return (c.description || "").toLowerCase(); },
+    cat: function (c) { return catById[c.cat].label.toLowerCase(); },
+    date: function (c) { return c.date; },
+    certificate: function (c) { return c.preview || c.certificate ? 1 : 0; }
+  };
+  var sortState = { key: "date", dir: -1 };
+  function sorted(list) {
+    var value = sortValue[sortState.key];
+    return list.slice().sort(function (a, b) {
+      var x = value(a), y = value(b);
+      if (x < y) return -sortState.dir;
+      if (x > y) return sortState.dir;
+      return 0;
+    });
+  }
   function render() {
-    var list = filtered();
+    var list = sorted(filtered());
     rows.textContent = "";
     list.slice(0, shown).forEach(function (c) {
       rows.appendChild(el("tr", null, [
@@ -597,6 +615,27 @@ function renderContributionCalendar(language) {
   fArea.addEventListener("change", resetAndRender);
   fYear.addEventListener("change", resetAndRender);
   moreBtn.addEventListener("click", function () { shown += 50; render(); });
+
+  var headerCells = document.querySelectorAll(".courses thead th");
+  function updateSortHeaders() {
+    headerCells.forEach(function (th, i) {
+      var active = sortKeys[i] === sortState.key;
+      th.setAttribute("aria-sort", active ? (sortState.dir > 0 ? "ascending" : "descending") : "none");
+    });
+  }
+  headerCells.forEach(function (th, i) {
+    var key = sortKeys[i];
+    var label = th.textContent;
+    th.textContent = "";
+    th.appendChild(el("button", { type: "button", class: "sort-btn", text: label, "data-sort": key }));
+    th.querySelector(".sort-btn").addEventListener("click", function () {
+      if (sortState.key === key) sortState.dir = -sortState.dir;
+      else sortState = { key: key, dir: key === "date" || key === "certificate" ? -1 : 1 };
+      updateSortHeaders();
+      resetAndRender();
+    });
+  });
+  updateSortHeaders();
   render();
 
   document.getElementById("year").textContent = new Date().getFullYear();

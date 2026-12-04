@@ -158,5 +158,13 @@ window.LEARNING_CERTIFICATES = {
  "The Non-Technical Skills of Effective Data Scientists": "learning/certificates/the-non-technical-skills-of-effective-data-scientists.pdf",
  "Transitioning to Product Management": "learning/certificates/transitioning-to-product-management.pdf",
  "When to Use AI (and When Not To): Practical Judgment at Work": "learning/certificates/when-to-use-ai-and-when-not-to-practical-judgment-at-work.pdf",
- "Your Top AI Questions Answered: AI Literacy for Everyone": "learning/certificates/your-top-ai-questions-answered-ai-literacy-for-everyone.pdf"
+ "Your Top AI Questions Answered: AI Literacy for Everyone": "learning/certificates/your-top-ai-questions-answered-ai-literacy-for-everyone.pdf",
+ "ASP.NET Core: Middleware (2017)": "learning/certificates/asp-net-core-middleware-2017.pdf",
+ "Developing CI/CD Solutions with Azure DevOps (2019)": "learning/certificates/developing-ci-cd-solutions-with-azure-devops-2019.pdf",
+ "Executive Decision-Making": "learning/certificates/executive-decision-making.pdf",
+ "How to Boost Your Productivity with AI Tools": "learning/certificates/how-to-boost-your-productivity-with-ai-tools.pdf",
+ "Learning Google AdSense": "learning/certificates/learning-google-adsense.pdf",
+ "Looker First Look": "learning/certificates/looker-first-look.pdf",
+ "SQL Essential Training (2018)": "learning/certificates/sql-essential-training-2018.pdf",
+ "The Decision Makeover (getAbstract Summary)": "learning/certificates/the-decision-makeover-getabstract-summary.pdf"
 };
