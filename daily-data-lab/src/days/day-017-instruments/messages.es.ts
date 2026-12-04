@@ -1,14 +1,11 @@
 // Day 017 strings in Mexican Spanish (decimal point, comma thousands: 10.5, 1,427,688). First draft by the local model
 // (small profile), reviewed and corrected by hand.
 export const ES: Record<string, string> = {
+  recError: "El servidor que aloja esta grabación no responde en este momento. Inténtalo más tarde.",
   recCredit: "Grabaciones: Wikimedia Commons e Internet Archive (dominio público, CC0, CC BY, CC BY-SA; autor y licencia bajo cada reproductor)",
   recTitle: "Escucha: {t} (grabación del tipo de instrumento, no de esta pieza)",
-  recNo: "Sin grabación",
-  recYes: "Con grabación",
-  playAria: "Reproducir una grabación de {t}",
-  colListen: "Escuchar",
   noRec: "No se encontró una grabación abierta de este tipo de instrumento.",
-  simNote: "Sintetizado en tu navegador para mostrar cómo se comporta cada forma de producir sonido: una cuerda pulsada se apaga, una frotada se sostiene, una campana suena con armónicos inarmónicos. Son simulaciones, no grabaciones; las grabaciones reales están en las fichas de los instrumentos y en la tabla de abajo.",
+  simNote: "Sintetizado en tu navegador para mostrar cómo se comporta cada forma de producir sonido: una cuerda pulsada se apaga, una frotada se sostiene, una campana suena con armónicos inarmónicos. Son simulaciones, no grabaciones; las grabaciones reales están en las fichas de los instrumentos.",
   simTitle: "Escucha una simulación",
   pickHint: "Toca o haz clic en un país del globo para ver aquí sus instrumentos.",
   pickNote: "{n} instrumentos: cuerdas {c}, viento {a}, idiófonos {i}, tambores {m}; fabricante conocido en el {nm}; el más antiguo: {o}; los más comunes: {t}.",
@@ -120,7 +117,7 @@ export const ES: Record<string, string> = {
   reg_MiddleEastNorthAfricaAfghanistanPakistan: "Medio Oriente y Norte de África", reg_NorthAmerica: "Norteamérica", reg_SouthAsia: "Asia del Sur", reg_SubSaharanAfrica: "África subsahariana",
 };
 export const ES_R: Record<string, string> = {
-  useRec: "uso: reproductores en las fichas y en la tabla",
+  useRec: "uso: reproductores en las fichas de los instrumentos",
   limRec: "es una grabación del tipo, no de la pieza del museo; los nombres genéricos (flauta, tambor, campana) no se enlazan",
   srcRec: "92 tipos de instrumento con una grabación abierta, enlazados a 676 piezas por su nombre",
   title: "Seis preguntas de investigación",

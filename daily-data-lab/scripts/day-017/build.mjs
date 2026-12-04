@@ -6,7 +6,7 @@
 // Raw files are cached in raw/day-017-instruments/ (not versioned). The API (collectionapi.metmuseum.org) blocks bulk
 // downloads after ~90 requests, so the build reads the Open Access CSV (github.com/metmuseum/openaccess) with DuckDB.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LAB, check, download, rawDir, writeSnapshot } from "../lib/data.mjs";
 
@@ -45,6 +45,18 @@ if (existsSync(API_JSONL)) {
 // bell…) never match: each culture has its own, and a pre-Columbian clay flute must not play a Western concert flute.
 const SOUNDS_FILE = join(RAW, "sounds.json");
 const SOUND_LIST = existsSync(SOUNDS_FILE) ? JSON.parse(readFileSync(SOUNDS_FILE, "utf8")) : [];
+// The Internet Archive is often slow or down, so the hand-checked recordings are served from this site when their first
+// minute has been downloaded (raw/day-017-instruments/audio/<key>.mp3, by audio/fetch.sh). Licenses allow it: public domain,
+// and CC BY-SA for the didjeridu (the excerpt keeps that license and its credit).
+const AUDIO_OUT = join(LAB, "public/data/instruments/audio");
+for (const snd of SOUND_LIST) {
+  const clip = join(RAW, "audio", `${snd.key}.mp3`);
+  if (snd.source !== "Internet Archive" || !existsSync(clip)) continue;
+  mkdirSync(AUDIO_OUT, { recursive: true });
+  copyFileSync(clip, join(AUDIO_OUT, `${snd.key}.mp3`));
+  snd.mp3 = `data/instruments/audio/${snd.key}.mp3`;
+  snd.artist += " · excerpt (first minute) hosted on this site";
+}
 const GENERIC = new Set(["drum", "drums", "flute", "whistle", "bell", "bells", "peal of bells", "rattle", "horn", "trumpet", "pipe", "pipes", "cymbal", "gong", "harp",
   "lute", "zither", "fiddle", "cymbals", "gongs", "rattles", "whistles", "horns", "trumpets", "harps", "frame drum", "musical bow", "wood block", "whip", "african drum", "talking drum", "slit drum"]);
 const soundIndexOf = (name) => {

@@ -2,7 +2,7 @@
 // FULL mode (Friday): a bundled JSON (scripts/day-017/build.mjs, DuckDB over The Met's Open Access CSV), every one of the
 // 5,009 instruments fetched on demand for the table, and live records with photos from The Met Collection API.
 // 8 KPIs, a 3-D country globe, 10 charts, a featured-instrument gallery and two tables.
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../../language.jsx";
 import {
   type BarRow, type Column, type GPoint, type MapRow, type Series, type Slice, BarChartCard, CountryMap, DataTable, DonutCard, KpiCard, LineChartCard,
@@ -35,20 +35,8 @@ export default function InstrumentsDay() {
   const [all, setAll] = useState<Instrument[] | null>(null);
   const [allError, setAllError] = useState(false);
   const [simOn, setSimOn] = useState<Sound | null>(null);
-  const [playing, setPlaying] = useState<number | null>(null);
-  const audio = useRef<HTMLAudioElement | null>(null);
-  // One sound at a time: a table recording stops the simulation and vice versa.
-  const togglePlay = (id: number, rec: SoundRec) => {
-    stopVoice(); setSimOn(null);
-    audio.current?.pause();
-    if (playing === id) { setPlaying(null); return; }
-    const a = new Audio(rec.mp3); audio.current = a; setPlaying(id);
-    a.onended = () => setPlaying((cur) => (cur === id ? null : cur));
-    a.play().catch(() => setPlaying(null));
-  };
-  useEffect(() => () => { audio.current?.pause(); stopVoice(); }, []);
+  useEffect(() => () => stopVoice(), []);
   const simulate = (k: Sound) => {
-    audio.current?.pause(); setPlaying(null);
     if (simOn === k) { stopVoice(); setSimOn(null); return; }
     setSimOn(k); void playVoice(k).then(() => setSimOn((cur) => (cur === k ? null : cur)));
   };
@@ -190,10 +178,6 @@ export default function InstrumentsDay() {
 
   const instColumns = useMemo<Column<Instrument>[]>(() => [
     { key: "photo", label: tr(language, "colPhoto", "Photo"), sortable: false, render: (o) => <MetThumb id={o.id} pd={o.pd} img={o.img} language={language} /> },
-    { key: "listen", label: tr(language, "colListen", "Listen"), sortable: false, render: (o) => (o.snd >= 0
-      ? <button type="button" className={`mi-play${playing === o.id ? " on" : ""}`} aria-label={tr(language, "playAria", "Play a recording of a {t}", { t: SOUND_RECS[o.snd].label })}
-          onClick={(e) => { e.stopPropagation(); togglePlay(o.id, SOUND_RECS[o.snd]); }}>{playing === o.id ? "■" : "▶"}</button>
-      : <span className="muted">—</span>) },
     { key: "name", label: tr(language, "colName", "Instrument"), value: (o) => o.name, header: true },
     { key: "culture", label: tr(language, "colCulture", "Culture"), value: (o) => o.culture || "—" },
     { key: "country", label: tr(language, "colCountry", "Country or area"), value: (o) => (o.iso ? cName(o.iso) : "—") },
@@ -202,9 +186,8 @@ export default function InstrumentsDay() {
     { key: "family", label: tr(language, "colFamily", "Family"), value: (o) => famShort(o.family), filter: (o) => famShort(o.family) },
     { key: "sound", label: tr(language, "colSound", "How it sounds"), value: (o) => soundLabel(o.sound), filter: (o) => soundLabel(o.sound) },
     { key: "mats", label: tr(language, "colMaterials", "Materials"), value: (o) => o.mats.map(matLabel).join(", ") || "—", sortable: false },
-  ], [language, playing]); // eslint-disable-line react-hooks/exhaustive-deps
+  ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
   const instFilters = useMemo(() => [
-    { key: "sound", label: tr(language, "colListen", "Listen"), options: [{ value: "yes", label: tr(language, "recYes", "With a recording") }, { value: "no", label: tr(language, "recNo", "Without a recording") }], test: (o: Instrument, v: string) => (o.snd >= 0) === (v === "yes") },
     { key: "photo", label: tr(language, "colPhoto", "Photo"), options: [{ value: "yes", label: tr(language, "photoYes", "With a public-domain photo") }, { value: "no", label: tr(language, "photoNo", "Without a photo") }], test: (o: Instrument, v: string) => o.pd === (v === "yes") },
     { key: "material", label: tr(language, "colMaterial", "Material"), options: MATERIALS.map((m) => ({ value: m, label: matLabel(m) })), test: (o: Instrument, v: string) => o.mats.includes(v as Material) },
   ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -309,7 +292,7 @@ export default function InstrumentsDay() {
                 {SOUNDS.filter((k) => k !== "other").map((k) => <button key={k} type="button" className={simOn === k ? "on" : ""} aria-pressed={simOn === k} onClick={() => simulate(k)}>
                   <span aria-hidden="true">{simOn === k ? "■" : "▶"}</span> {soundLabel(k)}</button>)}
               </div>
-              <p className="muted mi-sim__note">{tr(language, "simNote", "Synthesized in your browser to show how each way of making sound behaves: a plucked string fades, a bowed one sustains, a bell rings with inharmonic overtones. These are simulations, not recordings; real recordings are in the instrument cards and the table below.")}</p>
+              <p className="muted mi-sim__note">{tr(language, "simNote", "Synthesized in your browser to show how each way of making sound behaves: a plucked string fades, a bowed one sustains, a bell rings with inharmonic overtones. These are simulations, not recordings; real recordings are in the instrument cards.")}</p>
             </div>
           </>)}
 
@@ -461,10 +444,14 @@ function MetThumb({ id, pd, img, language }: { id: number; pd: boolean; img: str
 
 /** An open-licensed recording of the instrument TYPE, with its author and license (required by CC BY and CC BY-SA). */
 function Recording({ rec, language }: { rec: SoundRec; language: string }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [rec.mp3]);
   return (
     <div className="mi-rec">
       <p className="mono lp-eyebrow">{tr(language, "recTitle", "Listen: a {t} (a recording of the instrument type, not of this object)", { t: rec.label })}</p>
-      <audio controls preload="none" src={rec.mp3} />
+      {failed
+        ? <p className="muted mi-norec">{tr(language, "recError", "The server that hosts this recording is not answering right now. Try again later.")}</p>
+        : <audio key={rec.mp3} controls preload="none" src={rec.mp3} onError={() => setFailed(true)} />}
       <p className="muted mi-rec__credit">{rec.artist} · <a href={rec.licenseUrl ?? rec.page} rel="noopener">{rec.license}</a> · <a href={rec.page} rel="noopener">{rec.source}</a></p>
     </div>
   );

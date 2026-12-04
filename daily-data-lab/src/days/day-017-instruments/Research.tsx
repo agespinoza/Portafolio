@@ -49,7 +49,7 @@ export const EN_RESEARCH: Record<string, string> = {
   srcMet: "every object in the Department of Musical Instruments: name, culture, country, dates, medium, Hornbostel–Sachs class, maker, credit line",
   srcApi: "full record and public-domain image of one object", srcNe: "country outlines", srcWb: "regions and capitals",
   limMet: "one museum; 64% from one 1889 gift; dates often century starts; materials are free text", limApi: "blocks bulk downloads; live only", limNe: "1:110m, simplified coasts", limWb: "modern borders for historical objects",
-  srcRec: "92 instrument types with an open recording, matched to 676 objects by name", limRec: "a recording of the type, not of the museum's object; generic names (flute, drum, bell) are not matched", useRec: "used: players in the instrument cards and the table",
+  srcRec: "92 instrument types with an open recording, matched to 676 objects by name", limRec: "a recording of the type, not of the museum's object; generic names (flute, drum, bell) are not matched", useRec: "used: players in the instrument cards",
   useMet: "used: every chart, KPIs, tables", useApi: "used: featured instruments and table rows", useNe: "used: globe", useWb: "used: regions", usePapers: "used: questions 2–6, charts C, I",
 };
 const tr = makeTr("instrumentsResearch", MESSAGES_RESEARCH) as (language: string, key: string, fallback: string, values?: V) => string;
