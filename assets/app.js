@@ -544,9 +544,6 @@ function renderContributionCalendar(language) {
         x.certificate ? el("a", { class: "badge", href: x.certificate, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") }) : null
       ]);
     }))]);
-    if (c.projects.length) {
-      right.appendChild(el("div", { class: "applied" }, [el("span", { class: "mono-label", text: t(language, "site.appliedIn", "Applied in") })].concat(c.projects.map(projectTag))));
-    }
     featuredEl.appendChild(right);
     if (scroll && window.innerWidth < 900) featuredEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }

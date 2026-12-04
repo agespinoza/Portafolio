@@ -310,8 +310,6 @@ a.tag:hover { text-decoration: none; border-color: var(--accent); color: var(--a
 .featured__list li { padding: 14px 0; border-bottom: 1px solid var(--band-line); font-size: 15px; font-weight: 500; line-height: 1.4; }
 .featured__list small { display: block; margin-top: 4px; font: 400 12px/1.4 var(--mono); color: var(--band-ink-3); }
 .featured .badge { color: var(--copper); }
-.applied { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
-.applied .mono-label { margin-right: 4px; }
 .featured .tag { background: transparent; border-color: var(--band-line); color: var(--band-ink); }
 .featured .tag::after { color: var(--band-ink-3); }
 .featured a.tag:hover { border-color: var(--band-accent); color: var(--band-accent); }
