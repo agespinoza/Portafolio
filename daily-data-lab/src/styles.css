@@ -1557,3 +1557,15 @@ path.sc-c0 { fill: var(--sc-0); } path.sc-c1 { fill: var(--sc-1); } path.sc-c2 {
   .mi-chips { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
   .mi-chips button { flex: 0 0 auto; }
 }
+/* Day 017 · sounds: recordings and simulations */
+.mi-rec { margin: 12px 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--accent, #1f6f8b) 8%, transparent); }
+.mi-rec audio { width: 100%; margin: 6px 0; }
+.mi-rec__credit { font-size: 12px; margin: 0; overflow-wrap: anywhere; }
+.mi-norec { font-size: 12px; }
+.mi-play { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; font-size: 13px; }
+.mi-play.on, .mi-play:hover { border-color: var(--copper); color: var(--copper); }
+.mi-sim { margin-top: 14px; border-top: 1px dashed var(--line-2); padding-top: 12px; }
+.mi-sim__btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.mi-sim__btns button { font: 500 12px/1.2 var(--sans); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); cursor: pointer; text-align: left; }
+.mi-sim__btns button.on, .mi-sim__btns button:hover { border-color: var(--copper); color: var(--ink); }
+.mi-sim__note { font-size: 12px; margin: 8px 0 0; }

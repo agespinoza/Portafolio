@@ -16,21 +16,23 @@ export interface Country {
   oldest: { id: number; name: string; year: number } | null; top: { name: string; n: number }[];
 }
 export interface Featured {
-  key: string; id: number; name: string; culture: string; iso: string | null; year: number | null; family: Family; sound: Sound; medium: string; pd: boolean; img: string;
+  key: string; id: number; name: string; culture: string; iso: string | null; year: number | null; family: Family; sound: Sound; medium: string; pd: boolean; img: string; snd: number;
   lat: number | null; lon: number | null;
 }
 export interface Old { id: number; name: string; culture: string; iso: string | null; year: number; family: Family; mats: Material[] }
 interface Snapshot {
   capturedAt: string;
   meta: {
-    records: number; instruments: number; leftOut: number; placedCountry: number; placedCulture: number; unmatched: number; noPlace: number; withRegion: number; apiRecords: number; withImage: number; copies: number; centuryFixed: number; unknownYear: number;
+    records: number; instruments: number; leftOut: number; placedCountry: number; placedCulture: number; unmatched: number; noPlace: number; withRegion: number; apiRecords: number; withImage: number; withSound: number; copies: number; centuryFixed: number; unknownYear: number;
     countries: number; dated: number; bce: number; withMedium: number; named: number; pd: number; crosby: number; crosby1889: number; highlights: number;
     families: Record<Family, number>; sounds: Record<Sound, number>; mats: Record<Material, number>; plantOnly: number; unplacedNamed: number;
   };
   families: Family[]; sounds: Sound[]; materials: Material[]; regions: Region[]; countries: Country[];
   eras: { lo: number; hi: number; n: number; western: number }[]; accYears: { y: number; n: number; crosby: number }[];
-  oldest: Old[]; featured: Featured[]; unplaced: { n: number; named: number };
+  oldest: Old[]; featured: Featured[]; unplaced: { n: number; named: number }; recordings: SoundRec[];
 }
+/** An open-licensed recording of an instrument TYPE (Wikimedia Commons or Internet Archive), built by scripts/day-017/sounds.mjs. */
+export interface SoundRec { key: string; label: string; mp3: string; page: string; artist: string; license: string; licenseUrl: string | null; seconds: number | null; source: string }
 const S = SNAPSHOT as unknown as Snapshot;
 
 export const CAPTURED_AT = S.capturedAt;
@@ -46,6 +48,7 @@ export const ERAS = S.eras;
 export const ACC_YEARS = S.accYears;
 export const OLDEST = S.oldest;
 export const FEATURED = S.featured;
+export const SOUND_RECS = S.recordings;
 export const UNPLACED = S.unplaced;
 /** Mexico, the United States and the visitor's own country, highlighted everywhere. */
 export const HIGHLIGHT = highlightSet(["MEX", "USA"]);
@@ -61,15 +64,15 @@ export const MATERIAL_COLOR: Record<Material, string> = {
 };
 
 /** One instrument of public/data/instruments/objects.json. */
-export interface Instrument { id: number; name: string; culture: string; iso: string; year: number | null; family: Family; sound: Sound; mats: Material[]; named: boolean; pd: boolean; crosby: boolean; img: string }
-type Packed = [number, string, string, string, number | null, number, number, number, number, string?];
+export interface Instrument { id: number; name: string; culture: string; iso: string; year: number | null; family: Family; sound: Sound; mats: Material[]; named: boolean; pd: boolean; crosby: boolean; img: string; snd: number }
+type Packed = [number, string, string, string, number | null, number, number, number, number, string?, number?];
 export async function loadInstruments(): Promise<Instrument[]> {
   const res = await fetch("data/instruments/objects.json");
   if (!res.ok) throw new Error(String(res.status));
   const rows = (await res.json()) as Packed[];
-  return rows.map(([id, name, culture, iso, year, f, s, m, flags, img]) => ({
+  return rows.map(([id, name, culture, iso, year, f, s, m, flags, img, snd]) => ({
     id, name, culture, iso, year, family: FAMILIES[f], sound: SOUNDS[s], mats: MATERIALS.filter((_, i) => m & (1 << i)),
-    named: !!(flags & 1), pd: !!(flags & 2), crosby: !!(flags & 4), img: img ?? "",
+    named: !!(flags & 1), pd: !!(flags & 2), crosby: !!(flags & 4), img: img ?? "", snd: snd ?? -1,
   }));
 }
 

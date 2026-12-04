@@ -49,6 +49,7 @@ export const EN_RESEARCH: Record<string, string> = {
   srcMet: "every object in the Department of Musical Instruments: name, culture, country, dates, medium, Hornbostel–Sachs class, maker, credit line",
   srcApi: "full record and public-domain image of one object", srcNe: "country outlines", srcWb: "regions and capitals",
   limMet: "one museum; 64% from one 1889 gift; dates often century starts; materials are free text", limApi: "blocks bulk downloads; live only", limNe: "1:110m, simplified coasts", limWb: "modern borders for historical objects",
+  srcRec: "92 instrument types with an open recording, matched to 676 objects by name", limRec: "a recording of the type, not of the museum's object; generic names (flute, drum, bell) are not matched", useRec: "used: players in the instrument cards and the table",
   useMet: "used: every chart, KPIs, tables", useApi: "used: featured instruments and table rows", useNe: "used: globe", useWb: "used: regions", usePapers: "used: questions 2–6, charts C, I",
 };
 const tr = makeTr("instrumentsResearch", MESSAGES_RESEARCH) as (language: string, key: string, fallback: string, values?: V) => string;
@@ -70,6 +71,7 @@ export function DaySources({ checkedOn, language }: { checkedOn: string; languag
   const sources: Source[] = [
     { inst: "The Metropolitan Museum of Art", title: "Open Access dataset (MetObjects.csv), Department of Musical Instruments", url: "https://github.com/metmuseum/openaccess", pub: "2026-11-30", cover: S("srcMet"), license: "CC0 1.0", limits: S("limMet"), use: S("useMet") },
     { inst: "The Metropolitan Museum of Art", title: "The Met Collection API", url: "https://metmuseum.github.io/", pub: "live", cover: S("srcApi"), license: "CC0 (data and public-domain images)", limits: S("limApi"), use: S("useApi") },
+    { inst: "Wikidata · Wikimedia Commons · Internet Archive", title: "Audio files of instrument types (Wikidata P51) and hand-checked field recordings", url: "https://commons.wikimedia.org/", pub: "2026-12-04", cover: S("srcRec"), license: "Public domain, CC0, CC BY, CC BY-SA, GFDL", limits: S("limRec"), use: S("useRec") },
     { inst: "Natural Earth", title: "Admin-0 countries 1:110m", url: "https://www.naturalearthdata.com/", pub: "1:110m", cover: S("srcNe"), license: "Public domain", limits: S("limNe"), use: S("useNe") },
     { inst: "World Bank", title: "Country and region classification (API)", url: "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519", pub: "2026", cover: S("srcWb"), license: "CC BY 4.0", limits: S("limWb"), use: S("useWb") },
     { inst: "Galpin Society Journal, Nature, PNAS, Science", title: "Hornbostel & Sachs 1961; Zhang et al. 1999; Tarnopolsky et al. 2005; Conard et al. 2009; Savage et al. 2015; Mehr et al. 2019", url: "https://doi.org/10.1126/science.aax0868", pub: "1961–2019", cover: "—", license: "©", limits: "—", use: S("usePapers") },

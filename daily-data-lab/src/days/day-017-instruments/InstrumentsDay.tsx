@@ -2,18 +2,19 @@
 // FULL mode (Friday): a bundled JSON (scripts/day-017/build.mjs, DuckDB over The Met's Open Access CSV), every one of the
 // 5,009 instruments fetched on demand for the table, and live records with photos from The Met Collection API.
 // 8 KPIs, a 3-D country globe, 10 charts, a featured-instrument gallery and two tables.
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../../language.jsx";
 import {
   type BarRow, type Column, type GPoint, type MapRow, type Series, type Slice, BarChartCard, CountryMap, DataTable, DonutCard, KpiCard, LineChartCard,
   StudyFacts, homeName, useHome, wilson,
 } from "../kit";
 import {
-  type Country, type Family, type Featured, type Instrument, type Material, type MetObject, type Sound, ACC_YEARS, BY_ISO, CAPTURED_AT, COUNTRIES, ERAS,
+  type Country, type Family, type Featured, type Instrument, type Material, type MetObject, type Sound, type SoundRec, ACC_YEARS, BY_ISO, CAPTURED_AT, COUNTRIES, ERAS, SOUND_RECS,
   FAMILIES, FAMILY_COLOR, FEATURED, HIGHLIGHT, MATERIAL_COLOR, MATERIALS, META, OLDEST, REGION_KEYS, REGIONS, SOUNDS, UNPLACED, WESTERN, fetchMet, loadInstruments, metPage, thumbOf,
 } from "./data";
 import { tr, num, pc, fmtDate, year } from "./text";
 import { DayQuality, DayQuestions, DaySources } from "./Research";
+import { playVoice, stopVoice } from "./synth";
 
 export { REFS } from "./Research";
 
@@ -33,6 +34,24 @@ export default function InstrumentsDay() {
   const [pick, setPick] = useState<number | null>((FEATURED.find((f) => f.pd) ?? FEATURED[0]).id);
   const [all, setAll] = useState<Instrument[] | null>(null);
   const [allError, setAllError] = useState(false);
+  const [simOn, setSimOn] = useState<Sound | null>(null);
+  const [playing, setPlaying] = useState<number | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  // One sound at a time: a table recording stops the simulation and vice versa.
+  const togglePlay = (id: number, rec: SoundRec) => {
+    stopVoice(); setSimOn(null);
+    audio.current?.pause();
+    if (playing === id) { setPlaying(null); return; }
+    const a = new Audio(rec.mp3); audio.current = a; setPlaying(id);
+    a.onended = () => setPlaying((cur) => (cur === id ? null : cur));
+    a.play().catch(() => setPlaying(null));
+  };
+  useEffect(() => () => { audio.current?.pause(); stopVoice(); }, []);
+  const simulate = (k: Sound) => {
+    audio.current?.pause(); setPlaying(null);
+    if (simOn === k) { stopVoice(); setSimOn(null); return; }
+    setSimOn(k); void playVoice(k).then(() => setSimOn((cur) => (cur === k ? null : cur)));
+  };
   const L = (v: number) => num(v, language);
   const P = (part: number, whole: number, d = 0) => pc(whole ? (100 * part) / whole : NaN, language, d);
   const Y = (y: number | null) => year(y, language, tr(language, "bce", "BCE"), tr(language, "ce", "CE"));
@@ -171,6 +190,10 @@ export default function InstrumentsDay() {
 
   const instColumns = useMemo<Column<Instrument>[]>(() => [
     { key: "photo", label: tr(language, "colPhoto", "Photo"), sortable: false, render: (o) => <MetThumb id={o.id} pd={o.pd} img={o.img} language={language} /> },
+    { key: "listen", label: tr(language, "colListen", "Listen"), sortable: false, render: (o) => (o.snd >= 0
+      ? <button type="button" className={`mi-play${playing === o.id ? " on" : ""}`} aria-label={tr(language, "playAria", "Play a recording of a {t}", { t: SOUND_RECS[o.snd].label })}
+          onClick={(e) => { e.stopPropagation(); togglePlay(o.id, SOUND_RECS[o.snd]); }}>{playing === o.id ? "■" : "▶"}</button>
+      : <span className="muted">—</span>) },
     { key: "name", label: tr(language, "colName", "Instrument"), value: (o) => o.name, header: true },
     { key: "culture", label: tr(language, "colCulture", "Culture"), value: (o) => o.culture || "—" },
     { key: "country", label: tr(language, "colCountry", "Country or area"), value: (o) => (o.iso ? cName(o.iso) : "—") },
@@ -179,8 +202,9 @@ export default function InstrumentsDay() {
     { key: "family", label: tr(language, "colFamily", "Family"), value: (o) => famShort(o.family), filter: (o) => famShort(o.family) },
     { key: "sound", label: tr(language, "colSound", "How it sounds"), value: (o) => soundLabel(o.sound), filter: (o) => soundLabel(o.sound) },
     { key: "mats", label: tr(language, "colMaterials", "Materials"), value: (o) => o.mats.map(matLabel).join(", ") || "—", sortable: false },
-  ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
+  ], [language, playing]); // eslint-disable-line react-hooks/exhaustive-deps
   const instFilters = useMemo(() => [
+    { key: "sound", label: tr(language, "colListen", "Listen"), options: [{ value: "yes", label: tr(language, "recYes", "With a recording") }, { value: "no", label: tr(language, "recNo", "Without a recording") }], test: (o: Instrument, v: string) => (o.snd >= 0) === (v === "yes") },
     { key: "photo", label: tr(language, "colPhoto", "Photo"), options: [{ value: "yes", label: tr(language, "photoYes", "With a public-domain photo") }, { value: "no", label: tr(language, "photoNo", "Without a photo") }], test: (o: Instrument, v: string) => o.pd === (v === "yes") },
     { key: "material", label: tr(language, "colMaterial", "Material"), options: MATERIALS.map((m) => ({ value: m, label: matLabel(m) })), test: (o: Instrument, v: string) => o.mats.includes(v as Material) },
   ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -277,7 +301,17 @@ export default function InstrumentsDay() {
 
         {card("sound", `D · ${tr(language, "soundEyebrow", "Acoustics")}`, tr(language, "soundTitle", "How the sound is made"),
           tr(language, "soundLead", "Instruments in {scope} by the way the player sets them vibrating. Copper: buzzing lips, the family of the trumpet and the didjeridu.", { scope }),
-          <BarChartCard rows={soundRows} colors={["var(--ws-alphabet)"]} labelWidth={230} fmt={L} ariaLabel={tr(language, "soundAria", "Instruments by sound production")} hint={barHint} />)}
+          <>
+            <BarChartCard rows={soundRows} colors={["var(--ws-alphabet)"]} labelWidth={230} fmt={L} ariaLabel={tr(language, "soundAria", "Instruments by sound production")} hint={barHint} />
+            <div className="mi-sim">
+              <p className="mono lp-eyebrow">{tr(language, "simTitle", "Hear a simulation")}</p>
+              <div className="mi-sim__btns">
+                {SOUNDS.filter((k) => k !== "other").map((k) => <button key={k} type="button" className={simOn === k ? "on" : ""} aria-pressed={simOn === k} onClick={() => simulate(k)}>
+                  <span aria-hidden="true">{simOn === k ? "■" : "▶"}</span> {soundLabel(k)}</button>)}
+              </div>
+              <p className="muted mi-sim__note">{tr(language, "simNote", "Synthesized in your browser to show how each way of making sound behaves: a plucked string fades, a bowed one sustains, a bell rings with inharmonic overtones. These are simulations, not recordings; real recordings are in the instrument cards and the table below.")}</p>
+            </div>
+          </>)}
 
         {card("materials", `E · ${tr(language, "matEyebrow", "Materials")}`, tr(language, "matTitle", "What the instruments are made of"),
           tr(language, "matLead", "Share of catalogue entries in {scope} that name each material, in %. One instrument can name several; inlays and strings count. Chart F compares one material across regions.", { scope }),
@@ -324,7 +358,8 @@ export default function InstrumentsDay() {
             {FEATURED.map((f) => <button key={f.id} type="button" role="option" aria-selected={pick === f.id} className={pick === f.id ? "on" : ""} onClick={() => setPick(f.id)}>
               <strong>{f.name}</strong><span className="mono">{f.culture.split(",")[0]} · {Y(f.year)}</span></button>)}
           </div>
-          {pick != null && <MetCard id={pick} language={language} note={pickFeat ? featText(pickFeat) : pickRow ? `${pickRow.culture} · ${cName(pickRow.iso)} · ${famShort(pickRow.family)}` : ""} title={pickFeat?.name ?? pickRow?.name ?? ""} />}
+          {pick != null && <MetCard id={pick} language={language} note={pickFeat ? featText(pickFeat) : pickRow ? `${pickRow.culture} · ${cName(pickRow.iso)} · ${famShort(pickRow.family)}` : ""} title={pickFeat?.name ?? pickRow?.name ?? ""}
+            rec={SOUND_RECS[(pickFeat ? pickFeat.snd : pickRow?.snd) ?? -1]} />}
         </div>, true)}
 
       {card("table", tr(language, "tableEyebrow", "Every country"), tr(language, "tableTitle", "{n} countries and areas, sortable", { n: COUNTRIES.length }),
@@ -363,6 +398,7 @@ export default function InstrumentsDay() {
           {tr(language, "sources", "Attribution")}:{" "}
           <a href="https://github.com/metmuseum/openaccess" rel="noopener">The Metropolitan Museum of Art, Open Access</a> (CC0)
           {" · "}<a href="https://metmuseum.github.io/" rel="noopener">The Met Collection API</a> ({tr(language, "metApi", "records and public-domain images")})
+          {" · "}{tr(language, "recCredit", "Recordings: Wikimedia Commons and Internet Archive (public domain, CC0, CC BY, CC BY-SA; author and license under each player)")}
           {" · "}<a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> ({tr(language, "pd", "public domain")})
           {" · "}<a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/906519" rel="noopener">World Bank</a> (CC BY 4.0)
           {" · "}{tr(language, "dataOf", "data of {d}", { d: fmtDate(CAPTURED_AT, language) })}
@@ -374,7 +410,7 @@ export default function InstrumentsDay() {
 }
 
 /** One object loaded live from The Met Collection API (only public-domain photos are shown). */
-function MetCard({ id, language, note, title }: { id: number; language: string; note: string; title: string }) {
+function MetCard({ id, language, note, title, rec }: { id: number; language: string; note: string; title: string; rec?: SoundRec }) {
   const [obj, setObj] = useState<MetObject | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
   useEffect(() => {
@@ -400,6 +436,7 @@ function MetCard({ id, language, note, title }: { id: number; language: string; 
           <dt>{tr(language, "metSize", "Size")}</dt><dd>{obj.dimensions?.split("\n")[0] || "—"}</dd>
           <dt>{tr(language, "metCredit", "Credit")}</dt><dd>{obj.creditLine || "—"}</dd>
         </dl>}
+        {rec ? <Recording rec={rec} language={language} /> : <p className="muted mi-norec">{tr(language, "noRec", "No open recording of this instrument type was found.")}</p>}
         <p className="mono"><a href={obj?.objectURL || metPage(id)} rel="noopener">{tr(language, "metOpen", "Open on metmuseum.org")}</a>{obj && !obj.isPublicDomain ? ` · ${tr(language, "notPd", "photo not in the public domain")}` : ""}</p>
       </div>
     </article>
@@ -419,5 +456,16 @@ function MetThumb({ id, pd, img, language }: { id: number; pd: boolean; img: str
     <span className="mi-thumb">
       {src ? <img src={src} alt="" loading="lazy" /> : <span>{src === undefined ? "…" : tr(language, "noThumb", "no photo")}</span>}
     </span>
+  );
+}
+
+/** An open-licensed recording of the instrument TYPE, with its author and license (required by CC BY and CC BY-SA). */
+function Recording({ rec, language }: { rec: SoundRec; language: string }) {
+  return (
+    <div className="mi-rec">
+      <p className="mono lp-eyebrow">{tr(language, "recTitle", "Listen: a {t} (a recording of the instrument type, not of this object)", { t: rec.label })}</p>
+      <audio controls preload="none" src={rec.mp3} />
+      <p className="muted mi-rec__credit">{rec.artist} · <a href={rec.licenseUrl ?? rec.page} rel="noopener">{rec.license}</a> · <a href={rec.page} rel="noopener">{rec.source}</a></p>
+    </div>
   );
 }
