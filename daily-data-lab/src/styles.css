@@ -1540,8 +1540,14 @@ path.sc-c0 { fill: var(--sc-0); } path.sc-c1 { fill: var(--sc-1); } path.sc-c2 {
 .mi-chips button.on, .mi-chips button:hover { border-color: var(--copper); background: color-mix(in srgb, var(--copper) 10%, transparent); }
 .mi-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
 .mi-card > * { min-width: 0; }
-.mi-photo { aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: var(--paper-2, rgba(127,127,127,0.08)); overflow: hidden; }
-.mi-photo img { width: 100%; height: 100%; object-fit: contain; }
+/* The photo box keeps a fixed shape; the image is laid over it and scaled to fit whole (long didjeridus, tall harps). */
+.mi-photo { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center; border-radius: 12px; background: var(--paper-2, rgba(127,127,127,0.08)); overflow: hidden; }
+.mi-photo img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; }
+.mi-thumb { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 8px; background: var(--paper-2, rgba(127,127,127,0.08)); overflow: hidden; }
+.mi-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.mi-thumb span { font-size: 10px; color: var(--ink-3); text-align: center; line-height: 1.1; padding: 2px; }
+.mi-pick { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--copper); background: color-mix(in srgb, var(--copper) 8%, transparent); border-radius: 6px; font-size: 14px; }
+.mi-pick strong { font-weight: 600; }
 .mi-body h3 { font: 400 26px/1.15 var(--serif); margin: 0 0 8px; }
 .mi-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 13px; margin: 12px 0; }
 .mi-dl dt { font-family: var(--mono); font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }

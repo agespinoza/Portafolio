@@ -10,7 +10,7 @@ import {
 } from "../kit";
 import {
   type Country, type Family, type Featured, type Instrument, type Material, type MetObject, type Sound, ACC_YEARS, BY_ISO, CAPTURED_AT, COUNTRIES, ERAS,
-  FAMILIES, FAMILY_COLOR, FEATURED, HIGHLIGHT, MATERIAL_COLOR, MATERIALS, META, OLDEST, REGION_KEYS, REGIONS, SOUNDS, UNPLACED, WESTERN, fetchMet, loadInstruments, metPage,
+  FAMILIES, FAMILY_COLOR, FEATURED, HIGHLIGHT, MATERIAL_COLOR, MATERIALS, META, OLDEST, REGION_KEYS, REGIONS, SOUNDS, UNPLACED, WESTERN, fetchMet, loadInstruments, metPage, thumbOf,
 } from "./data";
 import { tr, num, pc, fmtDate, year } from "./text";
 import { DayQuality, DayQuestions, DaySources } from "./Research";
@@ -38,7 +38,8 @@ export default function InstrumentsDay() {
   const Y = (y: number | null) => year(y, language, tr(language, "bce", "BCE"), tr(language, "ce", "CE"));
   const filtersOn = region !== "all" || family !== "all";
 
-  useEffect(() => { loadInstruments().then(setAll, () => setAllError(true)); }, []);
+  // Instruments with a public-domain photo first, so the first pages of the table show pictures.
+  useEffect(() => { loadInstruments().then((rows) => setAll([...rows].sort((a, b) => Number(b.pd) - Number(a.pd))), () => setAllError(true)); }, []);
 
   const regLabel = (r: string | null) => (r ? tr(language, regKey(r), REG_SHORT[r] ?? r) : tr(language, "placeUnknown", "Place unknown"));
   const famLabel = (f: Family) => tr(language, `fam_${f}`, { idiophone: "Idiophones (the body sounds)", membranophone: "Membranophones (drums)", chordophone: "Chordophones (strings)", aerophone: "Aerophones (wind)", unclassified: "Unclassified" }[f]);
@@ -86,6 +87,17 @@ export default function InstrumentsDay() {
   }));
   const featPoints: GPoint[] = FEATURED.filter((f) => f.lat != null).map((f) => ({ id: `f-${f.id}`, lon: f.lon!, lat: f.lat!, color: "#ffffff", size: 2.4, ring: true,
     label: tr(language, "featReadout", "{name} · {culture}, {y}", { name: f.name, culture: f.culture, y: Y(f.year) }) }));
+
+  // The selected country stays described under the globe (a phone has no hover).
+  const sel = iso ? BY_ISO.get(iso) : undefined;
+  const pickedCountry = (
+    <p className="mi-pick" aria-live="polite">
+      {sel ? <><strong>{cName(sel.iso)}</strong>{" · "}{tr(language, "pickNote", "{n} instruments: strings {c}, wind {a}, idiophones {i}, drums {m}; maker named for {nm}; oldest: {o}; most common: {t}.", {
+        n: L(sel.n), c: L(sel.families[2]), a: L(sel.families[3]), i: L(sel.families[0]), m: L(sel.families[1]), nm: P(sel.named, sel.n),
+        o: sel.oldest ? `${sel.oldest.name}, ${Y(sel.oldest.year)}` : "—", t: sel.top.map((x) => `${x.name} (${x.n})`).join(", ") })}</>
+        : tr(language, "pickHint", "Tap or click a country on the globe to see its instruments here.")}
+    </p>
+  );
 
   // ---- B: families by region (100 %) ----
   const famRows: BarRow[] = REGIONS.map((r) => ({
@@ -158,6 +170,7 @@ export default function InstrumentsDay() {
   ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const instColumns = useMemo<Column<Instrument>[]>(() => [
+    { key: "photo", label: tr(language, "colPhoto", "Photo"), sortable: false, render: (o) => <MetThumb id={o.id} pd={o.pd} language={language} /> },
     { key: "name", label: tr(language, "colName", "Instrument"), value: (o) => o.name, header: true },
     { key: "culture", label: tr(language, "colCulture", "Culture"), value: (o) => o.culture || "—" },
     { key: "country", label: tr(language, "colCountry", "Country or area"), value: (o) => (o.iso ? cName(o.iso) : "—") },
@@ -167,7 +180,10 @@ export default function InstrumentsDay() {
     { key: "sound", label: tr(language, "colSound", "How it sounds"), value: (o) => soundLabel(o.sound), filter: (o) => soundLabel(o.sound) },
     { key: "mats", label: tr(language, "colMaterials", "Materials"), value: (o) => o.mats.map(matLabel).join(", ") || "—", sortable: false },
   ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
-  const instFilters = useMemo(() => [{ key: "material", label: tr(language, "colMaterial", "Material"), options: MATERIALS.map((m) => ({ value: m, label: matLabel(m) })), test: (o: Instrument, v: string) => o.mats.includes(v as Material) }], [language]); // eslint-disable-line react-hooks/exhaustive-deps
+  const instFilters = useMemo(() => [
+    { key: "photo", label: tr(language, "colPhoto", "Photo"), options: [{ value: "yes", label: tr(language, "photoYes", "With a public-domain photo") }, { value: "no", label: tr(language, "photoNo", "Without a photo") }], test: (o: Instrument, v: string) => o.pd === (v === "yes") },
+    { key: "material", label: tr(language, "colMaterial", "Material"), options: MATERIALS.map((m) => ({ value: m, label: matLabel(m) })), test: (o: Instrument, v: string) => o.mats.includes(v as Material) },
+  ], [language]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const card = (id: string, eyebrow: string, heading: string, lead: string, body: ReactNode, wide = false) => (
     <section className={`card lp-panel${wide ? " fw-wide" : ""}`} key={id}>
@@ -245,8 +261,9 @@ export default function InstrumentsDay() {
 
       {card("map", `A · ${tr(language, "mapEyebrow", "Around the world")}`, tr(language, "mapTitle", "Where the instruments come from"),
         tr(language, "mapLead", "Instruments per country of origin ({f}). White rings: the featured instruments below, from the didjeridu to the charango; copper outlines: Mexico, the United States and your country. Click a country to read it.", { f: family === "all" ? tr(language, "allFamilies", "all families") : famShort(family) }),
-        <CountryMap rows={mapRows} breaks={[5, 20, 60, 200]} legend={["1–5", "6–20", "21–60", "61–200", "> 200"]} highlight={HIGHLIGHT} selected={iso} onPick={setIso} points={featPoints} language={language}
-          ariaLabel={tr(language, "mapAria", "Globe of musical instruments by country of origin")} hint={tr(language, "mapHint", "Drag to turn the globe; hover or click a country.")} />, true)}
+        <><CountryMap rows={mapRows} breaks={[5, 20, 60, 200]} legend={["1–5", "6–20", "21–60", "61–200", "> 200"]} highlight={HIGHLIGHT} selected={iso} onPick={setIso} points={featPoints} language={language}
+          ariaLabel={tr(language, "mapAria", "Globe of musical instruments by country of origin")} hint={tr(language, "mapHint", "Drag to turn the globe; tap, hover or click a country.")} />
+        {pickedCountry}</>, true)}
 
       <div className="fw-grid">
         {card("families", `B · ${tr(language, "famEyebrow", "What vibrates")}`, tr(language, "famTitle", "Each region favours different families"),
@@ -316,8 +333,8 @@ export default function InstrumentsDay() {
           search={(c) => `${cName(c.iso)} ${c.name} ${c.iso} ${c.top.map((t) => t.name).join(" ")}`} highlight={(c) => HIGHLIGHT.has(c.iso)} pin={(c) => HIGHLIGHT.has(c.iso) || c.iso === iso} />, true)}
 
       {card("all", tr(language, "allEyebrow", "Every instrument"), tr(language, "allTitle", "All {n} instruments", { n: L(N) }),
-        tr(language, "allLead", "Loaded on demand from this site. Search a name or culture (try kora, charango, Apache), filter by family, sound, region or material, and click a row to load its record and photo from The Met."),
-        all ? <DataTable rows={all} columns={instColumns} rowKey={(o) => o.id} language={language} sort={null} pageSize={10} filters={instFilters} selected={pick} onRowClick={(o) => setPick(o.id)}
+        tr(language, "allLead", "Loaded on demand from this site. Photos come live from The Met for the {p} instruments it publishes in the public domain; filter by photo to see only those. Search a name or culture (try kora, charango, Apache), filter by family, sound, region or material, and tap a row to see it larger above.", { p: L(META.pd) }),
+        all ? <DataTable rows={all} columns={instColumns} rowKey={(o) => o.id} language={language} sort={null} pageSize={10} filters={instFilters} selected={pick} onRowClick={(o) => { setPick(o.id); document.querySelector(".mi-card")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
           search={(o) => `${o.name} ${o.culture} ${o.iso ? cName(o.iso) : ""}`} highlight={(o) => HIGHLIGHT.has(o.iso)} />
           : <p className="muted">{allError ? tr(language, "allError", "The list could not be loaded. The charts above still work.") : tr(language, "loading", "Loading…")}</p>, true)}
 
@@ -386,5 +403,21 @@ function MetCard({ id, language, note, title }: { id: number; language: string; 
         <p className="mono"><a href={obj?.objectURL || metPage(id)} rel="noopener">{tr(language, "metOpen", "Open on metmuseum.org")}</a>{obj && !obj.isPublicDomain ? ` · ${tr(language, "notPd", "photo not in the public domain")}` : ""}</p>
       </div>
     </article>
+  );
+}
+
+/** A small photo for a table row, fetched only when the row is shown and only when The Met publishes it. */
+function MetThumb({ id, pd, language }: { id: number; pd: boolean; language: string }) {
+  const [src, setSrc] = useState<string | null | undefined>(pd ? undefined : null);
+  useEffect(() => {
+    if (!pd) return;
+    let live = true;
+    thumbOf(id).then((u) => { if (live) setSrc(u); });
+    return () => { live = false; };
+  }, [id, pd]);
+  return (
+    <span className="mi-thumb">
+      {src ? <img src={src} alt="" loading="lazy" /> : <span>{src === undefined ? "…" : tr(language, "noThumb", "no photo")}</span>}
+    </span>
   );
 }

@@ -64,10 +64,10 @@ export default function CountryMap({ rows, breaks, legend, highlight, selected =
           {Object.entries(FLAT).map(([iso, d]) => {
             const r = byIso.get(iso), cls = clsOf(r), label = r?.label ?? `${homeName(iso, language)}: ${NO_DATA[language] ?? NO_DATA.en}`;
             return <path key={iso} d={d} className={`cmap__c${highlight?.has(iso) ? " cmap__c--hl" : ""}${iso === selected ? " cmap__c--on" : ""}`} style={{ fill: tone(cls) }}
-              tabIndex={r ? 0 : -1} role="img" aria-label={label} onClick={() => pick(iso)}
+              tabIndex={r ? 0 : -1} role="img" aria-label={label} onClick={() => { show(label); pick(iso); }}
               onMouseEnter={() => show(label)} onMouseLeave={() => show("")} onFocus={() => show(label)} onBlur={() => show("")} />;
           })}
-          {allPoints.map((p) => { const [x, y] = equalEarth(p.lon, p.lat, R); return <circle key={p.id} cx={x} cy={y} r={2.2} style={{ fill: p.color }} className="cmap__pt" onMouseEnter={() => show(p.label ?? "")} onMouseLeave={() => show("")} />; })}
+          {allPoints.map((p) => { const [x, y] = equalEarth(p.lon, p.lat, R); return <circle key={p.id} cx={x} cy={y} r={2.2} style={{ fill: p.color }} className="cmap__pt" onClick={() => show(p.label ?? "")} onMouseEnter={() => show(p.label ?? "")} onMouseLeave={() => show("")} />; })}
         </svg>} />
       <figcaption className="legend cmap__legend">
         {legend.map((l, i) => <span key={l}><i style={{ background: tone(i + 1) }} />{l}</span>)}

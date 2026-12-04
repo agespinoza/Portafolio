@@ -81,3 +81,24 @@ export async function fetchMet(id: number, signal?: AbortSignal): Promise<MetObj
   return res.json();
 }
 export const metPage = (id: number) => `https://www.metmuseum.org/art/collection/search/${id}`;
+
+/** Small photo URL of one instrument (The Met's "mobile-large" size, about 15 KB), or null when it has no public-domain
+ *  image. Requests are cached and at most four run at once, so a page of the table stays polite to the API. */
+const THUMBS = new Map<number, Promise<string | null>>();
+let active = 0;
+const waiting: (() => void)[] = [];
+function limited<T>(task: () => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const run = () => { active++; task().then(resolve, reject).finally(() => { active--; waiting.shift()?.(); }); };
+    if (active < 4) run(); else waiting.push(run);
+  });
+}
+export function thumbOf(id: number): Promise<string | null> {
+  if (!THUMBS.has(id)) {
+    THUMBS.set(id, limited(() => fetchMet(id)).then(
+      (o) => (o.isPublicDomain && o.primaryImageSmall ? o.primaryImageSmall.replace("/web-large/", "/mobile-large/") : null),
+      () => { THUMBS.delete(id); return null; },
+    ));
+  }
+  return THUMBS.get(id)!;
+}

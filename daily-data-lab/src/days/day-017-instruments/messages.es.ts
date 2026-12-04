@@ -1,6 +1,12 @@
 // Day 017 strings in Mexican Spanish (decimal point, comma thousands: 10.5, 1,427,688). First draft by the local model
 // (small profile), reviewed and corrected by hand.
 export const ES: Record<string, string> = {
+  pickHint: "Toca o haz clic en un país del globo para ver aquí sus instrumentos.",
+  pickNote: "{n} instrumentos: cuerdas {c}, viento {a}, idiófonos {i}, tambores {m}; fabricante conocido en el {nm}; el más antiguo: {o}; los más comunes: {t}.",
+  noThumb: "sin foto",
+  photoNo: "Sin foto",
+  photoYes: "Con foto de dominio público",
+  colPhoto: "Foto",
   bce: "a. C.", ce: "d. C.", placeUnknown: "Lugar desconocido", allRegions: "todas las regiones",
   f1Head: "El {p} llegó en una sola donación de 1889",
   f1: "Mary Elizabeth Brown regaló al museo instrumentos de todos los continentes; {n} de los {t} instrumentos de este estudio llevan la línea de crédito Crosby Brown. Lo que guarda un museo dice tanto de sus coleccionistas como de la música del mundo.",
@@ -33,7 +39,7 @@ export const ES: Record<string, string> = {
   kpiHomeNone: "Tu país", kpiHomeNote: "el más común: {t} · el más antiguo: {o}", kpiHomeEmpty: "ningún instrumento de aquí en esta colección",
   mapEyebrow: "Alrededor del mundo", mapTitle: "De dónde vienen los instrumentos",
   mapLead: "Instrumentos por país de origen ({f}). Anillos blancos: los instrumentos destacados más abajo, del didyeridú al charango; contornos cobre: México, Estados Unidos y tu país. Haz clic en un país para leerlo.",
-  mapAria: "Globo de instrumentos musicales por país de origen", mapHint: "Arrastra para girar el globo; pasa el cursor o haz clic en un país.",
+  mapAria: "Globo de instrumentos musicales por país de origen", mapHint: "Arrastra para girar el globo; toca, pasa el cursor o haz clic en un país.",
   famEyebrow: "Qué vibra", famTitle: "Cada región prefiere familias distintas",
   famLead: "Proporción de cada familia de Hornbostel–Sachs por región, en %. África subsahariana: {a} idiófonos y tambores; Europa y Asia Central: {w}.",
   famAria: "Familias de instrumentos por región",
@@ -68,7 +74,7 @@ export const ES: Record<string, string> = {
   tableEyebrow: "Todos los países", tableTitle: "{n} países y áreas, ordenables",
   tableLead: "Busca por nombre o código y filtra por región. México, Estados Unidos y tu país quedan fijos; {u} instrumentos no tienen país.",
   allEyebrow: "Todos los instrumentos", allTitle: "Los {n} instrumentos",
-  allLead: "Se cargan bajo demanda desde este sitio. Busca un nombre o una cultura (prueba kora, charango, Apache), filtra por familia, sonido, región o material, y haz clic en una fila para cargar su ficha y su foto desde el Met.",
+  allLead: "Se cargan bajo demanda desde este sitio. Las fotos llegan en vivo desde el Met para los {p} instrumentos que publica en dominio público; filtra por foto para ver solo esos. Busca un nombre o una cultura (prueba kora, charango, Apache), filtra por familia, sonido, región o material, y toca una fila para verla en grande arriba.",
   allError: "No se pudo cargar la lista. Los gráficos de arriba siguen funcionando.", loading: "Cargando…",
   takeawaysTitle: "Lo que dicen los datos",
   t1Head: "Un museo es una muestra, no un censo.",

@@ -390,7 +390,8 @@ function Globe({ points = [], arcs = [], lines = [], areas = [], images = [], la
     // Picking: nearest visible point (or column top) on screen, then the nearest arc, then the area under the pointer.
     const ray = new THREE.Raycaster(), earth = new THREE.Sphere(new THREE.Vector3(), 1);
     const screen = (p: THREE.Vector3, b: DOMRect) => { const q = p.clone().project(camera); return [((q.x + 1) / 2) * b.width, ((1 - q.y) / 2) * b.height]; };
-    const hitAt = (cx: number, cy: number): Hit | null => {
+    // `slop` widens the hit radius for a finger, which is far less precise than a mouse pointer.
+    const hitAt = (cx: number, cy: number, slop = 0): Hit | null => {
       const b = renderer.domElement.getBoundingClientRect(), x = cx - b.left, y = cy - b.top, cam = camera.position;
       const { points: pts, arcs: as, areas: ars } = live.current;
       let best: Hit | null = null, bd = Infinity;
@@ -398,14 +399,14 @@ function Globe({ points = [], arcs = [], lines = [], areas = [], images = [], la
         const top = vec(p.lon, p.lat, 1 + (p.height ?? 0) * 0.3);
         if (vec(p.lon, p.lat).dot(cam) <= 1) continue;
         const [sx, sy] = screen(top, b), d = Math.hypot(sx - x, sy - y);
-        if (d < Math.max(7, (p.size ?? 3) + 4) && d < bd) { bd = d; best = { kind: "point", id: p.id, label: p.label ?? "" }; }
+        if (d < Math.max(7, (p.size ?? 3) + 4) + slop && d < bd) { bd = d; best = { kind: "point", id: p.id, label: p.label ?? "" }; }
       }
       if (best) return best;
       for (const a of as) {
         for (const q of greatCircle(vec(...a.from), vec(...a.to), 24, (t) => arcLift(a) * Math.sin(Math.PI * t))) {
           if (q.clone().normalize().dot(cam) <= 1 && q.length() < 1.02) continue;
           const [sx, sy] = screen(q, b), d = Math.hypot(sx - x, sy - y);
-          if (d < 7 && d < bd) { bd = d; best = { kind: "arc", id: a.id, label: a.label ?? "" }; }
+          if (d < 7 + slop && d < bd) { bd = d; best = { kind: "arc", id: a.id, label: a.label ?? "" }; }
         }
       }
       if (best) return best;
@@ -431,11 +432,14 @@ function Globe({ points = [], arcs = [], lines = [], areas = [], images = [], la
       cv.style.cursor = h && live.current.onPick ? "pointer" : "";
       if (h?.id !== last?.id || h?.kind !== last?.kind) { last = h; live.current.onHover?.(h); }
     });
-    cv.addEventListener("pointerleave", () => { last = null; live.current.onHover?.(null); });
+    // A lifted finger also "leaves" the canvas: keep the tapped readout on touch screens.
+    cv.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; last = null; live.current.onHover?.(null); });
     cv.addEventListener("pointerdown", (e) => { controls.autoRotate = false; fly = null; down = [e.clientX, e.clientY]; });
+    // A tap is a press that barely moves: a finger jitters more than a mouse, so touch allows 14 px instead of 5.
     cv.addEventListener("pointerup", (e) => {
-      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) {
-        const h = hitAt(e.clientX, e.clientY);
+      const touch = e.pointerType !== "mouse";
+      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < (touch ? 14 : 5)) {
+        const h = hitAt(e.clientX, e.clientY, touch ? 10 : 0);
         if (h) { live.current.onHover?.(h); live.current.onPick?.(h); }
       }
       down = null;
