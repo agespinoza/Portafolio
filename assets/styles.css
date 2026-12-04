@@ -341,7 +341,6 @@ a.tag:hover { text-decoration: none; border-color: var(--accent); color: var(--a
 .courses td:nth-child(3) { color: var(--ink-2); }
 .courses td:nth-child(2) { color: var(--ink-2); font-size: 13.5px; min-width: 16rem; }
 .courses td:last-child { white-space: nowrap; font: 400 13px/1.6 var(--mono); color: var(--ink-3); }
-.courses .cert-preview { display: block; width: 180px; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 .more { text-align: center; margin-top: 24px; }
 .source { margin-top: 20px; font-size: 13px; color: var(--ink-3); text-align: center; }
 

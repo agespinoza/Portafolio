@@ -433,8 +433,7 @@ function renderContributionCalendar(language) {
   var courses = D.courses.map(function (c) {
     var descriptions = window.LEARNING_DESCRIPTIONS || {};
     var certificates = window.LEARNING_CERTIFICATES || {};
-    var preview = certificates[c[0]] ? "learning/certificate-previews/" + certificates[c[0]].split("/").pop().replace(/\.pdf$/, ".jpg") : "";
-    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: c[5] || "", preview: preview, description: descriptions[c[0]] || "" };
+    return { title: c[0], path: !!c[1], instructor: c[2], cat: c[3], date: c[4], certificate: c[5] || "", pdf: certificates[c[0]] || "", description: descriptions[c[0]] || "" };
   });
   var categories = D.categories.map(function (category) {
     return Object.assign({}, category, {
@@ -579,7 +578,7 @@ function renderContributionCalendar(language) {
     description: function (c) { return (c.description || "").toLowerCase(); },
     cat: function (c) { return catById[c.cat].label.toLowerCase(); },
     date: function (c) { return c.date; },
-    certificate: function (c) { return c.preview || c.certificate ? 1 : 0; }
+    certificate: function (c) { return c.pdf || c.certificate ? 1 : 0; }
   };
   var sortState = { key: "date", dir: -1 };
   function sorted(list) {
@@ -601,7 +600,7 @@ function renderContributionCalendar(language) {
         el("td", { text: c.description }),
         el("td", { text: catById[c.cat].label }),
         el("td", { text: fmtDate(c.date) }),
-        el("td", null, [c.preview ? el("img", { class: "cert-preview", src: c.preview, alt: t(language, "site.certificatePreview", "Certificate preview") + ": " + c.title, loading: "lazy", width: "180", height: "139" })
+        el("td", null, [c.pdf ? el("a", { href: c.pdf, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") })
           : c.certificate ? el("a", { href: c.certificate, target: "_blank", rel: "noopener", text: t(language, "site.certificate", "Certificate") }) : null])
       ]));
     });
